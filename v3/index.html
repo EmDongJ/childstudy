@@ -1,0 +1,1379 @@
+﻿<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>猴子捞月 · The Monkeys and the Moon｜亲子英语故事</title>
+<meta name="theme-color" content="#f6f1e4" id="themeColor">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="猴子捞月">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  :root{
+    --bg:#f6f1e4;
+    --sky-img:
+      radial-gradient(1000px 640px at 82% -12%, #fffaf0 0%, rgba(255,250,240,0) 62%),
+      radial-gradient(760px 520px at 2% 108%, #f0e9d6 0%, rgba(240,233,214,0) 58%),
+      linear-gradient(180deg,#fbf7ec 0%,#f4eedf 48%,#efe8d8 100%);
+    --card:#fffdf7;
+    --card-2:#fdfaf1;
+    --line:rgba(120,100,70,.16);
+    --line-soft:rgba(120,100,70,.10);
+    --text:#3b342a;
+    --muted:#7d7464;
+    --title-from:#4a4030;
+    --title-to:#8a6a2c;
+    --accent:#f0c05a;
+    --accent-2:#e0a23c;
+    --on-accent:#3a2a0b;
+    --teal:#4f8a7b;
+    --teal-bg:rgba(79,138,123,.13);
+    --teal-line:rgba(79,138,123,.42);
+    --teal-text:#2f6b5c;
+    --hl:#f8e4b0;
+    --hl-text:#3b2f12;
+    --hl-shadow:rgba(224,162,60,.35);
+    --chip-bg:rgba(120,100,70,.07);
+    --chip-text:#6b6252;
+    --track:rgba(120,100,70,.15);
+    --done:rgba(224,162,60,.38);
+    --shadow:0 18px 44px rgba(120,100,70,.12);
+    --shadow-sm:0 8px 20px rgba(120,100,70,.10);
+    --ok-bg:#e8f3ec; --ok-line:#a3cfb7; --ok-text:#2f6b4c; --ok-mark:#4f9c74;
+    --bad-bg:#fbeceb; --bad-line:#e3b0ab; --bad-text:#8d4740; --bad-mark:#cc7a72;
+    /* scene */
+    --sc-moon:#e9b445;
+    --sc-glow:#ffe9a8;
+    --sc-monkey:#c08a5e;
+    --sc-head:#cfa079;
+    --sc-dark:#5b4026;
+    --sc-mouth:#a9714a;
+    --sc-branch:#a0764e;
+    --sc-stone1:#c4c2ba;
+    --sc-stone2:#a9a79f;
+    --sc-rim:#d5d2c7;
+    --sc-hole:#4a4638;
+    --sc-cloud:#fffdf6;
+    --sc-star:#8a8170;
+    /* illustrated background */
+    --bg-cloud:#fffdf7;
+    --bg-hill1:#dfe7d1;
+    --bg-hill2:#ccd9ba;
+    --bg-moon:#f7d98d;
+    --bg-spark:#ffcf6e;
+    --bg-spark-glow:rgba(255,207,110,.55);
+  }
+  html[data-theme="dark"]{
+    --bg:#0f1526;
+    --sky-img:
+      radial-gradient(1100px 620px at 78% -12%, #2b3772 0%, rgba(43,55,114,0) 62%),
+      radial-gradient(820px 520px at 8% 108%, #1e2750 0%, rgba(30,39,80,0) 58%),
+      linear-gradient(180deg,#0a0f20 0%,#131a36 42%,#0d1228 100%);
+    --card:rgba(255,255,255,.065);
+    --card-2:rgba(255,255,255,.03);
+    --line:rgba(255,255,255,.13);
+    --line-soft:rgba(255,255,255,.08);
+    --text:#e9edf8;
+    --muted:#a5afcd;
+    --title-from:#ffffff;
+    --title-to:#ffc861;
+    --accent:#ffd76b;
+    --accent-2:#ffb347;
+    --on-accent:#251a04;
+    --teal:#8fd3ff;
+    --teal-bg:rgba(143,211,255,.16);
+    --teal-line:rgba(143,211,255,.5);
+    --teal-text:#d6ecff;
+    --hl:#f8d98a;
+    --hl-text:#241a05;
+    --hl-shadow:rgba(255,190,77,.35);
+    --chip-bg:rgba(255,255,255,.06);
+    --chip-text:#cfd8f5;
+    --track:rgba(255,255,255,.14);
+    --done:rgba(255,215,107,.3);
+    --shadow:0 26px 70px rgba(0,0,0,.42);
+    --shadow-sm:0 10px 26px rgba(0,0,0,.3);
+    --ok-bg:rgba(96,227,164,.14); --ok-line:rgba(96,227,164,.6); --ok-text:#7defb8; --ok-mark:#3ddc97;
+    --bad-bg:rgba(255,120,120,.13); --bad-line:rgba(255,120,120,.55); --bad-text:#ffb0b0; --bad-mark:#ff7b7b;
+    --sc-moon:#ffeaa8;
+    --sc-glow:#fff6cf;
+    --sc-monkey:#cf9165;
+    --sc-head:#dda077;
+    --sc-dark:#3a2416;
+    --sc-mouth:#a9714a;
+    --sc-branch:#8f6644;
+    --sc-stone1:#9aa3bd;
+    --sc-stone2:#5e6782;
+    --sc-rim:#aab3c9;
+    --sc-hole:#0a1027;
+    --sc-cloud:#ffffff;
+    --sc-star:#ffffff;
+    --bg-cloud:#b9c6ea;
+    --bg-hill1:#1a233d;
+    --bg-hill2:#121a30;
+    --bg-moon:#ffe9a8;
+    --bg-spark:#ffe08a;
+    --bg-spark-glow:rgba(255,224,138,.5);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; color:var(--text); background:var(--bg);
+    font-family:"Segoe UI",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+    -webkit-tap-highlight-color:transparent;
+    transition:background-color .3s ease, color .3s ease;
+  }
+  .sky{position:fixed; top:0; right:0; bottom:0; left:0; z-index:-2; background:var(--sky-img); transition:background .3s}
+  .stars{position:fixed; top:0; right:0; bottom:0; left:0; z-index:-1; display:none; opacity:.75;
+    background-image:
+      radial-gradient(1.6px 1.6px at 12% 18%, #fff 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 28% 34%, #fff 50%, transparent 51%),
+      radial-gradient(1.8px 1.8px at 46% 12%, #fff 50%, transparent 51%),
+      radial-gradient(1.3px 1.3px at 63% 26%, #fff 50%, transparent 51%),
+      radial-gradient(1.7px 1.7px at 81% 15%, #fff 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 91% 41%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 7% 55%, #fff 50%, transparent 51%),
+      radial-gradient(1.3px 1.3px at 36% 62%, #fff 50%, transparent 51%),
+      radial-gradient(1.6px 1.6px at 72% 58%, #fff 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 55% 82%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 86% 76%, #fff 50%, transparent 51%),
+      radial-gradient(1.3px 1.3px at 18% 88%, #fff 50%, transparent 51%);
+    animation:twinkle 6s ease-in-out infinite alternate;
+  }
+  html[data-theme="dark"] .stars{display:block}
+  @keyframes twinkle{from{opacity:.45}to{opacity:.9}}
+
+  .wrap{max-width:1020px; margin:0 auto; padding:0 22px calc(70px + env(safe-area-inset-bottom))}
+  .ic{width:18px; height:18px; flex:0 0 18px; display:block}
+
+  /* ---------- illustrated background ---------- */
+  .bg-art{position:fixed; top:0; right:0; bottom:0; left:0; z-index:-1; pointer-events:none; overflow:hidden}
+  .bg-art svg{position:absolute; top:0; right:0; bottom:0; left:0; width:100%; height:100%; display:block}
+  .bg-cloud{fill:var(--bg-cloud)}
+  .bg-moon{fill:var(--bg-moon)}
+  .bg-hill1{fill:var(--bg-hill1)}
+  .bg-hill2{fill:var(--bg-hill2)}
+  .cloud-g{opacity:.62; animation:drift 52s ease-in-out infinite alternate}
+  .cloud-g.c2{animation-duration:68s; animation-delay:-9s}
+  .cloud-g.c3{animation-duration:86s; animation-delay:-23s}
+  .cloud-g.c4{animation-duration:104s; animation-delay:-31s}
+  html[data-theme="dark"] .cloud-g{opacity:.16}
+  @keyframes drift{from{transform:translateX(-26px)}to{transform:translateX(26px)}}
+  .spark{position:absolute; width:7px; height:7px; border-radius:50%; background:var(--bg-spark);
+    box-shadow:0 0 14px 5px var(--bg-spark-glow); opacity:0; animation:rise 15s linear infinite}
+  .spark.s1{left:9%;  bottom:-4%; animation-delay:0s}
+  .spark.s2{left:27%; bottom:-4%; animation-delay:-4.5s}
+  .spark.s3{left:48%; bottom:-4%; animation-delay:-8s}
+  .spark.s4{left:68%; bottom:-4%; animation-delay:-2.5s}
+  .spark.s5{left:86%; bottom:-4%; animation-delay:-11s}
+  @keyframes rise{
+    0%{transform:translateY(0) scale(.7); opacity:0}
+    18%{opacity:.85}
+    70%{opacity:.55}
+    100%{transform:translateY(-86vh) scale(1.15); opacity:0}
+  }
+  /* ---------- hero ---------- */
+  .hero{display:flex; align-items:center; gap:26px; padding:44px 0 6px; position:relative}
+  .hero-txt{flex:1 1 460px; min-width:0}
+  .badge{display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600;
+    padding:7px 14px; border-radius:999px; color:var(--chip-text);
+    background:var(--chip-bg); border:1px solid var(--line)}
+  .badge svg{width:14px;height:14px; color:var(--accent-2)}
+  h1{margin:16px 0 10px; font-size:32px; font-size:clamp(27px,4.6vw,44px); line-height:1.12; letter-spacing:.4px;
+    background:linear-gradient(94deg,var(--title-from) 0%,var(--title-to) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent}
+  .sub{margin:0; color:var(--muted); font-size:15px; font-size:clamp(14px,1.7vw,17px); line-height:1.7}
+  .chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:16px}
+  .chip{font-size:12.5px; color:var(--chip-text); background:var(--chip-bg);
+    border:1px solid var(--line); padding:6px 11px; border-radius:999px}
+
+  .theme-btn{position:absolute; top:38px; right:0; width:42px; height:42px; border-radius:50%;
+    display:grid; place-items:center; cursor:pointer; color:var(--muted);
+    background:var(--chip-bg); border:1px solid var(--line); transition:.18s; z-index:5}
+  .theme-btn:hover{color:var(--text); transform:translateY(-1px)}
+  .theme-btn svg{width:19px; height:19px}
+  .theme-btn .sun{display:none}
+  html[data-theme="dark"] .theme-btn .sun{display:block}
+  html[data-theme="dark"] .theme-btn .moon{display:none}
+
+  .scene{flex:0 0 330px; width:330px; max-width:40vw; height:auto; overflow:visible}
+  .scene .glow{animation:breathe 7s ease-in-out infinite}
+  @keyframes breathe{0%,100%{opacity:.85}50%{opacity:1}}
+  .monkey{transform-origin:top center; animation:sway 5.5s ease-in-out infinite}
+  .monkey:nth-of-type(2){animation-duration:6.4s; animation-delay:-1.6s}
+  .monkey:nth-of-type(3){animation-duration:7.2s; animation-delay:-3.1s}
+  @keyframes sway{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.4deg)}}
+  .sc-moon{fill:var(--sc-moon)} .sc-glow{fill:var(--sc-glow)}
+  .sc-monkey{fill:var(--sc-monkey)} .sc-head{fill:var(--sc-head)}
+  .sc-dark{fill:var(--sc-dark)} .sc-mouth{stroke:var(--sc-mouth)}
+  .sc-branch{stroke:var(--sc-branch)} .sc-stone{fill:var(--sc-stone1)}
+  .sc-cloud{fill:var(--sc-cloud)} .sc-star{fill:var(--sc-star)}
+  .sc-rim{fill:var(--sc-rim)} .sc-hole{fill:var(--sc-hole)}
+
+  body.compact .sub, body.compact .chips{display:none}
+  body.compact .hero{padding:24px 0 0; gap:16px}
+  body.compact h1{font-size:clamp(22px,3vw,30px); margin:12px 0 0}
+  body.compact .scene{flex-basis:230px; width:230px}
+  body.compact .theme-btn{top:20px}
+  body.compact .tabs{margin:18px 0 14px}
+
+  /* ---------- tabs ---------- */
+  .tabs{display:flex; gap:9px; flex-wrap:wrap; margin:26px 0 18px}
+  .tabs button{font:inherit; font-size:15px; padding:10px 16px; border-radius:999px; cursor:pointer;
+    color:var(--muted); background:var(--chip-bg); border:1px solid var(--line);
+    transition:transform .16s, background .16s, color .16s; display:inline-flex; align-items:center; gap:8px}
+  .tabs button:hover{transform:translateY(-1px); color:var(--text)}
+  .tabs button.on{background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:var(--on-accent);
+    font-weight:800; border-color:transparent; box-shadow:var(--shadow-sm)}
+
+  .tab{display:none; animation:fadein .22s ease both}
+  .tab.on{display:block}
+  @keyframes fadein{from{opacity:0}to{opacity:1}}
+
+  /* ---------- stage ---------- */
+  .stage{background:var(--card); border:1px solid var(--line); border-radius:26px; padding:26px 26px 20px;
+    box-shadow:var(--shadow)}
+  .stage-top{display:flex; justify-content:space-between; align-items:center; gap:12px; color:var(--muted); font-size:13px}
+  .counter{font-variant-numeric:tabular-nums; letter-spacing:.5px}
+  .en-line{margin:14px 0 0; font-size:26px; font-size:clamp(21px,3.3vw,33px); font-weight:650; line-height:1.55; min-height:2.1em}
+  .w{display:inline-block; padding:1px 4px; margin:0 -1px; border-radius:9px; cursor:pointer;
+    transition:background .13s, color .13s, transform .13s; touch-action:manipulation}
+  .w:hover{background:var(--teal-bg)}
+  .w.on{background:var(--hl); color:var(--hl-text);
+    transform:translateY(-1px) scale(1.05); box-shadow:0 7px 18px var(--hl-shadow)}
+  .zh-line{margin-top:10px; color:var(--muted); font-size:16px; font-size:clamp(14px,1.9vw,18px); line-height:1.7; min-height:1.7em}
+  body.hide-zh .zh-line, body.hide-zh .zh, body.hide-zh .qzh, body.hide-zh .card-zh{display:none !important}
+
+  .controls{display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin-top:20px}
+  .btn{font:inherit; font-size:14px; padding:10px 14px; border-radius:13px; cursor:pointer;
+    color:var(--text); background:var(--chip-bg); border:1px solid var(--line);
+    transition:transform .14s, background .14s, border-color .14s;
+    display:inline-flex; align-items:center; gap:7px; white-space:nowrap; touch-action:manipulation}
+  .btn:hover{background:var(--teal-bg); transform:translateY(-1px)}
+  .btn:active{transform:translateY(0)}
+  .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:var(--on-accent);
+    font-weight:800; border-color:transparent; box-shadow:var(--shadow-sm);
+    min-width:104px; font-size:15px; justify-content:center}
+  .btn.on{background:var(--teal-bg); border-color:var(--teal-line); color:var(--teal-text); font-weight:700}
+  .btn.icon{padding:10px 12px}
+
+  .progress{display:flex; gap:3px; height:9px; margin-top:20px}
+  .seg{flex-grow:1; background:var(--track); border-radius:5px; cursor:pointer; transition:.2s; min-width:4px}
+  .seg:hover{background:var(--teal-bg)}
+  .seg.done{background:var(--done)}
+  .seg.on{background:linear-gradient(90deg,var(--accent),var(--accent-2)); box-shadow:0 0 14px var(--hl-shadow)}
+
+  .timebar{display:flex; align-items:center; gap:12px; margin-top:12px; color:var(--muted);
+    font-size:12.5px; font-variant-numeric:tabular-nums}
+  input[type=range]{-webkit-appearance:none; appearance:none; flex:1; height:6px; border-radius:4px;
+    background:var(--track); outline:none; cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:15px; height:15px; border-radius:50%;
+    background:var(--accent); border:2px solid var(--on-accent); box-shadow:0 0 0 4px var(--hl-shadow)}
+  input[type=range]::-moz-range-thumb{width:13px; height:13px; border-radius:50%; background:var(--accent);
+    border:2px solid var(--on-accent)}
+
+  /* ---------- script list ---------- */
+  .list-head{display:flex; justify-content:space-between; align-items:baseline; margin:30px 2px 10px}
+  .list-head h2{font-size:15px; margin:0; letter-spacing:.6px; color:var(--text); font-weight:700}
+  .list-head span{font-size:12.5px; color:var(--muted)}
+  .script{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:5px;
+    max-height:430px; overflow-y:auto; scrollbar-width:thin}
+  .script::-webkit-scrollbar{width:8px}
+  .script::-webkit-scrollbar-thumb{background:var(--track); border-radius:8px}
+  .script li{display:grid; grid-template-columns:44px 1fr; gap:12px; padding:10px 13px; border-radius:14px;
+    cursor:pointer; border:1px solid transparent; transition:.15s; touch-action:manipulation}
+  .script li:hover{background:var(--chip-bg)}
+  .script li.on{background:var(--teal-bg); border-color:var(--teal-line)}
+  .script .t{color:var(--muted); font-size:12.5px; padding-top:3px; font-variant-numeric:tabular-nums}
+  .script .en{font-size:15.5px; line-height:1.45}
+  .script .zh{display:block; color:var(--muted); font-size:12.5px; margin-top:2px}
+
+  details.tips{margin-top:24px; border:1px dashed var(--line); border-radius:16px; padding:2px 16px;
+    background:var(--card-2)}
+  details.tips summary{cursor:pointer; padding:13px 0; font-size:14px; color:var(--text); font-weight:600}
+  details.tips ol{margin:4px 0 16px; padding-left:20px; color:var(--muted); font-size:13.5px; line-height:1.9}
+
+  /* ---------- kid mode ---------- */
+  .kid{max-width:640px; margin:0 auto}
+  .kid-stage{position:relative; border-radius:22px; overflow:hidden; background:var(--card);
+    border:1px solid var(--line); box-shadow:var(--shadow); touch-action:pan-y}
+  .kid-stage img{display:block; width:100%; height:auto; -webkit-user-select:none; user-select:none;
+    -webkit-user-drag:none; background:var(--card-2); min-height:150px}
+  .kid-play{position:absolute; left:50%; bottom:14px; transform:translateX(-50%);
+    width:74px; height:74px; border-radius:50%; border:none; cursor:pointer;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:var(--on-accent);
+    box-shadow:0 12px 30px rgba(0,0,0,.28); display:grid; place-items:center; touch-action:manipulation}
+  .kid-play:active{transform:translateX(-50%) scale(.94)}
+  .kid-play svg{width:30px; height:30px}
+  .kid-arrow{position:absolute; top:44%; transform:translateY(-50%); width:46px; height:46px;
+    border-radius:50%; border:none; cursor:pointer; font-size:26px; line-height:1; padding:0 0 3px;
+    background:rgba(255,253,247,.9); color:#3b342a; box-shadow:0 6px 18px rgba(0,0,0,.18);
+    display:grid; place-items:center; touch-action:manipulation}
+  html[data-theme="dark"] .kid-arrow{background:rgba(32,40,66,.9); color:#e9edf8}
+  .kid-arrow:active{transform:translateY(-50%) scale(.94)}
+  .kid-arrow.left{left:10px}
+  .kid-arrow.right{right:10px}
+  .kid-dots{position:absolute; left:0; right:0; bottom:10px; display:flex; gap:4px;
+    justify-content:center; pointer-events:none; flex-wrap:wrap; padding:0 40px}
+  .kid-dots i{width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,.55);
+    box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+  .kid-dots i.on{background:var(--accent); transform:scale(1.6); box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+  .kid-line{margin-top:16px; font-size:22px; font-size:clamp(19px,4.6vw,27px); font-weight:750;
+    line-height:1.42; text-align:center; min-height:2.8em}
+  .kid-zh{margin-top:4px; color:var(--muted); text-align:center; font-size:15px;
+    font-size:clamp(14px,3.4vw,17px); min-height:1.6em}
+  .kid.hide-text .kid-line, .kid.hide-text .kid-zh{visibility:hidden}
+  .kid-tools{display:flex; align-items:center; justify-content:center; gap:10px; margin-top:18px; flex-wrap:wrap}
+  .kid-count{color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums}
+  /* ---------- video ---------- */
+  .video-card{background:var(--card); border:1px solid var(--line); border-radius:24px; padding:16px;
+    box-shadow:var(--shadow); display:flex; justify-content:center}
+  video{width:min(430px,100%); max-height:62vh; display:block; border-radius:16px; background:#0a0f20;
+    box-shadow:var(--shadow-sm)}
+  .note{margin:16px auto 0; color:var(--muted); font-size:13px; line-height:1.8; max-width:640px; text-align:center}
+
+  /* ---------- word cards ---------- */
+  .cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(196px,1fr)); gap:12px; margin-top:6px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:16px 16px 14px;
+    cursor:pointer; transition:transform .16s, border-color .16s, background .16s;
+    position:relative; touch-action:manipulation; box-shadow:var(--shadow-sm)}
+  .card:hover{transform:translateY(-3px); border-color:var(--teal-line)}
+  .card .w-txt{font-size:21px; font-weight:800; letter-spacing:.3px; padding-right:26px}
+  .card .ipa{color:var(--teal); font-size:12.5px; margin-top:3px}
+  .card .card-zh{color:var(--muted); font-size:13.5px; margin-top:7px}
+  .card .play{position:absolute; top:13px; right:13px; width:32px; height:32px; border-radius:50%;
+    display:grid; place-items:center; background:var(--teal-bg);
+    border:1px solid var(--teal-line); color:var(--teal-text)}
+  .card .play svg{width:15px; height:15px}
+  .card .ctx{margin-top:10px; padding-top:9px; border-top:1px dashed var(--line);
+    color:var(--muted); font-size:11.5px; line-height:1.5}
+
+  /* ---------- quiz ---------- */
+  .quiz{background:var(--card); border:1px solid var(--line); border-radius:24px; padding:26px;
+    box-shadow:var(--shadow)}
+  .qhead{display:flex; justify-content:space-between; color:var(--muted); font-size:13px}
+  .qtext{margin:16px 0 4px; font-size:20px; font-size:clamp(18px,2.5vw,23px); font-weight:700; line-height:1.5}
+  .qzh{color:var(--muted); font-size:14px; margin-top:6px}
+  .opts{display:flex; flex-direction:column; gap:10px; margin-top:20px}
+  .opt{font:inherit; text-align:left; padding:14px 16px; border-radius:15px; cursor:pointer;
+    color:var(--text); background:var(--chip-bg); border:1px solid var(--line);
+    font-size:15px; transition:.16s; display:flex; gap:10px; align-items:center;
+    touch-action:manipulation; min-height:52px}
+  .opt:hover:not(:disabled){background:var(--teal-bg)}
+  .opt:disabled{cursor:default}
+  .opt .mark{width:22px; flex:0 0 22px; height:22px; border-radius:50%; display:grid; place-items:center;
+    font-size:12px; background:var(--track); color:var(--muted)}
+  .opt.ok{background:var(--ok-bg); border-color:var(--ok-line)}
+  .opt.ok .mark{background:var(--ok-mark); color:#fff}
+  .opt.bad{background:var(--bad-bg); border-color:var(--bad-line)}
+  .opt.bad .mark{background:var(--bad-mark); color:#fff}
+  .feedback{margin-top:16px; font-size:14.5px; min-height:22px}
+  .feedback.good{color:var(--ok-text)}
+  .feedback.no{color:var(--bad-text)}
+  .quiz-foot{display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:18px; flex-wrap:wrap}
+  .result{text-align:center; padding:16px 0 6px}
+  .result .big{font-size:44px; letter-spacing:3px; color:var(--accent-2)}
+  .result .score{font-size:20px; font-weight:800; margin-top:8px}
+  .result p{color:var(--muted); font-size:14px; margin:10px 0 20px}
+
+  @media (max-width:760px){
+    .wrap{padding:0 15px calc(48px + env(safe-area-inset-bottom))}
+    .hero{padding:max(18px, env(safe-area-inset-top)) 0 0; padding-right:48px}
+    .chips, .sub{display:none}
+    .hero{flex-direction:column; align-items:stretch; gap:2px; padding-right:0}
+    .hero-txt{order:2; flex:0 0 auto}
+    .scene{order:1; display:block; width:178px; max-width:none; flex:0 0 auto; align-self:center; margin:2px auto 6px}
+    body.compact .scene{display:none}
+    .theme-btn{top:max(14px, env(safe-area-inset-top)); right:0; width:38px; height:38px}
+    h1{font-size:26px; font-size:clamp(23px,6.6vw,30px); margin:12px 0 0}
+
+    /* controls live in a thumb-reachable bar pinned to the bottom */
+    body:not(.compact){padding-bottom:calc(158px + env(safe-area-inset-bottom))}
+    .controls{position:fixed; left:0; right:0; bottom:0; z-index:60; margin:0;
+      padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+      background:linear-gradient(180deg, rgba(255,253,247,.94), var(--card));
+      border-top:1px solid var(--line); box-shadow:0 -12px 34px rgba(120,100,70,.14);
+      -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+      justify-content:center; gap:8px 8px}
+    html[data-theme="dark"] .controls{
+      background:linear-gradient(180deg, rgba(22,29,50,.94), rgba(15,21,38,.97));
+      box-shadow:0 -12px 34px rgba(0,0,0,.45)}
+    .stage{padding:16px 15px 14px; border-radius:18px}
+    .en-line{min-height:2.3em; font-size:25px; font-size:clamp(22px,5.8vw,30px)}
+    .btn{font-size:13.5px; padding:11px 13px; min-height:46px}
+    .btn.primary{min-width:104px; font-size:15.5px}
+    .btn.icon{padding:11px 13px}
+    .progress{height:12px; margin-top:16px}
+    .timebar{margin-top:10px}
+    .timebar input[type=range]{height:8px}
+    input[type=range]::-webkit-slider-thumb{width:20px;height:20px}
+    .script{max-height:none}
+    .script li{padding:13px 13px}
+    .cards{grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px}
+    .quiz{padding:20px 17px}
+    .tabs{display:grid; grid-template-columns:repeat(5,1fr); gap:5px; overflow:visible; margin:14px 0 12px}
+    .tabs button{font-size:12.5px; padding:11px 2px; min-height:44px; justify-content:center; gap:0}
+    .tabs button .ic{display:none}
+    .list-head{margin:20px 2px 8px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<div class="stars"></div>
+<div class="bg-art" aria-hidden="true">
+  <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <radialGradient id="bgmoonG">
+        <stop offset="0%" stop-color="var(--bg-moon)" stop-opacity=".5"/>
+        <stop offset="100%" stop-color="var(--bg-moon)" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="1000" cy="150" r="205" fill="url(#bgmoonG)"/>
+    <circle class="bg-moon" cx="1000" cy="150" r="74" opacity=".42"/>
+    <g>
+      <g class="cloud-g c1">
+        <ellipse class="bg-cloud" cx="170" cy="168" rx="118" ry="37"/>
+        <ellipse class="bg-cloud" cx="258" cy="150" rx="74" ry="31"/>
+      </g>
+      <g class="cloud-g c2">
+        <ellipse class="bg-cloud" cx="700" cy="86" rx="98" ry="31"/>
+        <ellipse class="bg-cloud" cx="772" cy="72" rx="60" ry="25"/>
+      </g>
+      <g class="cloud-g c3">
+        <ellipse class="bg-cloud" cx="360" cy="330" rx="132" ry="35"/>
+        <ellipse class="bg-cloud" cx="452" cy="314" rx="78" ry="29"/>
+      </g>
+      <g class="cloud-g c4">
+        <ellipse class="bg-cloud" cx="900" cy="424" rx="108" ry="29"/>
+      </g>
+    </g>
+    <path class="bg-hill1" opacity=".55" d="M0 690 Q 210 594 452 676 T 884 650 T 1200 692 L1200 800 L0 800 Z"/>
+    <path class="bg-hill2" opacity=".45" d="M0 752 Q 300 674 612 748 T 1200 726 L1200 800 L0 800 Z"/>
+  </svg>
+  <i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i><i class="spark s4"></i><i class="spark s5"></i>
+</div>
+
+<audio id="player" preload="auto" playsinline webkit-playsinline style="display:none"></audio>
+<audio id="zhPlayer" preload="none" style="display:none"></audio>
+<div class="wrap">
+  <header class="hero">
+    <button class="theme-btn" id="themeBtn" aria-label="切换护眼/夜间模式" title="护眼 / 夜间">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+    </button>
+    <div class="hero-txt">
+      <div class="badge">
+        <svg viewBox="0 0 24 24"><path d="M20 13.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5z" fill="currentColor"/></svg>
+        小学生英语故事 · 64 秒
+      </div>
+      <h1>The Monkeys and the Moon</h1>
+      <p class="sub">猴子捞月 —— 一边听故事，一边学英语。<br>点单词可以单独听，点句子可以反复跟读。</p>
+      <div class="chips">
+        <span class="chip">21 句台词</span>
+        <span class="chip">中英对照</span>
+        <span class="chip">逐词高亮</span>
+        <span class="chip">单词卡 + 闯关</span>
+      </div>
+    </div>
+    <svg class="scene" viewBox="0 0 400 340" aria-hidden="true">
+      <defs>
+        <radialGradient id="mg" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="var(--sc-glow)" stop-opacity=".38"/>
+          <stop offset="55%" stop-color="var(--sc-glow)" stop-opacity=".12"/>
+          <stop offset="100%" stop-color="var(--sc-glow)" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="bv" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="var(--sc-branch)"/><stop offset="100%" stop-color="var(--sc-branch)" stop-opacity=".75"/>
+        </linearGradient>
+        <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--sc-stone1)"/><stop offset="100%" stop-color="var(--sc-stone2)"/>
+        </linearGradient>
+      </defs>
+
+      <circle class="glow" cx="300" cy="82" r="118" fill="url(#mg)"/>
+      <circle class="sc-moon" cx="300" cy="82" r="38"/>
+      <circle cx="288" cy="73" r="7" fill="var(--sc-branch)" opacity=".22"/>
+      <circle cx="309" cy="93" r="4.6" fill="var(--sc-branch)" opacity=".2"/>
+      <circle cx="306" cy="68" r="3" fill="var(--sc-branch)" opacity=".18"/>
+      <g class="sc-star" opacity=".55">
+        <circle cx="44" cy="30" r="1.8"/><circle cx="150" cy="20" r="1.4"/>
+        <circle cx="212" cy="44" r="1.6"/><circle cx="356" cy="34" r="1.5"/>
+        <circle cx="366" cy="150" r="1.4"/><circle cx="26" cy="120" r="1.5"/>
+        <circle cx="256" cy="160" r="1.3"/><circle cx="348" cy="228" r="1.3"/>
+      </g>
+      <g class="sc-cloud" opacity=".55">
+        <ellipse cx="86" cy="182" rx="44" ry="12"/><ellipse cx="116" cy="174" rx="24" ry="10"/>
+        <ellipse cx="336" cy="206" rx="38" ry="11"/>
+      </g>
+
+      <path d="M6 34 C 80 46, 160 56, 232 62" stroke="url(#bv)" stroke-width="10" stroke-linecap="round"/>
+      <g>
+        <g class="monkey" style="transform-origin:74px 44px">
+          <path d="M66 46 L66 74 M82 48 L82 76" class="sc-branch" stroke-width="5" stroke-linecap="round"/>
+          <rect x="62" y="72" width="24" height="34" rx="12" class="sc-monkey"/>
+          <circle cx="74" cy="112" r="13.5" class="sc-head"/>
+          <circle cx="62" cy="110" r="4.6" class="sc-head"/><circle cx="86" cy="110" r="4.6" class="sc-head"/>
+          <circle cx="69.5" cy="114" r="1.7" class="sc-dark"/><circle cx="78.5" cy="114" r="1.7" class="sc-dark"/>
+          <path d="M68 112 q6 4 12 0" class="sc-mouth" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <path d="M86 78 C 102 62, 116 76, 104 86" class="sc-branch" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </g>
+        <g class="monkey" style="transform-origin:140px 50px">
+          <path d="M132 52 L132 80 M148 53 L148 81" class="sc-branch" stroke-width="5" stroke-linecap="round"/>
+          <rect x="128" y="78" width="24" height="34" rx="12" class="sc-monkey"/>
+          <circle cx="140" cy="118" r="13.5" class="sc-head"/>
+          <circle cx="128" cy="116" r="4.6" class="sc-head"/><circle cx="152" cy="116" r="4.6" class="sc-head"/>
+          <circle cx="135.5" cy="120" r="1.7" class="sc-dark"/><circle cx="144.5" cy="120" r="1.7" class="sc-dark"/>
+          <path d="M134 118 q6 4 12 0" class="sc-mouth" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <path d="M152 84 C 168 68, 182 82, 170 92" class="sc-branch" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </g>
+        <g class="monkey" style="transform-origin:204px 56px">
+          <path d="M196 58 L196 86 M212 58 L212 86" class="sc-branch" stroke-width="5" stroke-linecap="round"/>
+          <rect x="192" y="84" width="24" height="34" rx="12" class="sc-monkey"/>
+          <circle cx="204" cy="124" r="13.5" class="sc-head"/>
+          <circle cx="192" cy="122" r="4.6" class="sc-head"/><circle cx="216" cy="122" r="4.6" class="sc-head"/>
+          <circle cx="199.5" cy="126" r="1.7" class="sc-dark"/><circle cx="208.5" cy="126" r="1.7" class="sc-dark"/>
+          <path d="M198 124 q6 4 12 0" class="sc-mouth" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <path d="M216 90 C 232 74, 246 88, 234 98" class="sc-branch" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </g>
+      </g>
+
+      <g>
+        <ellipse cx="140" cy="318" rx="62" ry="12" fill="var(--sc-stone2)" opacity=".18"/>
+        <path d="M92 252 L96 308 Q140 322 184 308 L188 252 Z" fill="url(#stone)"/>
+        <g stroke="var(--sc-stone2)" stroke-width="2.4" opacity=".55" stroke-linecap="round">
+          <path d="M95 270 H185"/><path d="M97 289 H183"/><path d="M100 305 H180"/>
+          <path d="M124 252 V270"/><path d="M156 252 V270"/>
+          <path d="M110 270 V289"/><path d="M170 270 V289"/>
+          <path d="M132 289 V305"/><path d="M150 289 V305"/>
+        </g>
+        <ellipse cx="140" cy="252" rx="50" ry="14" class="sc-rim"/>
+        <ellipse cx="140" cy="252" rx="49" ry="13.2" fill="var(--sc-stone2)"/>
+        <ellipse cx="140" cy="253" rx="36" ry="8.6" class="sc-hole"/>
+        <ellipse cx="140" cy="254" rx="12" ry="4" class="sc-moon" opacity=".9"/>
+        <path d="M90 252 Q140 268 190 252" stroke="var(--sc-stone2)" stroke-width="2" fill="none" opacity=".6"/>
+      </g>
+    </svg>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="read" class="on">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v14H6.5A1.5 1.5 0 0 0 5 18.5z"/><path d="M5 18.5A1.5 1.5 0 0 0 6.5 20H19v3H6.5A1.5 1.5 0 0 1 5 21.5z"/></svg>
+      <span>读故事</span>
+    </button>
+    <button data-tab="kid">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M8.6 14.6a4.6 4.6 0 0 0 6.8 0" stroke-linecap="round"/></svg>
+      <span>小朋友</span>
+    </button>
+    <button data-tab="video">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10.5 9.5l4.5 2.5-4.5 2.5z" fill="currentColor" stroke="none"/></svg>
+      <span>看视频</span>
+    </button>
+    <button data-tab="words">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 19l4.6-12L12 19M4.7 15h5.6"/><path d="M15.4 19v-5.6a2.7 2.7 0 0 1 5.4 0V19M15.4 16h5.4"/></svg>
+      <span>单词卡</span>
+    </button>
+    <button data-tab="quiz">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M8 4h8v3.5a4 4 0 0 1-8 0z"/><path d="M8 5.2H5.2v1.3A3.5 3.5 0 0 0 8.7 10"/><path d="M16 5.2h2.8v1.3A3.5 3.5 0 0 1 15.3 10"/><path d="M12 11.5V15"/><path d="M8.5 20h7M9.5 20l.6-4.5h3.8l.6 4.5"/></svg>
+      <span>闯关</span>
+    </button>
+  </nav>
+
+  <section class="tab on" id="tab-read">
+    <div class="stage" id="stage">
+      <div class="stage-top">
+        <span class="counter" id="counter">第 1 / 21 句</span>
+        <span id="modeHint">点句子或单词开始</span>
+      </div>
+      <div class="en-line" id="enLine"></div>
+      <div class="zh-line" id="zhLine"></div>
+
+      <div class="controls">
+        <button class="btn icon" id="prev" title="上一句（←）" aria-label="上一句">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M6 5v14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M19 6l-9 6 9 6z" fill="currentColor"/></svg>
+        </button>
+        <button class="btn primary" id="play" title="播放 / 暂停（空格）">
+          <svg class="ic" id="playIcon" viewBox="0 0 24 24"></svg><span id="playLabel">播放</span>
+        </button>
+        <button class="btn icon" id="next" title="下一句（→）" aria-label="下一句">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M18 5v14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M5 6l9 6-9 6z" fill="currentColor"/></svg>
+        </button>
+        <button class="btn" id="loop" title="反复听这一句（L）">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9.5A8 8 0 0 1 18 6.2l2 2.1"/><path d="M20 4.2v4.1h-4.1"/><path d="M19.5 14.5A8 8 0 0 1 6 17.8l-2-2.1"/><path d="M4 19.8v-4.1h4.1"/></svg>
+          <span>循环本句</span>
+        </button>
+        <button class="btn" id="shadow" title="听一句，跟着读一遍">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="10.5" rx="3" fill="currentColor" stroke="none"/><path d="M6 11.5a6 6 0 0 0 12 0"/><path d="M12 17.5V21M9 21h6"/></svg>
+          <span>跟读</span>
+        </button>
+        <button class="btn" id="speed" title="放慢 / 加快">1.0×</button>
+        <button class="btn on" id="zhBtn" title="显示 / 隐藏中文（Z）">中文</button>
+        <button class="btn on" id="zhVoice" title="英文读完，再读一遍中文">中文音</button>
+      </div>
+
+      <div class="progress" id="progress"></div>
+      <div class="timebar">
+        <span id="tcur">0:00</span>
+        <input type="range" id="seek" min="0" max="64" step="0.01" value="0" aria-label="进度">
+        <span id="tdur">1:04</span>
+      </div>
+    </div>
+
+    <div class="list-head">
+      <h2>全部台词</h2><span>点任意一句，从那里开始听</span>
+    </div>
+    <ol class="script" id="script"></ol>
+
+    <details class="tips">
+      <summary>怎么陪孩子用（给家长看）</summary>
+      <ol>
+        <li><b>先听一遍</b>：点「播放」，让孩子看图听故事，不用管单词。</li>
+        <li><b>逐句跟读</b>：开「循环本句」，一句反复听三遍；再开「跟读」，机器停顿时让孩子自己说一遍。</li>
+        <li><b>点单词</b>：句子里点任何单词，会单独读这个词，适合纠正发音。</li>
+        <li><b>过关</b>：去「单词卡」抽查 5 个词，再玩「闯关」，全对就奖励一颗星。</li>
+        <li><b>关中文</b>：孩子熟悉后点一下「中文」隐藏中文字幕，只听英文，练习理解。</li>
+        <li>右上角小月亮可以在「护眼」和「夜间」两种配色之间切换。</li>
+      </ol>
+    </details>
+  </section>
+
+<section class="tab" id="tab-kid">
+    <div class="kid" id="kid">
+      <div class="kid-stage" id="kidStage">
+        <img id="kidImg" alt="" draggable="false">
+        <button class="kid-arrow left" id="kidPrev" aria-label="上一页">‹</button>
+        <button class="kid-arrow right" id="kidNext" aria-label="下一页">›</button>
+        <button class="kid-play" id="kidPlay" aria-label="听这一页">
+          <svg id="kidPlayIcon" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
+        </button>
+        <div class="kid-dots" id="kidDots"></div>
+      </div>
+      <div class="kid-line" id="kidLine"></div>
+      <div class="kid-zh" id="kidZh"></div>
+      <div class="kid-tools">
+        <span class="kid-count" id="kidCount">1 / 21</span>
+        <button class="btn on" id="kidAuto">自动翻页</button>
+        <button class="btn" id="kidHide">藏文字</button>
+        <button class="btn on" id="kidVoice">中文音</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-video">
+    <div class="video-card">
+      <video id="video" controls playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5" x5-video-orientation="portrait" preload="none" poster="poster.jpg"></video>
+    </div>
+    <p class="note">原视频自带中英字幕。可以先看一遍画面，再回到「读故事」逐句精听。</p>
+  </section>
+
+  <section class="tab" id="tab-words">
+    <div class="list-head">
+      <h2>单词卡</h2><span>点卡片听发音，共 20 个高频词</span>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="tab" id="tab-quiz">
+    <div class="quiz">
+      <div id="quizBody"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const DATA = {"cues":[{"s":0.07,"e":4.32,"en":"One night, little monkey saw the moon.","zh":"一天晚上，小猴子看见了月亮。","words":[{"t":"One","c":"one","a":0.07,"b":0.33},{"t":"night,","c":"night","a":0.55,"b":1.19},{"t":"little","c":"little","a":1.19,"b":2.08},{"t":"monkey","c":"monkey","a":2.08,"b":2.86},{"t":"saw","c":"saw","a":3.09,"b":3.4},{"t":"the","c":"the","a":3.49,"b":3.87},{"t":"moon.","c":"moon","a":3.87,"b":4.32}]},{"s":4.76,"e":9.87,"en":"Wow, it's so round and so bright!","zh":"哇，它又圆又亮！","words":[{"t":"Wow,","c":"wow","a":4.76,"b":5.97},{"t":"it's","c":"it's","a":6.22,"b":6.71},{"t":"so","c":"so","a":6.88,"b":7.08},{"t":"round","c":"round","a":7.08,"b":7.79},{"t":"and","c":"and","a":8.18,"b":8.32},{"t":"so","c":"so","a":8.53,"b":8.84},{"t":"bright!","c":"bright","a":8.95,"b":9.87}]},{"s":10.55,"e":13.88,"en":"Oh no! The moon fell in the well!","zh":"糟啦！月亮掉进井里了！","words":[{"t":"Oh","c":"oh","a":10.55,"b":10.63},{"t":"no!","c":"no","a":10.63,"b":10.96},{"t":"The","c":"the","a":10.96,"b":11.76},{"t":"moon","c":"moon","a":11.83,"b":12.26},{"t":"fell","c":"fell","a":12.31,"b":12.76},{"t":"in","c":"in","a":12.76,"b":13.01},{"t":"the","c":"the","a":13.01,"b":13.38},{"t":"well!","c":"well","a":13.38,"b":13.88}]},{"s":14.12,"e":15.73,"en":"Come, come see!","zh":"快来，快来看！","words":[{"t":"Come,","c":"come","a":14.12,"b":14.61},{"t":"come","c":"come","a":14.86,"b":15.36},{"t":"see!","c":"see","a":15.36,"b":15.73}]},{"s":16.05,"e":18.8,"en":"Big Monkey rushed over.","zh":"大猴子冲了过来。","words":[{"t":"Big","c":"big","a":16.05,"b":16.83},{"t":"Monkey","c":"monkey","a":16.86,"b":17.57},{"t":"rushed","c":"rushed","a":17.57,"b":18.29},{"t":"over.","c":"over","a":18.64,"b":18.8}]},{"s":18.92,"e":21.3,"en":"Oh no! Let's save it!","zh":"哎呀！咱们救它！","words":[{"t":"Oh","c":"oh","a":18.92,"b":19.48},{"t":"no!","c":"no","a":19.48,"b":20.04},{"t":"Let's","c":"let's","a":20.04,"b":20.76},{"t":"save","c":"save","a":20.76,"b":21.08},{"t":"it!","c":"it","a":21.08,"b":21.3}]},{"s":21.47,"e":24.04,"en":"Old Monkey shouted,","zh":"老猴子急忙大喊：","words":[{"t":"Old","c":"old","a":21.47,"b":21.73},{"t":"Monkey","c":"monkey","a":21.94,"b":22.86},{"t":"shouted,","c":"shouted","a":23.01,"b":24.04}]},{"s":24.49,"e":27.18,"en":"“Hurry! Climb the tree!”","zh":"“快！爬到树上去！”","words":[{"t":"“Hurry!","c":"hurry","a":24.49,"b":25.2},{"t":"Climb","c":"climb","a":25.2,"b":25.72},{"t":"the","c":"the","a":26.08,"b":26.52},{"t":"tree!”","c":"tree","a":26.52,"b":27.18}]},{"s":27.67,"e":30.72,"en":"They hung upside down,","zh":"它们倒挂着，","words":[{"t":"They","c":"they","a":27.67,"b":28.33},{"t":"hung","c":"hung","a":28.33,"b":28.99},{"t":"upside","c":"upside","a":28.99,"b":29.98},{"t":"down,","c":"down","a":29.98,"b":30.72}]},{"s":30.94,"e":33.56,"en":"“Grab my tail! Pull!”","zh":"“抓住我的尾巴！拉！”","words":[{"t":"“Grab","c":"grab","a":30.94,"b":31.58},{"t":"my","c":"my","a":31.67,"b":32.05},{"t":"tail!","c":"tail","a":32.1,"b":32.74},{"t":"Pull!”","c":"pull","a":32.83,"b":33.47}]},{"s":33.98,"e":37.76,"en":"Little Monkey touched the water.","zh":"小猴子碰了碰水，","words":[{"t":"Little","c":"little","a":33.98,"b":34.82},{"t":"Monkey","c":"monkey","a":34.82,"b":35.66},{"t":"touched","c":"touched","a":35.66,"b":36.64},{"t":"the","c":"the","a":36.64,"b":37.06},{"t":"water.","c":"water","a":37.06,"b":37.76}]},{"s":38.1,"e":39.72,"en":"Splish-splash!","zh":"哗啦哗啦！","words":[{"t":"Splish-splash!","c":"splishsplash","a":38.1,"b":39.53}]},{"s":40.31,"e":43.88,"en":"The moon broke!","zh":"月亮碎了！","words":[{"t":"The","c":"the","a":40.31,"b":41.2},{"t":"moon","c":"moon","a":41.2,"b":42.38},{"t":"broke!","c":"broke","a":42.38,"b":43.88}]},{"s":44.22,"e":46.28,"en":"It's my fault!","zh":"都怪我！","words":[{"t":"It's","c":"it's","a":44.22,"b":44.92},{"t":"my","c":"my","a":44.92,"b":45.16},{"t":"fault!","c":"fault","a":45.43,"b":46.28}]},{"s":46.97,"e":49.68,"en":"Old Monkey laughed,","zh":"老猴子笑了，","words":[{"t":"Old","c":"old","a":46.97,"b":47.38},{"t":"Monkey","c":"monkey","a":47.38,"b":48.48},{"t":"laughed,","c":"laughed","a":48.48,"b":49.68}]},{"s":50.13,"e":52.56,"en":"Ha ha ha ha ha!","zh":"哈哈哈哈哈！","words":[{"t":"Ha","c":"ha","a":50.13,"b":50.56},{"t":"ha","c":"ha","a":50.62,"b":51.04},{"t":"ha","c":"ha","a":51.1,"b":51.53},{"t":"ha","c":"ha","a":51.59,"b":52.02},{"t":"ha!","c":"ha","a":52.07,"b":52.5}]},{"s":52.56,"e":55.15,"en":"Silly kids. Look, it's up there!","zh":"傻孩子。看，在天上呢！","words":[{"t":"Silly","c":"silly","a":52.56,"b":53.02},{"t":"kids.","c":"kids","a":53.08,"b":53.46},{"t":"Look,","c":"look","a":53.51,"b":53.89},{"t":"it's","c":"it's","a":53.94,"b":54.32},{"t":"up","c":"up","a":54.37,"b":54.6},{"t":"there!","c":"there","a":54.63,"b":55.09}]},{"s":55.49,"e":57.05,"en":"Wow!","zh":"哇！","words":[{"t":"Wow!","c":"wow","a":55.49,"b":56.66}]},{"s":57.05,"e":58.16,"en":"They danced, singing,","zh":"它们唱唱跳跳，","words":[{"t":"They","c":"they","a":57.05,"b":57.29},{"t":"danced,","c":"danced","a":57.33,"b":57.67},{"t":"singing,","c":"singing","a":57.72,"b":58.11}]},{"s":58.4,"e":61.04,"en":"Bye-bye moon, bye-bye moon!","zh":"再见月亮，再见月亮！","words":[{"t":"Bye-bye","c":"byebye","a":58.4,"b":59.08},{"t":"moon,","c":"moon","a":59.17,"b":59.65},{"t":"bye-bye","c":"byebye","a":59.72,"b":60.4},{"t":"moon!","c":"moon","a":60.49,"b":60.97}]},{"s":61.28,"e":63.74,"en":"We won't cry, we won't cry!","zh":"我们不哭啦，我们不哭啦！","words":[{"t":"We","c":"we","a":61.28,"b":61.52},{"t":"won't","c":"won't","a":61.52,"b":62.12},{"t":"cry,","c":"cry","a":62.12,"b":62.52},{"t":"we","c":"we","a":62.64,"b":62.76},{"t":"won't","c":"won't","a":62.76,"b":63.08},{"t":"cry!","c":"cry","a":63.08,"b":63.72}]}],"cards":[{"w":"moon","ipa":"/muːn/","zh":"月亮","cue":0,"a":3.87,"b":4.32,"ctx":"One night, little monkey saw the moon."},{"w":"round","ipa":"/raʊnd/","zh":"圆的","cue":1,"a":7.08,"b":7.79,"ctx":"Wow, it's so round and so bright!"},{"w":"bright","ipa":"/braɪt/","zh":"明亮的","cue":1,"a":8.95,"b":9.87,"ctx":"Wow, it's so round and so bright!"},{"w":"well","ipa":"/wel/","zh":"井","cue":2,"a":13.38,"b":13.88,"ctx":"Oh no! The moon fell in the well!"},{"w":"save","ipa":"/seɪv/","zh":"救","cue":5,"a":20.76,"b":21.08,"ctx":"Oh no! Let's save it!"},{"w":"shouted","ipa":"/ˈʃaʊtɪd/","zh":"喊叫（过去式）","cue":6,"a":23.01,"b":24.04,"ctx":"Old Monkey shouted,"},{"w":"climb","ipa":"/klaɪm/","zh":"爬","cue":7,"a":25.2,"b":25.72,"ctx":"“Hurry! Climb the tree!”"},{"w":"tree","ipa":"/triː/","zh":"树","cue":7,"a":26.52,"b":27.18,"ctx":"“Hurry! Climb the tree!”"},{"w":"hung","ipa":"/hʌŋ/","zh":"挂（hang 的过去式）","cue":8,"a":28.33,"b":28.99,"ctx":"They hung upside down,"},{"w":"tail","ipa":"/teɪl/","zh":"尾巴","cue":9,"a":32.1,"b":32.74,"ctx":"“Grab my tail! Pull!”"},{"w":"pull","ipa":"/pʊl/","zh":"拉","cue":9,"a":32.83,"b":33.47,"ctx":"“Grab my tail! Pull!”"},{"w":"touched","ipa":"/tʌtʃt/","zh":"碰、摸（过去式）","cue":10,"a":35.66,"b":36.64,"ctx":"Little Monkey touched the water."},{"w":"splash","ipa":"/splæʃ/","zh":"哗啦（水花声）","cue":11,"a":38.1,"b":39.53,"ctx":"Splish-splash!"},{"w":"broke","ipa":"/brəʊk/","zh":"破、碎（break 的过去式）","cue":12,"a":42.38,"b":43.88,"ctx":"The moon broke!"},{"w":"fault","ipa":"/fɔːlt/","zh":"过错","cue":13,"a":45.43,"b":46.28,"ctx":"It's my fault!"},{"w":"laughed","ipa":"/lɑːft/","zh":"笑了（过去式）","cue":14,"a":48.48,"b":49.68,"ctx":"Old Monkey laughed,"},{"w":"silly","ipa":"/ˈsɪli/","zh":"傻乎乎的","cue":16,"a":52.56,"b":53.02,"ctx":"Silly kids. Look, it's up there!"},{"w":"danced","ipa":"/dɑːnst/","zh":"跳舞（过去式）","cue":18,"a":57.33,"b":57.67,"ctx":"They danced, singing,"},{"w":"cry","ipa":"/kraɪ/","zh":"哭","cue":20,"a":62.12,"b":62.52,"ctx":"We won't cry, we won't cry!"},{"w":"byebye","ipa":"/ˌbaɪˈbaɪ/","zh":"再见","cue":19,"a":58.4,"b":59.08,"ctx":"Bye-bye moon, bye-bye moon!"}],"quiz":[{"q":"What did Little Monkey see one night?","zh":"一天晚上，小猴子看见了什么？","cue":0,"opts":["The moon in the well 井里的月亮","A big star 一颗大星星","The sun 太阳"],"ok":0},{"q":"Where did the moon fall?","zh":"月亮掉到哪里去了？","cue":2,"opts":["In the river 河里","In the well 井里","In the tree 树上"],"ok":1},{"q":"What did Old Monkey shout?","zh":"老猴子大声喊了什么？","cue":7,"opts":["\"Hurry! Climb the tree!\" 快爬到树上！","\"Let's go home!\" 我们回家吧！","\"Wake up!\" 起床啦！"],"ok":0},{"q":"Fill in: “Grab my ___! Pull!”","zh":"填空：抓住我的 ______！拉！","cue":9,"opts":["hand 手","tail 尾巴","leg 腿"],"ok":1},{"q":"What happened when Little Monkey touched the water?","zh":"小猴子一碰水，发生了什么？","cue":12,"opts":["The moon broke 月亮碎了","The moon sang 月亮唱起歌","The moon flew away 月亮飞走了"],"ok":0},{"q":"Where was the real moon?","zh":"真正的月亮在哪里？","cue":16,"opts":["In the water 水里","Up in the sky 天上","In the tree 树上"],"ok":1},{"q":"“Bye-bye moon, we won't ___!”","zh":"填空：再见月亮，我们不 ______！","cue":20,"opts":["cry 哭","sleep 睡","run 跑"],"ok":0}],"dur":63.74,"frames":["frames/p01.jpg","frames/p02.jpg","frames/p03.jpg","frames/p04.jpg","frames/p05.jpg","frames/p06.jpg","frames/p07.jpg","frames/p08.jpg","frames/p09.jpg","frames/p10.jpg","frames/p11.jpg","frames/p12.jpg","frames/p13.jpg","frames/p14.jpg","frames/p15.jpg","frames/p16.jpg","frames/p17.jpg","frames/p18.jpg","frames/p19.jpg","frames/p20.jpg","frames/p21.jpg"],"zh":["zh/p01.mp3","zh/p02.mp3","zh/p03.mp3","zh/p04.mp3","zh/p05.mp3","zh/p06.mp3","zh/p07.mp3","zh/p08.mp3","zh/p09.mp3","zh/p10.mp3","zh/p11.mp3","zh/p12.mp3","zh/p13.mp3","zh/p14.mp3","zh/p15.mp3","zh/p16.mp3","zh/p17.mp3","zh/p18.mp3","zh/p19.mp3","zh/p20.mp3","zh/p21.mp3"]};
+const AUDIO_SRC = "audio.mp3";
+const VIDEO_SRC = "video.mp4";
+
+const $ = (s) => document.querySelector(s);
+const cues = DATA.cues;
+const fmt = (t) => {
+  t = Math.max(0, t || 0);
+  const m = Math.floor(t / 60), s = Math.floor(t % 60);
+  return m + ":" + String(s).padStart(2, "0");
+};
+const isPhone = () => window.matchMedia("(max-width: 760px)").matches;
+
+/* if the audio file cannot load (weak network / blocked), say so instead of a silent dead button */
+function showLoadError(msg) {
+  let bar = $("#loadError");
+  if (!bar) {
+    bar = document.createElement("div");
+    bar.id = "loadError";
+    bar.style.cssText = "position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));" +
+      "z-index:99;padding:12px 14px;border-radius:14px;font-size:13.5px;line-height:1.5;" +
+      "background:#8d4740;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.3)";
+    document.body.appendChild(bar);
+  }
+  bar.textContent = msg;
+  bar.onclick = () => { bar.remove(); location.reload(); };
+}
+
+/* ---------- theme ---------- */
+const THEMES = ["light", "dark"];
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  const c = $("#themeColor");
+  if (c) c.setAttribute("content", t === "dark" ? "#0f1526" : "#f6f1e4");
+  try { localStorage.setItem("moonTheme", t); } catch (e) {}
+}
+(function initTheme() {
+  let t = null;
+  try { t = localStorage.getItem("moonTheme"); } catch (e) {}
+  if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  applyTheme(t);
+})();
+$("#themeBtn").addEventListener("click", () => {
+  const cur = document.documentElement.dataset.theme;
+  applyTheme(cur === "dark" ? "light" : "dark");
+});
+
+/* ---------- audio ---------- */
+const zhAudio = document.getElementById("zhPlayer");
+const audio = document.getElementById("player");
+if (audio && !audio.getAttribute("src")) audio.setAttribute("src", AUDIO_SRC);
+
+let cueIdx = 0, playing = false, mode = "normal", speedIdx = 0;
+const SPEEDS = [1, 0.8, 0.6, 1.2];
+let stopAt = null, shadowBusy = false, shadowTimer = null, curWord = -1, spans = [], skipListScroll = false;
+let zhVoiceOn = true, zhPlaying = false;
+
+const ICON_PLAY = '<path d="M8 5l11 7-11 7z" fill="currentColor"/>';
+const ICON_PAUSE = '<path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/>';
+const ICON_SPEAKER = '<svg viewBox="0 0 24 24" width="17" height="17" style="flex:0 0 17px"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.6 6.4a8 8 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+
+/* ---------- render line ---------- */
+function buildLine(i) {
+  const cue = cues[i];
+  const box = $("#enLine");
+  box.innerHTML = "";
+  spans = [];
+  cue.words.forEach((w, wi) => {
+    const s = document.createElement("span");
+    s.className = "w";
+    s.textContent = w.t;
+    s.addEventListener("click", (e) => { e.stopPropagation(); playFrom(w.a); });
+    box.appendChild(s);
+    box.appendChild(document.createTextNode(" "));
+    spans.push(s);
+  });
+  $("#zhLine").textContent = cue.zh;
+  $("#counter").textContent = "第 " + (i + 1) + " / " + cues.length + " 句";
+  curWord = -1;
+}
+
+function setCue(i, doSeek) {
+  cueIdx = Math.max(0, Math.min(cues.length - 1, i));
+  buildLine(cueIdx);
+  document.querySelectorAll("#script li").forEach((li, k) => li.classList.toggle("on", k === cueIdx));
+  const active = document.querySelector("#script li.on");
+  if (active && !skipListScroll) active.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  document.querySelectorAll(".seg").forEach((s, k) => s.classList.toggle("on", k === cueIdx));
+  if (doSeek) audio.currentTime = cues[cueIdx].s;
+}
+
+/* ---------- playback ---------- */
+function playFrom(t) {
+  clearShadow();
+  audio.currentTime = t;
+  audio.playbackRate = SPEEDS[speedIdx];
+  audio.play().catch(() => {});
+  playing = true;
+  updatePlayBtn();
+  keepAwake();
+}
+function togglePlay() {
+  if (audio.paused) {
+    if (mode === "loop" && (audio.currentTime < cues[cueIdx].s || audio.currentTime > cues[cueIdx].e)) {
+      audio.currentTime = cues[cueIdx].s;
+    }
+    audio.play().catch(() => {});
+    playing = true;
+    keepAwake();
+  } else {
+    audio.pause();
+    playing = false;
+    stopZh();
+    releaseAwake();
+  }
+  updatePlayBtn();
+}
+function updatePlayBtn() {
+  const paused = audio.paused;
+  $("#playIcon").innerHTML = paused ? ICON_PLAY : ICON_PAUSE;
+  $("#playLabel").textContent = paused ? "播放" : "暂停";
+  let hint = "";
+  if (shadowBusy) hint = "轮到你读啦…";
+  else if (mode === "loop") hint = "循环本句中";
+  else if (mode === "shadow") hint = "跟读模式";
+  $("#modeHint").textContent = hint;
+  if ("mediaSession" in navigator && navigator.mediaSession.setActionHandler) {
+    try {
+      navigator.mediaSession.playbackState = paused ? "paused" : "playing";
+    } catch (e) {}
+  }
+}
+function step(d) {
+  clearShadow();
+  const n = Math.max(0, Math.min(cues.length - 1, cueIdx + d));
+  setCue(n, true);
+  if (playing || mode === "loop") playFrom(cues[n].s);
+}
+function clearShadow() {
+  shadowBusy = false;
+  if (shadowTimer) { clearTimeout(shadowTimer); shadowTimer = null; }
+}
+
+/* ---------- keep screen awake while playing (ignored on plain http) ---------- */
+let wakeLock = null;
+async function keepAwake() {
+  try {
+    if (!wakeLock && "wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen");
+  } catch (e) {}
+}
+function releaseAwake() {
+  try { if (wakeLock) { wakeLock.release(); wakeLock = null; } } catch (e) {}
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) releaseAwake();
+  else if (!audio.paused) keepAwake();
+});
+
+/* ---------- lock screen controls ---------- */
+if ("mediaSession" in navigator) {
+  try {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: "The Monkeys and the Moon",
+      artist: "猴子捞月 · Vivi杨老师",
+      album: "亲子英语故事",
+      artwork: [{ src: "icon.png", sizes: "180x180", type: "image/png" }],
+    });
+    navigator.mediaSession.setActionHandler("play", () => { if (audio.paused) togglePlay(); });
+    navigator.mediaSession.setActionHandler("pause", () => { if (!audio.paused) togglePlay(); });
+    navigator.mediaSession.setActionHandler("previoustrack", () => step(-1));
+    navigator.mediaSession.setActionHandler("nexttrack", () => step(1));
+  } catch (e) {}
+}
+
+/* ---------- Chinese narration after each English line ---------- */
+function syncZhButtons() {
+  ["#zhVoice", "#kidVoice"].forEach((sel) => {
+    const b = document.querySelector(sel);
+    if (b) b.classList.toggle("on", zhVoiceOn);
+  });
+}
+function stopZh() {
+  zhPlaying = false;
+  try { zhAudio.pause(); } catch (e) {}
+}
+function speakZh(i, done) {
+  const src = DATA.zh && DATA.zh[i];
+  if (!src) { if (done) done(); return; }
+  zhPlaying = true;
+  try {
+    zhAudio.src = src;
+    zhAudio.currentTime = 0;
+    zhAudio.onended = () => { zhPlaying = false; if (done) done(); };
+    zhAudio.onerror = () => { zhPlaying = false; if (done) done(); };
+    zhAudio.play().catch(() => { zhPlaying = false; if (done) done(); });
+  } catch (e) {
+    zhPlaying = false;
+    if (done) done();
+  }
+}
+function cueBoundaryZh() {
+  audio.pause();
+  playing = false;
+  updatePlayBtn();
+  const at = cueIdx;
+  speakZh(at, () => {
+    if (mode === "loop") {
+      setCue(at, true);
+      playFrom(cues[at].s);
+    } else if (at < cues.length - 1) {
+      setCue(at + 1, true);
+      playFrom(cues[at + 1].s);
+    }
+  });
+}
+["#zhVoice", "#kidVoice"].forEach((sel) => {
+  const b = document.querySelector(sel);
+  if (!b) return;
+  b.addEventListener("click", () => {
+    zhVoiceOn = !zhVoiceOn;
+    syncZhButtons();
+    if (!zhVoiceOn) stopZh();
+  });
+});
+syncZhButtons();
+/* ---------- progress ---------- */
+function buildProgress() {
+  const p = $("#progress");
+  p.innerHTML = "";
+  cues.forEach((c, i) => {
+    const el = document.createElement("div");
+    el.className = "seg";
+    el.style.flexGrow = Math.max(0.4, c.e - c.s);
+    el.title = fmt(c.s) + "  " + c.en;
+    el.addEventListener("click", () => { setCue(i, true); playFrom(c.s); });
+    p.appendChild(el);
+  });
+  $("#tdur").textContent = fmt(DATA.dur);
+}
+
+/* ---------- script list ---------- */
+function buildList() {
+  const ol = $("#script");
+  ol.innerHTML = "";
+  cues.forEach((c, i) => {
+    const li = document.createElement("li");
+    li.innerHTML = '<span class="t"></span><span><span class="en"></span><span class="zh"></span></span>';
+    li.querySelector(".t").textContent = fmt(c.s);
+    li.querySelector(".en").textContent = c.en;
+    li.querySelector(".zh").textContent = c.zh;
+    li.addEventListener("click", () => {
+      const phone = isPhone();
+      skipListScroll = phone;
+      setCue(i, true);
+      skipListScroll = false;
+      playFrom(c.s);
+      if (phone) {
+        const y = $("#stage").getBoundingClientRect().top + window.pageYOffset - 8;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      }
+    });
+    ol.appendChild(li);
+  });
+  document.querySelectorAll("#script li")[0].classList.add("on");
+}
+
+/* ---------- frame loop ---------- */
+function findCue(t) {
+  let lo = 0, hi = cues.length - 1;
+  if (t <= cues[0].s) return 0;
+  if (t >= cues[hi].e) return hi;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (t < cues[mid].s) hi = mid - 1;
+    else if (t > cues[mid].e) lo = mid + 1;
+    else return mid;
+  }
+  return Math.max(0, Math.min(cues.length - 1, lo));
+}
+
+function tick() {
+  const t = audio.currentTime;
+
+  if (stopAt !== null && t >= stopAt) {
+    audio.pause();
+    stopAt = null;
+    playing = false;
+    releaseAwake();
+    updatePlayBtn();
+    if (kidActive()) {
+      kidPlaying = false;
+      kidIcon(false);
+      clearTimeout(kidTimer);
+      const at = kidIdx;
+      if (zhVoiceOn) {
+        speakZh(at, () => {
+          if (kidActive() && kidAuto && at < cues.length - 1) renderKid(at + 1, true);
+        });
+      } else if (kidAuto && at < cues.length - 1) {
+        kidTimer = setTimeout(() => {
+          if (kidActive() && kidAuto) renderKid(at + 1, true);
+        }, 900);
+      }
+    }
+  }
+
+  const i = findCue(t);
+  if (i !== cueIdx) setCue(i, false);
+
+  const cue = cues[cueIdx];
+  let wi = -1;
+  for (let k = 0; k < cue.words.length; k++) {
+    if (t >= cue.words[k].a - 0.03) wi = k;
+    if (t >= cue.words[k].a - 0.03 && t <= cue.words[k].b + 0.03) { wi = k; break; }
+  }
+  if (wi !== curWord) {
+    spans.forEach((s) => s.classList.remove("on"));
+    if (wi >= 0 && spans[wi]) spans[wi].classList.add("on");
+    curWord = wi;
+  }
+
+  document.querySelectorAll(".seg").forEach((s, k) => {
+    s.classList.toggle("on", k === cueIdx);
+    s.classList.toggle("done", k < cueIdx);
+  });
+  $("#seek").value = t;
+  $("#tcur").textContent = fmt(t);
+
+  if (!audio.paused && t >= cue.e - 0.02 && !shadowBusy && !zhPlaying) {
+    if (mode === "shadow" && cueIdx < cues.length - 1) startShadowPause();
+    else if (zhVoiceOn) cueBoundaryZh();
+    else if (mode === "loop") audio.currentTime = cue.s;
+  }
+  requestAnimationFrame(tick);
+}
+
+function startShadowPause() {
+  shadowBusy = true;
+  audio.pause();
+  releaseAwake();
+  const cue = cues[cueIdx];
+  const wait = Math.min(3800, Math.max(1400, (cue.e - cue.s) * 900));
+  updatePlayBtn();
+  shadowTimer = setTimeout(() => {
+    shadowBusy = false;
+    const n = cueIdx + 1;
+    if (n < cues.length) {
+      setCue(n, true);
+      audio.playbackRate = SPEEDS[speedIdx];
+      audio.play().catch(() => {});
+      playing = true;
+      keepAwake();
+    }
+    updatePlayBtn();
+  }, wait);
+}
+
+/* ---------- controls ---------- */
+$("#play").addEventListener("click", togglePlay);
+$("#prev").addEventListener("click", () => step(-1));
+$("#next").addEventListener("click", () => step(1));
+$("#seek").addEventListener("input", (e) => { audio.currentTime = parseFloat(e.target.value); });
+
+$("#loop").addEventListener("click", () => {
+  mode = mode === "loop" ? "normal" : "loop";
+  clearShadow();
+  $("#loop").classList.toggle("on", mode === "loop");
+  $("#shadow").classList.remove("on");
+  if (mode === "loop") {
+    audio.currentTime = cues[cueIdx].s;
+    if (audio.paused) playFrom(cues[cueIdx].s);
+  }
+  updatePlayBtn();
+});
+$("#shadow").addEventListener("click", () => {
+  mode = mode === "shadow" ? "normal" : "shadow";
+  clearShadow();
+  $("#shadow").classList.toggle("on", mode === "shadow");
+  $("#loop").classList.remove("on");
+  if (mode === "shadow") { setCue(0, true); playFrom(cues[0].s); }
+  updatePlayBtn();
+});
+$("#speed").addEventListener("click", () => {
+  speedIdx = (speedIdx + 1) % SPEEDS.length;
+  audio.playbackRate = SPEEDS[speedIdx];
+  $("#speed").textContent = SPEEDS[speedIdx].toFixed(1) + "×";
+  $("#speed").classList.toggle("on", speedIdx !== 0);
+});
+$("#zhBtn").addEventListener("click", () => {
+  const hidden = document.body.classList.toggle("hide-zh");
+  $("#zhBtn").classList.toggle("on", !hidden);
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT") return;
+  if (e.code === "Space") { e.preventDefault(); togglePlay(); }
+  else if (e.code === "ArrowRight") { e.preventDefault(); step(1); }
+  else if (e.code === "ArrowLeft") { e.preventDefault(); step(-1); }
+  else if (e.key === "l" || e.key === "L") $("#loop").click();
+  else if (e.key === "z" || e.key === "Z") $("#zhBtn").click();
+});
+
+audio.addEventListener("ended", () => { playing = false; releaseAwake(); updatePlayBtn(); });
+
+/* ---------- tabs ---------- */
+let videoReady = false;
+document.querySelectorAll(".tabs button").forEach((b) => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll(".tabs button").forEach((x) => x.classList.toggle("on", x === b));
+    const name = b.dataset.tab;
+    document.querySelectorAll(".tab").forEach((s) => s.classList.toggle("on", s.id === "tab-" + name));
+    document.body.classList.toggle("compact", name !== "read");
+    if (name === "video" && !videoReady) {
+      $("#video").src = VIDEO_SRC;
+      try { $("#video").load(); } catch (e) {}
+      videoReady = true;
+    }
+    clearTimeout(kidTimer);
+    kidPlaying = false;
+    stopZh();
+    if (name !== "read") { audio.pause(); playing = false; releaseAwake(); updatePlayBtn(); }
+    if (name === "kid") renderKid(kidIdx, false);
+    else kidIcon(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+
+/* ---------- word cards ---------- */
+function buildCards() {
+  const box = $("#cards");
+  box.innerHTML = "";
+  DATA.cards.forEach((c) => {
+    const el = document.createElement("div");
+    el.className = "card";
+    el.innerHTML =
+      '<div class="play">' + ICON_SPEAKER + '</div>' +
+      '<div class="w-txt"></div><div class="ipa"></div>' +
+      '<div class="card-zh"></div><div class="ctx"></div>';
+    el.querySelector(".w-txt").textContent = c.w;
+    el.querySelector(".ipa").textContent = c.ipa;
+    el.querySelector(".card-zh").textContent = c.zh;
+    el.querySelector(".ctx").textContent = c.ctx;
+    el.addEventListener("click", () => {
+      clearShadow();
+      audio.playbackRate = 1;
+      audio.currentTime = Math.max(0, c.a - 0.15);
+      stopAt = c.b + 0.35;
+      audio.play().catch(() => {});
+      playing = true;
+      updatePlayBtn();
+      setCue(c.cue, false);
+    });
+    box.appendChild(el);
+  });
+}
+
+/* ---------- quiz ---------- */
+let qi = 0, score = 0, locked = false, done = false;
+function renderQuiz() {
+  const body = $("#quizBody");
+  if (done) {
+    const ratio = score / DATA.quiz.length;
+    const full = Math.round(ratio * 5);
+    const stars = "★".repeat(full) + "☆".repeat(5 - full);
+    body.innerHTML =
+      '<div class="result"><div class="big">' + stars + "</div>" +
+      '<div class="score">答对 ' + score + " / " + DATA.quiz.length + " 题</div>" +
+      "<p>" + (score === DATA.quiz.length ? "全对！这个故事你已经听懂了" : "再听一遍故事，还能更好哦～") + "</p>" +
+      '<button class="btn primary" id="again">再来一次</button>' +
+      '<button class="btn" id="back" style="margin-left:8px">回到读故事</button></div>';
+    $("#again").addEventListener("click", () => { qi = 0; score = 0; done = false; renderQuiz(); });
+    $("#back").addEventListener("click", () => document.querySelector('.tabs button[data-tab="read"]').click());
+    return;
+  }
+  const q = DATA.quiz[qi];
+  const opts = q.opts.map((o, k) =>
+    '<button class="opt" data-k="' + k + '"><span class="mark">' + "ABC"[k] + "</span><span>" + o + "</span></button>"
+  ).join("");
+  body.innerHTML =
+    '<div class="qhead"><span>第 ' + (qi + 1) + " / " + DATA.quiz.length + " 题</span>" +
+    "<span>得分 " + score + "</span></div>" +
+    '<div class="qtext">' + q.q + "</div>" +
+    '<div class="qzh">' + q.zh + "</div>" +
+    '<button class="btn" id="listen" style="margin-top:14px">' + ICON_SPEAKER + "再听这句</button>" +
+    '<div class="opts">' + opts + "</div>" +
+    '<div class="feedback" id="fb"></div>' +
+    '<div class="quiz-foot"><span></span><button class="btn primary" id="qnext" style="display:none">下一题 →</button></div>';
+
+  $("#listen").addEventListener("click", () => {
+    const c = cues[q.cue];
+    clearShadow();
+    audio.playbackRate = 1;
+    audio.currentTime = c.s;
+    stopAt = c.e + 0.1;
+    audio.play().catch(() => {});
+    playing = true;
+    keepAwake();
+    updatePlayBtn();
+  });
+
+  locked = false;
+  body.querySelectorAll(".opt").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (locked) return;
+      locked = true;
+      const k = parseInt(btn.dataset.k, 10);
+      const correct = k === q.ok;
+      body.querySelectorAll(".opt").forEach((b) => {
+        b.disabled = true;
+        const bk = parseInt(b.dataset.k, 10);
+        if (bk === q.ok) { b.classList.add("ok"); b.querySelector(".mark").textContent = "✓"; }
+        if (bk === k && !correct) { b.classList.add("bad"); b.querySelector(".mark").textContent = "✕"; }
+      });
+      const fb = $("#fb");
+      if (correct) { score++; fb.className = "feedback good"; fb.textContent = "答对啦！+1"; }
+      else { fb.className = "feedback no"; fb.textContent = "再听一次试试～正确答案已经用绿色标出。"; }
+      const nx = $("#qnext");
+      nx.style.display = "inline-flex";
+      nx.textContent = qi === DATA.quiz.length - 1 ? "看成绩 →" : "下一题 →";
+      nx.addEventListener("click", () => {
+        if (qi === DATA.quiz.length - 1) { done = true; renderQuiz(); }
+        else { qi++; renderQuiz(); }
+      });
+    });
+  });
+}
+
+/* ---------- WeChat / weak-network diagnostics ---------- */
+const IS_WECHAT = /MicroMessenger/i.test(navigator.userAgent);
+function wechatTip() {
+  if (!IS_WECHAT) return;
+  let seen = null;
+  try { seen = localStorage.getItem("moonWxTip"); } catch (e) {}
+  if (seen === "1") return;
+  const bar = document.createElement("div");
+  bar.style.cssText = "margin:14px 0 0;padding:11px 13px;border-radius:13px;font-size:13px;line-height:1.65;" +
+    "background:var(--chip-bg);border:1px solid var(--line);color:var(--muted);display:flex;gap:10px;align-items:flex-start";
+  bar.innerHTML = '<span style="flex:1">微信里如果点播放没声音：点右上角 <b>···</b> → <b>在浏览器打开</b>，播放就正常了。</span>' +
+    '<span id="wxClose" style="cursor:pointer;padding:0 5px;font-weight:700">✕</span>';
+  const host = document.querySelector("#tab-read");
+  if (host) {
+    host.insertBefore(bar, host.firstChild);
+    bar.querySelector("#wxClose").onclick = () => {
+      try { localStorage.setItem("moonWxTip", "1"); } catch (e) {}
+      bar.remove();
+    };
+  }
+}
+
+let audioOk = false;
+audio.addEventListener("canplay", () => {
+  audioOk = true;
+  const b = document.querySelector("#loadError");
+  if (b) b.remove();
+});
+audio.addEventListener("error", () => {
+  const code = audio.error ? audio.error.code : "?";
+  showLoadError("音频加载失败（错误码 " + code + "）。点这里重试。");
+});
+setTimeout(() => {
+  if (!audioOk && audio.readyState === 0) {
+    showLoadError("音频还没加载出来，可能是网速太慢。点这里重试。");
+  }
+}, 4500);
+
+/* ---------- swipe left / right on the sentence card ---------- */
+(function initSwipe() {
+  const stage = document.querySelector("#stage");
+  if (!stage) return;
+  let x0 = 0, y0 = 0, moved = false;
+  stage.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 1) return;
+    x0 = e.touches[0].clientX;
+    y0 = e.touches[0].clientY;
+    moved = false;
+  }, { passive: true });
+  stage.addEventListener("touchmove", () => { moved = true; }, { passive: true });
+  stage.addEventListener("touchend", (e) => {
+    if (!moved || !e.changedTouches.length) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - x0, dy = t.clientY - y0;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+      step(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+})();
+
+/* ---------- kid mode (4 岁小朋友：一页一张图，一个大按钮) ---------- */
+let kidIdx = 0, kidAuto = true, kidTimer = null, kidPlaying = false;
+function kidActive() {
+  const s = document.querySelector("#tab-kid");
+  return !!s && s.classList.contains("on");
+}
+function kidIcon(isPlaying) {
+  const el = document.querySelector("#kidPlayIcon");
+  if (!el) return;
+  el.innerHTML = isPlaying
+    ? '<path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/>'
+    : '<path d="M8 5l11 7-11 7z" fill="currentColor"/>';
+}
+function renderKid(i, playNow) {
+  kidIdx = Math.max(0, Math.min(cues.length - 1, i));
+  const cue = cues[kidIdx];
+  const img = document.querySelector("#kidImg");
+  img.src = DATA.frames[kidIdx];
+  document.querySelector("#kidLine").textContent = cue.en;
+  document.querySelector("#kidZh").textContent = cue.zh;
+  document.querySelector("#kidCount").textContent = (kidIdx + 1) + " / " + cues.length;
+  const dots = document.querySelector("#kidDots");
+  if (dots.children.length !== cues.length) {
+    dots.innerHTML = "";
+    for (let k = 0; k < cues.length; k++) dots.appendChild(document.createElement("i"));
+  }
+  Array.prototype.forEach.call(dots.children, (d, k) => d.classList.toggle("on", k === kidIdx));
+  if (DATA.frames[kidIdx + 1]) { const pre = new Image(); pre.src = DATA.frames[kidIdx + 1]; }
+
+  if (playNow) {
+    clearTimeout(kidTimer);
+    kidPlaying = true;
+    mode = "normal";
+    document.querySelector("#loop").classList.remove("on");
+    document.querySelector("#shadow").classList.remove("on");
+    audio.playbackRate = SPEEDS[speedIdx];
+    audio.currentTime = cue.s;
+    stopAt = cue.e + 0.12;
+    audio.play().catch(() => {});
+    playing = true;
+    keepAwake();
+    updatePlayBtn();
+  }
+  kidIcon(kidPlaying && !audio.paused);
+}
+
+document.querySelector("#kidPlay").addEventListener("click", () => {
+  if (kidPlaying && !audio.paused) {
+    audio.pause();
+    kidPlaying = false;
+    clearTimeout(kidTimer);
+    updatePlayBtn();
+    kidIcon(false);
+    return;
+  }
+  renderKid(kidIdx, true);
+});
+document.querySelector("#kidPrev").addEventListener("click", () => renderKid(kidIdx - 1, true));
+document.querySelector("#kidNext").addEventListener("click", () => renderKid(kidIdx + 1, true));
+document.querySelector("#kidAuto").addEventListener("click", () => {
+  kidAuto = !kidAuto;
+  document.querySelector("#kidAuto").classList.toggle("on", kidAuto);
+});
+document.querySelector("#kidHide").addEventListener("click", () => {
+  const on = document.querySelector("#kid").classList.toggle("hide-text");
+  const b = document.querySelector("#kidHide");
+  b.classList.toggle("on", on);
+  b.textContent = on ? "看文字" : "藏文字";
+});
+(function kidSwipe() {
+  const st = document.querySelector("#kidStage");
+  if (!st) return;
+  let x0 = 0, y0 = 0, moved = false;
+  st.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 1) return;
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; moved = false;
+  }, { passive: true });
+  st.addEventListener("touchmove", () => { moved = true; }, { passive: true });
+  st.addEventListener("touchend", (e) => {
+    if (!moved || !e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.6) renderKid(kidIdx + (dx < 0 ? 1 : -1), true);
+  }, { passive: true });
+})();
+
+/* ---------- init ---------- */
+wechatTip();
+buildLine(0);
+renderKid(0, false);
+buildProgress();
+buildList();
+buildCards();
+renderQuiz();
+audio.playbackRate = 1;
+$("#tdur").textContent = fmt(DATA.dur);
+updatePlayBtn();
+requestAnimationFrame(tick);
+
+window.__site = { cues, audio, data: DATA, get cueIdx() { return cueIdx; }, get kidIdx() { return kidIdx; }, setCue, playFrom, renderKid, get mode() { return mode; }, get speed() { return SPEEDS[speedIdx]; }, get stopAt() { return stopAt; }, togglePlay, step };
+</script>
+</body>
+</html>
