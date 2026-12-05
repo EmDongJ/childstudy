@@ -58,6 +58,13 @@
     --sc-hole:#4a4638;
     --sc-cloud:#fffdf6;
     --sc-star:#8a8170;
+    /* illustrated background */
+    --bg-cloud:#fffdf7;
+    --bg-hill1:#dfe7d1;
+    --bg-hill2:#ccd9ba;
+    --bg-moon:#f7d98d;
+    --bg-spark:#ffcf6e;
+    --bg-spark-glow:rgba(255,207,110,.55);
   }
   html[data-theme="dark"]{
     --bg:#0f1526;
@@ -104,6 +111,12 @@
     --sc-hole:#0a1027;
     --sc-cloud:#ffffff;
     --sc-star:#ffffff;
+    --bg-cloud:#b9c6ea;
+    --bg-hill1:#1a233d;
+    --bg-hill2:#121a30;
+    --bg-moon:#ffe9a8;
+    --bg-spark:#ffe08a;
+    --bg-spark-glow:rgba(255,224,138,.5);
   }
   *{box-sizing:border-box}
   html,body{height:100%}
@@ -137,6 +150,32 @@
   .wrap{max-width:1020px; margin:0 auto; padding:0 22px calc(70px + env(safe-area-inset-bottom))}
   .ic{width:18px; height:18px; flex:0 0 18px; display:block}
 
+  /* ---------- illustrated background ---------- */
+  .bg-art{position:fixed; top:0; right:0; bottom:0; left:0; z-index:-1; pointer-events:none; overflow:hidden}
+  .bg-art svg{position:absolute; top:0; right:0; bottom:0; left:0; width:100%; height:100%; display:block}
+  .bg-cloud{fill:var(--bg-cloud)}
+  .bg-moon{fill:var(--bg-moon)}
+  .bg-hill1{fill:var(--bg-hill1)}
+  .bg-hill2{fill:var(--bg-hill2)}
+  .cloud-g{opacity:.62; animation:drift 52s ease-in-out infinite alternate}
+  .cloud-g.c2{animation-duration:68s; animation-delay:-9s}
+  .cloud-g.c3{animation-duration:86s; animation-delay:-23s}
+  .cloud-g.c4{animation-duration:104s; animation-delay:-31s}
+  html[data-theme="dark"] .cloud-g{opacity:.16}
+  @keyframes drift{from{transform:translateX(-26px)}to{transform:translateX(26px)}}
+  .spark{position:absolute; width:7px; height:7px; border-radius:50%; background:var(--bg-spark);
+    box-shadow:0 0 14px 5px var(--bg-spark-glow); opacity:0; animation:rise 15s linear infinite}
+  .spark.s1{left:9%;  bottom:-4%; animation-delay:0s}
+  .spark.s2{left:27%; bottom:-4%; animation-delay:-4.5s}
+  .spark.s3{left:48%; bottom:-4%; animation-delay:-8s}
+  .spark.s4{left:68%; bottom:-4%; animation-delay:-2.5s}
+  .spark.s5{left:86%; bottom:-4%; animation-delay:-11s}
+  @keyframes rise{
+    0%{transform:translateY(0) scale(.7); opacity:0}
+    18%{opacity:.85}
+    70%{opacity:.55}
+    100%{transform:translateY(-86vh) scale(1.15); opacity:0}
+  }
   /* ---------- hero ---------- */
   .hero{display:flex; align-items:center; gap:26px; padding:44px 0 6px; position:relative}
   .hero-txt{flex:1 1 460px; min-width:0}
@@ -258,6 +297,38 @@
   details.tips summary{cursor:pointer; padding:13px 0; font-size:14px; color:var(--text); font-weight:600}
   details.tips ol{margin:4px 0 16px; padding-left:20px; color:var(--muted); font-size:13.5px; line-height:1.9}
 
+  /* ---------- kid mode ---------- */
+  .kid{max-width:640px; margin:0 auto}
+  .kid-stage{position:relative; border-radius:22px; overflow:hidden; background:var(--card);
+    border:1px solid var(--line); box-shadow:var(--shadow); touch-action:pan-y}
+  .kid-stage img{display:block; width:100%; height:auto; -webkit-user-select:none; user-select:none;
+    -webkit-user-drag:none; background:var(--card-2); min-height:150px}
+  .kid-play{position:absolute; left:50%; bottom:14px; transform:translateX(-50%);
+    width:74px; height:74px; border-radius:50%; border:none; cursor:pointer;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:var(--on-accent);
+    box-shadow:0 12px 30px rgba(0,0,0,.28); display:grid; place-items:center; touch-action:manipulation}
+  .kid-play:active{transform:translateX(-50%) scale(.94)}
+  .kid-play svg{width:30px; height:30px}
+  .kid-arrow{position:absolute; top:44%; transform:translateY(-50%); width:46px; height:46px;
+    border-radius:50%; border:none; cursor:pointer; font-size:26px; line-height:1; padding:0 0 3px;
+    background:rgba(255,253,247,.9); color:#3b342a; box-shadow:0 6px 18px rgba(0,0,0,.18);
+    display:grid; place-items:center; touch-action:manipulation}
+  html[data-theme="dark"] .kid-arrow{background:rgba(32,40,66,.9); color:#e9edf8}
+  .kid-arrow:active{transform:translateY(-50%) scale(.94)}
+  .kid-arrow.left{left:10px}
+  .kid-arrow.right{right:10px}
+  .kid-dots{position:absolute; left:0; right:0; bottom:10px; display:flex; gap:4px;
+    justify-content:center; pointer-events:none; flex-wrap:wrap; padding:0 40px}
+  .kid-dots i{width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,.55);
+    box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+  .kid-dots i.on{background:var(--accent); transform:scale(1.6); box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+  .kid-line{margin-top:16px; font-size:22px; font-size:clamp(19px,4.6vw,27px); font-weight:750;
+    line-height:1.42; text-align:center; min-height:2.8em}
+  .kid-zh{margin-top:4px; color:var(--muted); text-align:center; font-size:15px;
+    font-size:clamp(14px,3.4vw,17px); min-height:1.6em}
+  .kid.hide-text .kid-line, .kid.hide-text .kid-zh{visibility:hidden}
+  .kid-tools{display:flex; align-items:center; justify-content:center; gap:10px; margin-top:18px; flex-wrap:wrap}
+  .kid-count{color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums}
   /* ---------- video ---------- */
   .video-card{background:var(--card); border:1px solid var(--line); border-radius:24px; padding:16px;
     box-shadow:var(--shadow); display:flex; justify-content:center}
@@ -312,7 +383,11 @@
   @media (max-width:760px){
     .wrap{padding:0 15px calc(48px + env(safe-area-inset-bottom))}
     .hero{padding:max(18px, env(safe-area-inset-top)) 0 0; padding-right:48px}
-    .scene, .chips, .sub{display:none}
+    .chips, .sub{display:none}
+    .hero{flex-direction:column; align-items:stretch; gap:2px; padding-right:0}
+    .hero-txt{order:2; flex:0 0 auto}
+    .scene{order:1; display:block; width:178px; max-width:none; flex:0 0 auto; align-self:center; margin:2px auto 6px}
+    body.compact .scene{display:none}
     .theme-btn{top:max(14px, env(safe-area-inset-top)); right:0; width:38px; height:38px}
     h1{font-size:26px; font-size:clamp(23px,6.6vw,30px); margin:12px 0 0}
 
@@ -340,8 +415,8 @@
     .script li{padding:13px 13px}
     .cards{grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px}
     .quiz{padding:20px 17px}
-    .tabs{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; overflow:visible; margin:16px 0 14px}
-    .tabs button{font-size:13.5px; padding:11px 4px; min-height:44px; justify-content:center; gap:0}
+    .tabs{display:grid; grid-template-columns:repeat(5,1fr); gap:5px; overflow:visible; margin:14px 0 12px}
+    .tabs button{font-size:12.5px; padding:11px 2px; min-height:44px; justify-content:center; gap:0}
     .tabs button .ic{display:none}
     .list-head{margin:20px 2px 8px}
   }
@@ -353,6 +428,38 @@
 <body>
 <div class="sky"></div>
 <div class="stars"></div>
+<div class="bg-art" aria-hidden="true">
+  <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <radialGradient id="bgmoonG">
+        <stop offset="0%" stop-color="var(--bg-moon)" stop-opacity=".5"/>
+        <stop offset="100%" stop-color="var(--bg-moon)" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="1000" cy="150" r="205" fill="url(#bgmoonG)"/>
+    <circle class="bg-moon" cx="1000" cy="150" r="74" opacity=".42"/>
+    <g>
+      <g class="cloud-g c1">
+        <ellipse class="bg-cloud" cx="170" cy="168" rx="118" ry="37"/>
+        <ellipse class="bg-cloud" cx="258" cy="150" rx="74" ry="31"/>
+      </g>
+      <g class="cloud-g c2">
+        <ellipse class="bg-cloud" cx="700" cy="86" rx="98" ry="31"/>
+        <ellipse class="bg-cloud" cx="772" cy="72" rx="60" ry="25"/>
+      </g>
+      <g class="cloud-g c3">
+        <ellipse class="bg-cloud" cx="360" cy="330" rx="132" ry="35"/>
+        <ellipse class="bg-cloud" cx="452" cy="314" rx="78" ry="29"/>
+      </g>
+      <g class="cloud-g c4">
+        <ellipse class="bg-cloud" cx="900" cy="424" rx="108" ry="29"/>
+      </g>
+    </g>
+    <path class="bg-hill1" opacity=".55" d="M0 690 Q 210 594 452 676 T 884 650 T 1200 692 L1200 800 L0 800 Z"/>
+    <path class="bg-hill2" opacity=".45" d="M0 752 Q 300 674 612 748 T 1200 726 L1200 800 L0 800 Z"/>
+  </svg>
+  <i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i><i class="spark s4"></i><i class="spark s5"></i>
+</div>
 
 <audio id="player" preload="auto" playsinline webkit-playsinline style="display:none"></audio>
 <div class="wrap">
@@ -460,6 +567,10 @@
       <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v14H6.5A1.5 1.5 0 0 0 5 18.5z"/><path d="M5 18.5A1.5 1.5 0 0 0 6.5 20H19v3H6.5A1.5 1.5 0 0 1 5 21.5z"/></svg>
       <span>读故事</span>
     </button>
+    <button data-tab="kid">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M8.6 14.6a4.6 4.6 0 0 0 6.8 0" stroke-linecap="round"/></svg>
+      <span>小朋友</span>
+    </button>
     <button data-tab="video">
       <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10.5 9.5l4.5 2.5-4.5 2.5z" fill="currentColor" stroke="none"/></svg>
       <span>看视频</span>
@@ -531,6 +642,27 @@
     </details>
   </section>
 
+<section class="tab" id="tab-kid">
+    <div class="kid" id="kid">
+      <div class="kid-stage" id="kidStage">
+        <img id="kidImg" alt="" draggable="false">
+        <button class="kid-arrow left" id="kidPrev" aria-label="上一页">‹</button>
+        <button class="kid-arrow right" id="kidNext" aria-label="下一页">›</button>
+        <button class="kid-play" id="kidPlay" aria-label="听这一页">
+          <svg id="kidPlayIcon" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
+        </button>
+        <div class="kid-dots" id="kidDots"></div>
+      </div>
+      <div class="kid-line" id="kidLine"></div>
+      <div class="kid-zh" id="kidZh"></div>
+      <div class="kid-tools">
+        <span class="kid-count" id="kidCount">1 / 21</span>
+        <button class="btn on" id="kidAuto">自动翻页</button>
+        <button class="btn" id="kidHide">藏文字</button>
+      </div>
+    </div>
+  </section>
+
   <section class="tab" id="tab-video">
     <div class="video-card">
       <video id="video" controls playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5" x5-video-orientation="portrait" preload="none" poster="poster.jpg"></video>
@@ -553,7 +685,7 @@
 </div>
 
 <script>
-const DATA = {"cues":[{"s":0.07,"e":4.32,"en":"One night, little monkey saw the moon.","zh":"一天晚上，小猴子看见了月亮。","words":[{"t":"One","c":"one","a":0.07,"b":0.33},{"t":"night,","c":"night","a":0.55,"b":1.19},{"t":"little","c":"little","a":1.19,"b":2.08},{"t":"monkey","c":"monkey","a":2.08,"b":2.86},{"t":"saw","c":"saw","a":3.09,"b":3.4},{"t":"the","c":"the","a":3.49,"b":3.87},{"t":"moon.","c":"moon","a":3.87,"b":4.32}]},{"s":4.76,"e":9.87,"en":"Wow, it's so round and so bright!","zh":"哇，它又圆又亮！","words":[{"t":"Wow,","c":"wow","a":4.76,"b":5.97},{"t":"it's","c":"it's","a":6.22,"b":6.71},{"t":"so","c":"so","a":6.88,"b":7.08},{"t":"round","c":"round","a":7.08,"b":7.79},{"t":"and","c":"and","a":8.18,"b":8.32},{"t":"so","c":"so","a":8.53,"b":8.84},{"t":"bright!","c":"bright","a":8.95,"b":9.87}]},{"s":10.55,"e":13.88,"en":"Oh no! The moon fell in the well!","zh":"糟啦！月亮掉进井里了！","words":[{"t":"Oh","c":"oh","a":10.55,"b":10.63},{"t":"no!","c":"no","a":10.63,"b":10.96},{"t":"The","c":"the","a":10.96,"b":11.76},{"t":"moon","c":"moon","a":11.83,"b":12.26},{"t":"fell","c":"fell","a":12.31,"b":12.76},{"t":"in","c":"in","a":12.76,"b":13.01},{"t":"the","c":"the","a":13.01,"b":13.38},{"t":"well!","c":"well","a":13.38,"b":13.88}]},{"s":14.12,"e":15.73,"en":"Come, come see!","zh":"快来，快来看！","words":[{"t":"Come,","c":"come","a":14.12,"b":14.61},{"t":"come","c":"come","a":14.86,"b":15.36},{"t":"see!","c":"see","a":15.36,"b":15.73}]},{"s":16.05,"e":18.8,"en":"Big Monkey rushed over.","zh":"大猴子冲了过来。","words":[{"t":"Big","c":"big","a":16.05,"b":16.83},{"t":"Monkey","c":"monkey","a":16.86,"b":17.57},{"t":"rushed","c":"rushed","a":17.57,"b":18.29},{"t":"over.","c":"over","a":18.64,"b":18.8}]},{"s":18.92,"e":21.3,"en":"Oh no! Let's save it!","zh":"哎呀！咱们救它！","words":[{"t":"Oh","c":"oh","a":18.92,"b":19.48},{"t":"no!","c":"no","a":19.48,"b":20.04},{"t":"Let's","c":"let's","a":20.04,"b":20.76},{"t":"save","c":"save","a":20.76,"b":21.08},{"t":"it!","c":"it","a":21.08,"b":21.3}]},{"s":21.47,"e":24.04,"en":"Old Monkey shouted,","zh":"老猴子急忙大喊：","words":[{"t":"Old","c":"old","a":21.47,"b":21.73},{"t":"Monkey","c":"monkey","a":21.94,"b":22.86},{"t":"shouted,","c":"shouted","a":23.01,"b":24.04}]},{"s":24.49,"e":27.18,"en":"“Hurry! Climb the tree!”","zh":"“快！爬到树上去！”","words":[{"t":"“Hurry!","c":"hurry","a":24.49,"b":25.2},{"t":"Climb","c":"climb","a":25.2,"b":25.72},{"t":"the","c":"the","a":26.08,"b":26.52},{"t":"tree!”","c":"tree","a":26.52,"b":27.18}]},{"s":27.67,"e":30.72,"en":"They hung upside down,","zh":"它们倒挂着，","words":[{"t":"They","c":"they","a":27.67,"b":28.33},{"t":"hung","c":"hung","a":28.33,"b":28.99},{"t":"upside","c":"upside","a":28.99,"b":29.98},{"t":"down,","c":"down","a":29.98,"b":30.72}]},{"s":30.94,"e":33.56,"en":"“Grab my tail! Pull!”","zh":"“抓住我的尾巴！拉！”","words":[{"t":"“Grab","c":"grab","a":30.94,"b":31.58},{"t":"my","c":"my","a":31.67,"b":32.05},{"t":"tail!","c":"tail","a":32.1,"b":32.74},{"t":"Pull!”","c":"pull","a":32.83,"b":33.47}]},{"s":33.98,"e":37.76,"en":"Little Monkey touched the water.","zh":"小猴子碰了碰水，","words":[{"t":"Little","c":"little","a":33.98,"b":34.82},{"t":"Monkey","c":"monkey","a":34.82,"b":35.66},{"t":"touched","c":"touched","a":35.66,"b":36.64},{"t":"the","c":"the","a":36.64,"b":37.06},{"t":"water.","c":"water","a":37.06,"b":37.76}]},{"s":38.1,"e":39.72,"en":"Splish-splash!","zh":"哗啦哗啦！","words":[{"t":"Splish-splash!","c":"splishsplash","a":38.1,"b":39.53}]},{"s":40.31,"e":43.88,"en":"The moon broke!","zh":"月亮碎了！","words":[{"t":"The","c":"the","a":40.31,"b":41.2},{"t":"moon","c":"moon","a":41.2,"b":42.38},{"t":"broke!","c":"broke","a":42.38,"b":43.88}]},{"s":44.22,"e":46.28,"en":"It's my fault!","zh":"都怪我！","words":[{"t":"It's","c":"it's","a":44.22,"b":44.92},{"t":"my","c":"my","a":44.92,"b":45.16},{"t":"fault!","c":"fault","a":45.43,"b":46.28}]},{"s":46.97,"e":49.68,"en":"Old Monkey laughed,","zh":"老猴子笑了，","words":[{"t":"Old","c":"old","a":46.97,"b":47.38},{"t":"Monkey","c":"monkey","a":47.38,"b":48.48},{"t":"laughed,","c":"laughed","a":48.48,"b":49.68}]},{"s":50.13,"e":52.56,"en":"Ha ha ha ha ha!","zh":"哈哈哈哈哈！","words":[{"t":"Ha","c":"ha","a":50.13,"b":50.56},{"t":"ha","c":"ha","a":50.62,"b":51.04},{"t":"ha","c":"ha","a":51.1,"b":51.53},{"t":"ha","c":"ha","a":51.59,"b":52.02},{"t":"ha!","c":"ha","a":52.07,"b":52.5}]},{"s":52.56,"e":55.15,"en":"Silly kids. Look, it's up there!","zh":"傻孩子。看，在天上呢！","words":[{"t":"Silly","c":"silly","a":52.56,"b":53.02},{"t":"kids.","c":"kids","a":53.08,"b":53.46},{"t":"Look,","c":"look","a":53.51,"b":53.89},{"t":"it's","c":"it's","a":53.94,"b":54.32},{"t":"up","c":"up","a":54.37,"b":54.6},{"t":"there!","c":"there","a":54.63,"b":55.09}]},{"s":55.49,"e":57.05,"en":"Wow!","zh":"哇！","words":[{"t":"Wow!","c":"wow","a":55.49,"b":56.66}]},{"s":57.05,"e":58.16,"en":"They danced, singing,","zh":"它们唱唱跳跳，","words":[{"t":"They","c":"they","a":57.05,"b":57.29},{"t":"danced,","c":"danced","a":57.33,"b":57.67},{"t":"singing,","c":"singing","a":57.72,"b":58.11}]},{"s":58.4,"e":61.04,"en":"Bye-bye moon, bye-bye moon!","zh":"再见月亮，再见月亮！","words":[{"t":"Bye-bye","c":"byebye","a":58.4,"b":59.08},{"t":"moon,","c":"moon","a":59.17,"b":59.65},{"t":"bye-bye","c":"byebye","a":59.72,"b":60.4},{"t":"moon!","c":"moon","a":60.49,"b":60.97}]},{"s":61.28,"e":63.74,"en":"We won't cry, we won't cry!","zh":"我们不哭啦，我们不哭啦！","words":[{"t":"We","c":"we","a":61.28,"b":61.52},{"t":"won't","c":"won't","a":61.52,"b":62.12},{"t":"cry,","c":"cry","a":62.12,"b":62.52},{"t":"we","c":"we","a":62.64,"b":62.76},{"t":"won't","c":"won't","a":62.76,"b":63.08},{"t":"cry!","c":"cry","a":63.08,"b":63.72}]}],"cards":[{"w":"moon","ipa":"/muːn/","zh":"月亮","cue":0,"a":3.87,"b":4.32,"ctx":"One night, little monkey saw the moon."},{"w":"round","ipa":"/raʊnd/","zh":"圆的","cue":1,"a":7.08,"b":7.79,"ctx":"Wow, it's so round and so bright!"},{"w":"bright","ipa":"/braɪt/","zh":"明亮的","cue":1,"a":8.95,"b":9.87,"ctx":"Wow, it's so round and so bright!"},{"w":"well","ipa":"/wel/","zh":"井","cue":2,"a":13.38,"b":13.88,"ctx":"Oh no! The moon fell in the well!"},{"w":"save","ipa":"/seɪv/","zh":"救","cue":5,"a":20.76,"b":21.08,"ctx":"Oh no! Let's save it!"},{"w":"shouted","ipa":"/ˈʃaʊtɪd/","zh":"喊叫（过去式）","cue":6,"a":23.01,"b":24.04,"ctx":"Old Monkey shouted,"},{"w":"climb","ipa":"/klaɪm/","zh":"爬","cue":7,"a":25.2,"b":25.72,"ctx":"“Hurry! Climb the tree!”"},{"w":"tree","ipa":"/triː/","zh":"树","cue":7,"a":26.52,"b":27.18,"ctx":"“Hurry! Climb the tree!”"},{"w":"hung","ipa":"/hʌŋ/","zh":"挂（hang 的过去式）","cue":8,"a":28.33,"b":28.99,"ctx":"They hung upside down,"},{"w":"tail","ipa":"/teɪl/","zh":"尾巴","cue":9,"a":32.1,"b":32.74,"ctx":"“Grab my tail! Pull!”"},{"w":"pull","ipa":"/pʊl/","zh":"拉","cue":9,"a":32.83,"b":33.47,"ctx":"“Grab my tail! Pull!”"},{"w":"touched","ipa":"/tʌtʃt/","zh":"碰、摸（过去式）","cue":10,"a":35.66,"b":36.64,"ctx":"Little Monkey touched the water."},{"w":"splash","ipa":"/splæʃ/","zh":"哗啦（水花声）","cue":11,"a":38.1,"b":39.53,"ctx":"Splish-splash!"},{"w":"broke","ipa":"/brəʊk/","zh":"破、碎（break 的过去式）","cue":12,"a":42.38,"b":43.88,"ctx":"The moon broke!"},{"w":"fault","ipa":"/fɔːlt/","zh":"过错","cue":13,"a":45.43,"b":46.28,"ctx":"It's my fault!"},{"w":"laughed","ipa":"/lɑːft/","zh":"笑了（过去式）","cue":14,"a":48.48,"b":49.68,"ctx":"Old Monkey laughed,"},{"w":"silly","ipa":"/ˈsɪli/","zh":"傻乎乎的","cue":16,"a":52.56,"b":53.02,"ctx":"Silly kids. Look, it's up there!"},{"w":"danced","ipa":"/dɑːnst/","zh":"跳舞（过去式）","cue":18,"a":57.33,"b":57.67,"ctx":"They danced, singing,"},{"w":"cry","ipa":"/kraɪ/","zh":"哭","cue":20,"a":62.12,"b":62.52,"ctx":"We won't cry, we won't cry!"},{"w":"byebye","ipa":"/ˌbaɪˈbaɪ/","zh":"再见","cue":19,"a":58.4,"b":59.08,"ctx":"Bye-bye moon, bye-bye moon!"}],"quiz":[{"q":"What did Little Monkey see one night?","zh":"一天晚上，小猴子看见了什么？","cue":0,"opts":["The moon in the well 井里的月亮","A big star 一颗大星星","The sun 太阳"],"ok":0},{"q":"Where did the moon fall?","zh":"月亮掉到哪里去了？","cue":2,"opts":["In the river 河里","In the well 井里","In the tree 树上"],"ok":1},{"q":"What did Old Monkey shout?","zh":"老猴子大声喊了什么？","cue":7,"opts":["\"Hurry! Climb the tree!\" 快爬到树上！","\"Let's go home!\" 我们回家吧！","\"Wake up!\" 起床啦！"],"ok":0},{"q":"Fill in: “Grab my ___! Pull!”","zh":"填空：抓住我的 ______！拉！","cue":9,"opts":["hand 手","tail 尾巴","leg 腿"],"ok":1},{"q":"What happened when Little Monkey touched the water?","zh":"小猴子一碰水，发生了什么？","cue":12,"opts":["The moon broke 月亮碎了","The moon sang 月亮唱起歌","The moon flew away 月亮飞走了"],"ok":0},{"q":"Where was the real moon?","zh":"真正的月亮在哪里？","cue":16,"opts":["In the water 水里","Up in the sky 天上","In the tree 树上"],"ok":1},{"q":"“Bye-bye moon, we won't ___!”","zh":"填空：再见月亮，我们不 ______！","cue":20,"opts":["cry 哭","sleep 睡","run 跑"],"ok":0}],"dur":63.74};
+const DATA = {"cues":[{"s":0.07,"e":4.32,"en":"One night, little monkey saw the moon.","zh":"一天晚上，小猴子看见了月亮。","words":[{"t":"One","c":"one","a":0.07,"b":0.33},{"t":"night,","c":"night","a":0.55,"b":1.19},{"t":"little","c":"little","a":1.19,"b":2.08},{"t":"monkey","c":"monkey","a":2.08,"b":2.86},{"t":"saw","c":"saw","a":3.09,"b":3.4},{"t":"the","c":"the","a":3.49,"b":3.87},{"t":"moon.","c":"moon","a":3.87,"b":4.32}]},{"s":4.76,"e":9.87,"en":"Wow, it's so round and so bright!","zh":"哇，它又圆又亮！","words":[{"t":"Wow,","c":"wow","a":4.76,"b":5.97},{"t":"it's","c":"it's","a":6.22,"b":6.71},{"t":"so","c":"so","a":6.88,"b":7.08},{"t":"round","c":"round","a":7.08,"b":7.79},{"t":"and","c":"and","a":8.18,"b":8.32},{"t":"so","c":"so","a":8.53,"b":8.84},{"t":"bright!","c":"bright","a":8.95,"b":9.87}]},{"s":10.55,"e":13.88,"en":"Oh no! The moon fell in the well!","zh":"糟啦！月亮掉进井里了！","words":[{"t":"Oh","c":"oh","a":10.55,"b":10.63},{"t":"no!","c":"no","a":10.63,"b":10.96},{"t":"The","c":"the","a":10.96,"b":11.76},{"t":"moon","c":"moon","a":11.83,"b":12.26},{"t":"fell","c":"fell","a":12.31,"b":12.76},{"t":"in","c":"in","a":12.76,"b":13.01},{"t":"the","c":"the","a":13.01,"b":13.38},{"t":"well!","c":"well","a":13.38,"b":13.88}]},{"s":14.12,"e":15.73,"en":"Come, come see!","zh":"快来，快来看！","words":[{"t":"Come,","c":"come","a":14.12,"b":14.61},{"t":"come","c":"come","a":14.86,"b":15.36},{"t":"see!","c":"see","a":15.36,"b":15.73}]},{"s":16.05,"e":18.8,"en":"Big Monkey rushed over.","zh":"大猴子冲了过来。","words":[{"t":"Big","c":"big","a":16.05,"b":16.83},{"t":"Monkey","c":"monkey","a":16.86,"b":17.57},{"t":"rushed","c":"rushed","a":17.57,"b":18.29},{"t":"over.","c":"over","a":18.64,"b":18.8}]},{"s":18.92,"e":21.3,"en":"Oh no! Let's save it!","zh":"哎呀！咱们救它！","words":[{"t":"Oh","c":"oh","a":18.92,"b":19.48},{"t":"no!","c":"no","a":19.48,"b":20.04},{"t":"Let's","c":"let's","a":20.04,"b":20.76},{"t":"save","c":"save","a":20.76,"b":21.08},{"t":"it!","c":"it","a":21.08,"b":21.3}]},{"s":21.47,"e":24.04,"en":"Old Monkey shouted,","zh":"老猴子急忙大喊：","words":[{"t":"Old","c":"old","a":21.47,"b":21.73},{"t":"Monkey","c":"monkey","a":21.94,"b":22.86},{"t":"shouted,","c":"shouted","a":23.01,"b":24.04}]},{"s":24.49,"e":27.18,"en":"“Hurry! Climb the tree!”","zh":"“快！爬到树上去！”","words":[{"t":"“Hurry!","c":"hurry","a":24.49,"b":25.2},{"t":"Climb","c":"climb","a":25.2,"b":25.72},{"t":"the","c":"the","a":26.08,"b":26.52},{"t":"tree!”","c":"tree","a":26.52,"b":27.18}]},{"s":27.67,"e":30.72,"en":"They hung upside down,","zh":"它们倒挂着，","words":[{"t":"They","c":"they","a":27.67,"b":28.33},{"t":"hung","c":"hung","a":28.33,"b":28.99},{"t":"upside","c":"upside","a":28.99,"b":29.98},{"t":"down,","c":"down","a":29.98,"b":30.72}]},{"s":30.94,"e":33.56,"en":"“Grab my tail! Pull!”","zh":"“抓住我的尾巴！拉！”","words":[{"t":"“Grab","c":"grab","a":30.94,"b":31.58},{"t":"my","c":"my","a":31.67,"b":32.05},{"t":"tail!","c":"tail","a":32.1,"b":32.74},{"t":"Pull!”","c":"pull","a":32.83,"b":33.47}]},{"s":33.98,"e":37.76,"en":"Little Monkey touched the water.","zh":"小猴子碰了碰水，","words":[{"t":"Little","c":"little","a":33.98,"b":34.82},{"t":"Monkey","c":"monkey","a":34.82,"b":35.66},{"t":"touched","c":"touched","a":35.66,"b":36.64},{"t":"the","c":"the","a":36.64,"b":37.06},{"t":"water.","c":"water","a":37.06,"b":37.76}]},{"s":38.1,"e":39.72,"en":"Splish-splash!","zh":"哗啦哗啦！","words":[{"t":"Splish-splash!","c":"splishsplash","a":38.1,"b":39.53}]},{"s":40.31,"e":43.88,"en":"The moon broke!","zh":"月亮碎了！","words":[{"t":"The","c":"the","a":40.31,"b":41.2},{"t":"moon","c":"moon","a":41.2,"b":42.38},{"t":"broke!","c":"broke","a":42.38,"b":43.88}]},{"s":44.22,"e":46.28,"en":"It's my fault!","zh":"都怪我！","words":[{"t":"It's","c":"it's","a":44.22,"b":44.92},{"t":"my","c":"my","a":44.92,"b":45.16},{"t":"fault!","c":"fault","a":45.43,"b":46.28}]},{"s":46.97,"e":49.68,"en":"Old Monkey laughed,","zh":"老猴子笑了，","words":[{"t":"Old","c":"old","a":46.97,"b":47.38},{"t":"Monkey","c":"monkey","a":47.38,"b":48.48},{"t":"laughed,","c":"laughed","a":48.48,"b":49.68}]},{"s":50.13,"e":52.56,"en":"Ha ha ha ha ha!","zh":"哈哈哈哈哈！","words":[{"t":"Ha","c":"ha","a":50.13,"b":50.56},{"t":"ha","c":"ha","a":50.62,"b":51.04},{"t":"ha","c":"ha","a":51.1,"b":51.53},{"t":"ha","c":"ha","a":51.59,"b":52.02},{"t":"ha!","c":"ha","a":52.07,"b":52.5}]},{"s":52.56,"e":55.15,"en":"Silly kids. Look, it's up there!","zh":"傻孩子。看，在天上呢！","words":[{"t":"Silly","c":"silly","a":52.56,"b":53.02},{"t":"kids.","c":"kids","a":53.08,"b":53.46},{"t":"Look,","c":"look","a":53.51,"b":53.89},{"t":"it's","c":"it's","a":53.94,"b":54.32},{"t":"up","c":"up","a":54.37,"b":54.6},{"t":"there!","c":"there","a":54.63,"b":55.09}]},{"s":55.49,"e":57.05,"en":"Wow!","zh":"哇！","words":[{"t":"Wow!","c":"wow","a":55.49,"b":56.66}]},{"s":57.05,"e":58.16,"en":"They danced, singing,","zh":"它们唱唱跳跳，","words":[{"t":"They","c":"they","a":57.05,"b":57.29},{"t":"danced,","c":"danced","a":57.33,"b":57.67},{"t":"singing,","c":"singing","a":57.72,"b":58.11}]},{"s":58.4,"e":61.04,"en":"Bye-bye moon, bye-bye moon!","zh":"再见月亮，再见月亮！","words":[{"t":"Bye-bye","c":"byebye","a":58.4,"b":59.08},{"t":"moon,","c":"moon","a":59.17,"b":59.65},{"t":"bye-bye","c":"byebye","a":59.72,"b":60.4},{"t":"moon!","c":"moon","a":60.49,"b":60.97}]},{"s":61.28,"e":63.74,"en":"We won't cry, we won't cry!","zh":"我们不哭啦，我们不哭啦！","words":[{"t":"We","c":"we","a":61.28,"b":61.52},{"t":"won't","c":"won't","a":61.52,"b":62.12},{"t":"cry,","c":"cry","a":62.12,"b":62.52},{"t":"we","c":"we","a":62.64,"b":62.76},{"t":"won't","c":"won't","a":62.76,"b":63.08},{"t":"cry!","c":"cry","a":63.08,"b":63.72}]}],"cards":[{"w":"moon","ipa":"/muːn/","zh":"月亮","cue":0,"a":3.87,"b":4.32,"ctx":"One night, little monkey saw the moon."},{"w":"round","ipa":"/raʊnd/","zh":"圆的","cue":1,"a":7.08,"b":7.79,"ctx":"Wow, it's so round and so bright!"},{"w":"bright","ipa":"/braɪt/","zh":"明亮的","cue":1,"a":8.95,"b":9.87,"ctx":"Wow, it's so round and so bright!"},{"w":"well","ipa":"/wel/","zh":"井","cue":2,"a":13.38,"b":13.88,"ctx":"Oh no! The moon fell in the well!"},{"w":"save","ipa":"/seɪv/","zh":"救","cue":5,"a":20.76,"b":21.08,"ctx":"Oh no! Let's save it!"},{"w":"shouted","ipa":"/ˈʃaʊtɪd/","zh":"喊叫（过去式）","cue":6,"a":23.01,"b":24.04,"ctx":"Old Monkey shouted,"},{"w":"climb","ipa":"/klaɪm/","zh":"爬","cue":7,"a":25.2,"b":25.72,"ctx":"“Hurry! Climb the tree!”"},{"w":"tree","ipa":"/triː/","zh":"树","cue":7,"a":26.52,"b":27.18,"ctx":"“Hurry! Climb the tree!”"},{"w":"hung","ipa":"/hʌŋ/","zh":"挂（hang 的过去式）","cue":8,"a":28.33,"b":28.99,"ctx":"They hung upside down,"},{"w":"tail","ipa":"/teɪl/","zh":"尾巴","cue":9,"a":32.1,"b":32.74,"ctx":"“Grab my tail! Pull!”"},{"w":"pull","ipa":"/pʊl/","zh":"拉","cue":9,"a":32.83,"b":33.47,"ctx":"“Grab my tail! Pull!”"},{"w":"touched","ipa":"/tʌtʃt/","zh":"碰、摸（过去式）","cue":10,"a":35.66,"b":36.64,"ctx":"Little Monkey touched the water."},{"w":"splash","ipa":"/splæʃ/","zh":"哗啦（水花声）","cue":11,"a":38.1,"b":39.53,"ctx":"Splish-splash!"},{"w":"broke","ipa":"/brəʊk/","zh":"破、碎（break 的过去式）","cue":12,"a":42.38,"b":43.88,"ctx":"The moon broke!"},{"w":"fault","ipa":"/fɔːlt/","zh":"过错","cue":13,"a":45.43,"b":46.28,"ctx":"It's my fault!"},{"w":"laughed","ipa":"/lɑːft/","zh":"笑了（过去式）","cue":14,"a":48.48,"b":49.68,"ctx":"Old Monkey laughed,"},{"w":"silly","ipa":"/ˈsɪli/","zh":"傻乎乎的","cue":16,"a":52.56,"b":53.02,"ctx":"Silly kids. Look, it's up there!"},{"w":"danced","ipa":"/dɑːnst/","zh":"跳舞（过去式）","cue":18,"a":57.33,"b":57.67,"ctx":"They danced, singing,"},{"w":"cry","ipa":"/kraɪ/","zh":"哭","cue":20,"a":62.12,"b":62.52,"ctx":"We won't cry, we won't cry!"},{"w":"byebye","ipa":"/ˌbaɪˈbaɪ/","zh":"再见","cue":19,"a":58.4,"b":59.08,"ctx":"Bye-bye moon, bye-bye moon!"}],"quiz":[{"q":"What did Little Monkey see one night?","zh":"一天晚上，小猴子看见了什么？","cue":0,"opts":["The moon in the well 井里的月亮","A big star 一颗大星星","The sun 太阳"],"ok":0},{"q":"Where did the moon fall?","zh":"月亮掉到哪里去了？","cue":2,"opts":["In the river 河里","In the well 井里","In the tree 树上"],"ok":1},{"q":"What did Old Monkey shout?","zh":"老猴子大声喊了什么？","cue":7,"opts":["\"Hurry! Climb the tree!\" 快爬到树上！","\"Let's go home!\" 我们回家吧！","\"Wake up!\" 起床啦！"],"ok":0},{"q":"Fill in: “Grab my ___! Pull!”","zh":"填空：抓住我的 ______！拉！","cue":9,"opts":["hand 手","tail 尾巴","leg 腿"],"ok":1},{"q":"What happened when Little Monkey touched the water?","zh":"小猴子一碰水，发生了什么？","cue":12,"opts":["The moon broke 月亮碎了","The moon sang 月亮唱起歌","The moon flew away 月亮飞走了"],"ok":0},{"q":"Where was the real moon?","zh":"真正的月亮在哪里？","cue":16,"opts":["In the water 水里","Up in the sky 天上","In the tree 树上"],"ok":1},{"q":"“Bye-bye moon, we won't ___!”","zh":"填空：再见月亮，我们不 ______！","cue":20,"opts":["cry 哭","sleep 睡","run 跑"],"ok":0}],"dur":63.74,"frames":["frames/p01.jpg","frames/p02.jpg","frames/p03.jpg","frames/p04.jpg","frames/p05.jpg","frames/p06.jpg","frames/p07.jpg","frames/p08.jpg","frames/p09.jpg","frames/p10.jpg","frames/p11.jpg","frames/p12.jpg","frames/p13.jpg","frames/p14.jpg","frames/p15.jpg","frames/p16.jpg","frames/p17.jpg","frames/p18.jpg","frames/p19.jpg","frames/p20.jpg","frames/p21.jpg"]};
 const AUDIO_SRC = "audio.mp3";
 const VIDEO_SRC = "video.mp4";
 
@@ -606,7 +738,7 @@ if (audio && !audio.getAttribute("src")) audio.setAttribute("src", AUDIO_SRC);
 
 let cueIdx = 0, playing = false, mode = "normal", speedIdx = 0;
 const SPEEDS = [1, 0.8, 0.6, 1.2];
-let stopAt = null, shadowBusy = false, shadowTimer = null, curWord = -1, spans = [];
+let stopAt = null, shadowBusy = false, shadowTimer = null, curWord = -1, spans = [], skipListScroll = false;
 
 const ICON_PLAY = '<path d="M8 5l11 7-11 7z" fill="currentColor"/>';
 const ICON_PAUSE = '<path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/>';
@@ -637,7 +769,7 @@ function setCue(i, doSeek) {
   buildLine(cueIdx);
   document.querySelectorAll("#script li").forEach((li, k) => li.classList.toggle("on", k === cueIdx));
   const active = document.querySelector("#script li.on");
-  if (active) active.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  if (active && !skipListScroll) active.scrollIntoView({ block: "nearest", behavior: "smooth" });
   document.querySelectorAll(".seg").forEach((s, k) => s.classList.toggle("on", k === cueIdx));
   if (doSeek) audio.currentTime = cues[cueIdx].s;
 }
@@ -750,9 +882,15 @@ function buildList() {
     li.querySelector(".en").textContent = c.en;
     li.querySelector(".zh").textContent = c.zh;
     li.addEventListener("click", () => {
+      const phone = isPhone();
+      skipListScroll = phone;
       setCue(i, true);
+      skipListScroll = false;
       playFrom(c.s);
-      if (isPhone()) $("#stage").scrollIntoView({ behavior: "smooth", block: "start" });
+      if (phone) {
+        const y = $("#stage").getBoundingClientRect().top + window.pageYOffset - 8;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      }
     });
     ol.appendChild(li);
   });
@@ -782,6 +920,14 @@ function tick() {
     playing = false;
     releaseAwake();
     updatePlayBtn();
+    if (kidActive() && kidAuto && kidIdx < cues.length - 1) {
+      kidPlaying = false;
+      kidIcon(false);
+      clearTimeout(kidTimer);
+      kidTimer = setTimeout(() => {
+        if (kidActive() && kidAuto) renderKid(kidIdx + 1, true);
+      }, 900);
+    }
   }
 
   const i = findCue(t);
@@ -891,9 +1037,14 @@ document.querySelectorAll(".tabs button").forEach((b) => {
     document.body.classList.toggle("compact", name !== "read");
     if (name === "video" && !videoReady) {
       $("#video").src = VIDEO_SRC;
+      try { $("#video").load(); } catch (e) {}
       videoReady = true;
     }
+    clearTimeout(kidTimer);
+    kidPlaying = false;
     if (name !== "read") { audio.pause(); playing = false; releaseAwake(); updatePlayBtn(); }
+    if (name === "kid") renderKid(kidIdx, false);
+    else kidIcon(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 });
@@ -1058,9 +1209,95 @@ setTimeout(() => {
   }, { passive: true });
 })();
 
+/* ---------- kid mode (4 岁小朋友：一页一张图，一个大按钮) ---------- */
+let kidIdx = 0, kidAuto = true, kidTimer = null, kidPlaying = false;
+function kidActive() {
+  const s = document.querySelector("#tab-kid");
+  return !!s && s.classList.contains("on");
+}
+function kidIcon(isPlaying) {
+  const el = document.querySelector("#kidPlayIcon");
+  if (!el) return;
+  el.innerHTML = isPlaying
+    ? '<path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/>'
+    : '<path d="M8 5l11 7-11 7z" fill="currentColor"/>';
+}
+function renderKid(i, playNow) {
+  kidIdx = Math.max(0, Math.min(cues.length - 1, i));
+  const cue = cues[kidIdx];
+  const img = document.querySelector("#kidImg");
+  img.src = DATA.frames[kidIdx];
+  document.querySelector("#kidLine").textContent = cue.en;
+  document.querySelector("#kidZh").textContent = cue.zh;
+  document.querySelector("#kidCount").textContent = (kidIdx + 1) + " / " + cues.length;
+  const dots = document.querySelector("#kidDots");
+  if (dots.children.length !== cues.length) {
+    dots.innerHTML = "";
+    for (let k = 0; k < cues.length; k++) dots.appendChild(document.createElement("i"));
+  }
+  Array.prototype.forEach.call(dots.children, (d, k) => d.classList.toggle("on", k === kidIdx));
+  if (DATA.frames[kidIdx + 1]) { const pre = new Image(); pre.src = DATA.frames[kidIdx + 1]; }
+
+  if (playNow) {
+    clearTimeout(kidTimer);
+    kidPlaying = true;
+    mode = "normal";
+    document.querySelector("#loop").classList.remove("on");
+    document.querySelector("#shadow").classList.remove("on");
+    audio.playbackRate = SPEEDS[speedIdx];
+    audio.currentTime = cue.s;
+    stopAt = cue.e + 0.12;
+    audio.play().catch(() => {});
+    playing = true;
+    keepAwake();
+    updatePlayBtn();
+  }
+  kidIcon(kidPlaying && !audio.paused);
+}
+
+document.querySelector("#kidPlay").addEventListener("click", () => {
+  if (kidPlaying && !audio.paused) {
+    audio.pause();
+    kidPlaying = false;
+    clearTimeout(kidTimer);
+    updatePlayBtn();
+    kidIcon(false);
+    return;
+  }
+  renderKid(kidIdx, true);
+});
+document.querySelector("#kidPrev").addEventListener("click", () => renderKid(kidIdx - 1, true));
+document.querySelector("#kidNext").addEventListener("click", () => renderKid(kidIdx + 1, true));
+document.querySelector("#kidAuto").addEventListener("click", () => {
+  kidAuto = !kidAuto;
+  document.querySelector("#kidAuto").classList.toggle("on", kidAuto);
+});
+document.querySelector("#kidHide").addEventListener("click", () => {
+  const on = document.querySelector("#kid").classList.toggle("hide-text");
+  const b = document.querySelector("#kidHide");
+  b.classList.toggle("on", on);
+  b.textContent = on ? "看文字" : "藏文字";
+});
+(function kidSwipe() {
+  const st = document.querySelector("#kidStage");
+  if (!st) return;
+  let x0 = 0, y0 = 0, moved = false;
+  st.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 1) return;
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; moved = false;
+  }, { passive: true });
+  st.addEventListener("touchmove", () => { moved = true; }, { passive: true });
+  st.addEventListener("touchend", (e) => {
+    if (!moved || !e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.6) renderKid(kidIdx + (dx < 0 ? 1 : -1), true);
+  }, { passive: true });
+})();
+
 /* ---------- init ---------- */
 wechatTip();
 buildLine(0);
+renderKid(0, false);
 buildProgress();
 buildList();
 buildCards();
@@ -1070,7 +1307,7 @@ $("#tdur").textContent = fmt(DATA.dur);
 updatePlayBtn();
 requestAnimationFrame(tick);
 
-window.__site = { cues, audio, get cueIdx() { return cueIdx; }, setCue, playFrom };
+window.__site = { cues, audio, data: DATA, get cueIdx() { return cueIdx; }, get kidIdx() { return kidIdx; }, setCue, playFrom, renderKid, get mode() { return mode; }, get speed() { return SPEEDS[speedIdx]; }, get stopAt() { return stopAt; }, togglePlay, step };
 </script>
 </body>
 </html>
