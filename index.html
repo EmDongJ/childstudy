@@ -462,6 +462,7 @@
 </div>
 
 <audio id="player" preload="auto" playsinline webkit-playsinline style="display:none"></audio>
+<audio id="zhPlayer" preload="none" style="display:none"></audio>
 <div class="wrap">
   <header class="hero">
     <button class="theme-btn" id="themeBtn" aria-label="切换护眼/夜间模式" title="护眼 / 夜间">
@@ -614,6 +615,7 @@
         </button>
         <button class="btn" id="speed" title="放慢 / 加快">1.0×</button>
         <button class="btn on" id="zhBtn" title="显示 / 隐藏中文（Z）">中文</button>
+        <button class="btn on" id="zhVoice" title="英文读完，再读一遍中文">中文音</button>
       </div>
 
       <div class="progress" id="progress"></div>
@@ -659,6 +661,7 @@
         <span class="kid-count" id="kidCount">1 / 21</span>
         <button class="btn on" id="kidAuto">自动翻页</button>
         <button class="btn" id="kidHide">藏文字</button>
+        <button class="btn on" id="kidVoice">中文音</button>
       </div>
     </div>
   </section>
@@ -685,7 +688,7 @@
 </div>
 
 <script>
-const DATA = {"cues":[{"s":0.07,"e":4.32,"en":"One night, little monkey saw the moon.","zh":"一天晚上，小猴子看见了月亮。","words":[{"t":"One","c":"one","a":0.07,"b":0.33},{"t":"night,","c":"night","a":0.55,"b":1.19},{"t":"little","c":"little","a":1.19,"b":2.08},{"t":"monkey","c":"monkey","a":2.08,"b":2.86},{"t":"saw","c":"saw","a":3.09,"b":3.4},{"t":"the","c":"the","a":3.49,"b":3.87},{"t":"moon.","c":"moon","a":3.87,"b":4.32}]},{"s":4.76,"e":9.87,"en":"Wow, it's so round and so bright!","zh":"哇，它又圆又亮！","words":[{"t":"Wow,","c":"wow","a":4.76,"b":5.97},{"t":"it's","c":"it's","a":6.22,"b":6.71},{"t":"so","c":"so","a":6.88,"b":7.08},{"t":"round","c":"round","a":7.08,"b":7.79},{"t":"and","c":"and","a":8.18,"b":8.32},{"t":"so","c":"so","a":8.53,"b":8.84},{"t":"bright!","c":"bright","a":8.95,"b":9.87}]},{"s":10.55,"e":13.88,"en":"Oh no! The moon fell in the well!","zh":"糟啦！月亮掉进井里了！","words":[{"t":"Oh","c":"oh","a":10.55,"b":10.63},{"t":"no!","c":"no","a":10.63,"b":10.96},{"t":"The","c":"the","a":10.96,"b":11.76},{"t":"moon","c":"moon","a":11.83,"b":12.26},{"t":"fell","c":"fell","a":12.31,"b":12.76},{"t":"in","c":"in","a":12.76,"b":13.01},{"t":"the","c":"the","a":13.01,"b":13.38},{"t":"well!","c":"well","a":13.38,"b":13.88}]},{"s":14.12,"e":15.73,"en":"Come, come see!","zh":"快来，快来看！","words":[{"t":"Come,","c":"come","a":14.12,"b":14.61},{"t":"come","c":"come","a":14.86,"b":15.36},{"t":"see!","c":"see","a":15.36,"b":15.73}]},{"s":16.05,"e":18.8,"en":"Big Monkey rushed over.","zh":"大猴子冲了过来。","words":[{"t":"Big","c":"big","a":16.05,"b":16.83},{"t":"Monkey","c":"monkey","a":16.86,"b":17.57},{"t":"rushed","c":"rushed","a":17.57,"b":18.29},{"t":"over.","c":"over","a":18.64,"b":18.8}]},{"s":18.92,"e":21.3,"en":"Oh no! Let's save it!","zh":"哎呀！咱们救它！","words":[{"t":"Oh","c":"oh","a":18.92,"b":19.48},{"t":"no!","c":"no","a":19.48,"b":20.04},{"t":"Let's","c":"let's","a":20.04,"b":20.76},{"t":"save","c":"save","a":20.76,"b":21.08},{"t":"it!","c":"it","a":21.08,"b":21.3}]},{"s":21.47,"e":24.04,"en":"Old Monkey shouted,","zh":"老猴子急忙大喊：","words":[{"t":"Old","c":"old","a":21.47,"b":21.73},{"t":"Monkey","c":"monkey","a":21.94,"b":22.86},{"t":"shouted,","c":"shouted","a":23.01,"b":24.04}]},{"s":24.49,"e":27.18,"en":"“Hurry! Climb the tree!”","zh":"“快！爬到树上去！”","words":[{"t":"“Hurry!","c":"hurry","a":24.49,"b":25.2},{"t":"Climb","c":"climb","a":25.2,"b":25.72},{"t":"the","c":"the","a":26.08,"b":26.52},{"t":"tree!”","c":"tree","a":26.52,"b":27.18}]},{"s":27.67,"e":30.72,"en":"They hung upside down,","zh":"它们倒挂着，","words":[{"t":"They","c":"they","a":27.67,"b":28.33},{"t":"hung","c":"hung","a":28.33,"b":28.99},{"t":"upside","c":"upside","a":28.99,"b":29.98},{"t":"down,","c":"down","a":29.98,"b":30.72}]},{"s":30.94,"e":33.56,"en":"“Grab my tail! Pull!”","zh":"“抓住我的尾巴！拉！”","words":[{"t":"“Grab","c":"grab","a":30.94,"b":31.58},{"t":"my","c":"my","a":31.67,"b":32.05},{"t":"tail!","c":"tail","a":32.1,"b":32.74},{"t":"Pull!”","c":"pull","a":32.83,"b":33.47}]},{"s":33.98,"e":37.76,"en":"Little Monkey touched the water.","zh":"小猴子碰了碰水，","words":[{"t":"Little","c":"little","a":33.98,"b":34.82},{"t":"Monkey","c":"monkey","a":34.82,"b":35.66},{"t":"touched","c":"touched","a":35.66,"b":36.64},{"t":"the","c":"the","a":36.64,"b":37.06},{"t":"water.","c":"water","a":37.06,"b":37.76}]},{"s":38.1,"e":39.72,"en":"Splish-splash!","zh":"哗啦哗啦！","words":[{"t":"Splish-splash!","c":"splishsplash","a":38.1,"b":39.53}]},{"s":40.31,"e":43.88,"en":"The moon broke!","zh":"月亮碎了！","words":[{"t":"The","c":"the","a":40.31,"b":41.2},{"t":"moon","c":"moon","a":41.2,"b":42.38},{"t":"broke!","c":"broke","a":42.38,"b":43.88}]},{"s":44.22,"e":46.28,"en":"It's my fault!","zh":"都怪我！","words":[{"t":"It's","c":"it's","a":44.22,"b":44.92},{"t":"my","c":"my","a":44.92,"b":45.16},{"t":"fault!","c":"fault","a":45.43,"b":46.28}]},{"s":46.97,"e":49.68,"en":"Old Monkey laughed,","zh":"老猴子笑了，","words":[{"t":"Old","c":"old","a":46.97,"b":47.38},{"t":"Monkey","c":"monkey","a":47.38,"b":48.48},{"t":"laughed,","c":"laughed","a":48.48,"b":49.68}]},{"s":50.13,"e":52.56,"en":"Ha ha ha ha ha!","zh":"哈哈哈哈哈！","words":[{"t":"Ha","c":"ha","a":50.13,"b":50.56},{"t":"ha","c":"ha","a":50.62,"b":51.04},{"t":"ha","c":"ha","a":51.1,"b":51.53},{"t":"ha","c":"ha","a":51.59,"b":52.02},{"t":"ha!","c":"ha","a":52.07,"b":52.5}]},{"s":52.56,"e":55.15,"en":"Silly kids. Look, it's up there!","zh":"傻孩子。看，在天上呢！","words":[{"t":"Silly","c":"silly","a":52.56,"b":53.02},{"t":"kids.","c":"kids","a":53.08,"b":53.46},{"t":"Look,","c":"look","a":53.51,"b":53.89},{"t":"it's","c":"it's","a":53.94,"b":54.32},{"t":"up","c":"up","a":54.37,"b":54.6},{"t":"there!","c":"there","a":54.63,"b":55.09}]},{"s":55.49,"e":57.05,"en":"Wow!","zh":"哇！","words":[{"t":"Wow!","c":"wow","a":55.49,"b":56.66}]},{"s":57.05,"e":58.16,"en":"They danced, singing,","zh":"它们唱唱跳跳，","words":[{"t":"They","c":"they","a":57.05,"b":57.29},{"t":"danced,","c":"danced","a":57.33,"b":57.67},{"t":"singing,","c":"singing","a":57.72,"b":58.11}]},{"s":58.4,"e":61.04,"en":"Bye-bye moon, bye-bye moon!","zh":"再见月亮，再见月亮！","words":[{"t":"Bye-bye","c":"byebye","a":58.4,"b":59.08},{"t":"moon,","c":"moon","a":59.17,"b":59.65},{"t":"bye-bye","c":"byebye","a":59.72,"b":60.4},{"t":"moon!","c":"moon","a":60.49,"b":60.97}]},{"s":61.28,"e":63.74,"en":"We won't cry, we won't cry!","zh":"我们不哭啦，我们不哭啦！","words":[{"t":"We","c":"we","a":61.28,"b":61.52},{"t":"won't","c":"won't","a":61.52,"b":62.12},{"t":"cry,","c":"cry","a":62.12,"b":62.52},{"t":"we","c":"we","a":62.64,"b":62.76},{"t":"won't","c":"won't","a":62.76,"b":63.08},{"t":"cry!","c":"cry","a":63.08,"b":63.72}]}],"cards":[{"w":"moon","ipa":"/muːn/","zh":"月亮","cue":0,"a":3.87,"b":4.32,"ctx":"One night, little monkey saw the moon."},{"w":"round","ipa":"/raʊnd/","zh":"圆的","cue":1,"a":7.08,"b":7.79,"ctx":"Wow, it's so round and so bright!"},{"w":"bright","ipa":"/braɪt/","zh":"明亮的","cue":1,"a":8.95,"b":9.87,"ctx":"Wow, it's so round and so bright!"},{"w":"well","ipa":"/wel/","zh":"井","cue":2,"a":13.38,"b":13.88,"ctx":"Oh no! The moon fell in the well!"},{"w":"save","ipa":"/seɪv/","zh":"救","cue":5,"a":20.76,"b":21.08,"ctx":"Oh no! Let's save it!"},{"w":"shouted","ipa":"/ˈʃaʊtɪd/","zh":"喊叫（过去式）","cue":6,"a":23.01,"b":24.04,"ctx":"Old Monkey shouted,"},{"w":"climb","ipa":"/klaɪm/","zh":"爬","cue":7,"a":25.2,"b":25.72,"ctx":"“Hurry! Climb the tree!”"},{"w":"tree","ipa":"/triː/","zh":"树","cue":7,"a":26.52,"b":27.18,"ctx":"“Hurry! Climb the tree!”"},{"w":"hung","ipa":"/hʌŋ/","zh":"挂（hang 的过去式）","cue":8,"a":28.33,"b":28.99,"ctx":"They hung upside down,"},{"w":"tail","ipa":"/teɪl/","zh":"尾巴","cue":9,"a":32.1,"b":32.74,"ctx":"“Grab my tail! Pull!”"},{"w":"pull","ipa":"/pʊl/","zh":"拉","cue":9,"a":32.83,"b":33.47,"ctx":"“Grab my tail! Pull!”"},{"w":"touched","ipa":"/tʌtʃt/","zh":"碰、摸（过去式）","cue":10,"a":35.66,"b":36.64,"ctx":"Little Monkey touched the water."},{"w":"splash","ipa":"/splæʃ/","zh":"哗啦（水花声）","cue":11,"a":38.1,"b":39.53,"ctx":"Splish-splash!"},{"w":"broke","ipa":"/brəʊk/","zh":"破、碎（break 的过去式）","cue":12,"a":42.38,"b":43.88,"ctx":"The moon broke!"},{"w":"fault","ipa":"/fɔːlt/","zh":"过错","cue":13,"a":45.43,"b":46.28,"ctx":"It's my fault!"},{"w":"laughed","ipa":"/lɑːft/","zh":"笑了（过去式）","cue":14,"a":48.48,"b":49.68,"ctx":"Old Monkey laughed,"},{"w":"silly","ipa":"/ˈsɪli/","zh":"傻乎乎的","cue":16,"a":52.56,"b":53.02,"ctx":"Silly kids. Look, it's up there!"},{"w":"danced","ipa":"/dɑːnst/","zh":"跳舞（过去式）","cue":18,"a":57.33,"b":57.67,"ctx":"They danced, singing,"},{"w":"cry","ipa":"/kraɪ/","zh":"哭","cue":20,"a":62.12,"b":62.52,"ctx":"We won't cry, we won't cry!"},{"w":"byebye","ipa":"/ˌbaɪˈbaɪ/","zh":"再见","cue":19,"a":58.4,"b":59.08,"ctx":"Bye-bye moon, bye-bye moon!"}],"quiz":[{"q":"What did Little Monkey see one night?","zh":"一天晚上，小猴子看见了什么？","cue":0,"opts":["The moon in the well 井里的月亮","A big star 一颗大星星","The sun 太阳"],"ok":0},{"q":"Where did the moon fall?","zh":"月亮掉到哪里去了？","cue":2,"opts":["In the river 河里","In the well 井里","In the tree 树上"],"ok":1},{"q":"What did Old Monkey shout?","zh":"老猴子大声喊了什么？","cue":7,"opts":["\"Hurry! Climb the tree!\" 快爬到树上！","\"Let's go home!\" 我们回家吧！","\"Wake up!\" 起床啦！"],"ok":0},{"q":"Fill in: “Grab my ___! Pull!”","zh":"填空：抓住我的 ______！拉！","cue":9,"opts":["hand 手","tail 尾巴","leg 腿"],"ok":1},{"q":"What happened when Little Monkey touched the water?","zh":"小猴子一碰水，发生了什么？","cue":12,"opts":["The moon broke 月亮碎了","The moon sang 月亮唱起歌","The moon flew away 月亮飞走了"],"ok":0},{"q":"Where was the real moon?","zh":"真正的月亮在哪里？","cue":16,"opts":["In the water 水里","Up in the sky 天上","In the tree 树上"],"ok":1},{"q":"“Bye-bye moon, we won't ___!”","zh":"填空：再见月亮，我们不 ______！","cue":20,"opts":["cry 哭","sleep 睡","run 跑"],"ok":0}],"dur":63.74,"frames":["frames/p01.jpg","frames/p02.jpg","frames/p03.jpg","frames/p04.jpg","frames/p05.jpg","frames/p06.jpg","frames/p07.jpg","frames/p08.jpg","frames/p09.jpg","frames/p10.jpg","frames/p11.jpg","frames/p12.jpg","frames/p13.jpg","frames/p14.jpg","frames/p15.jpg","frames/p16.jpg","frames/p17.jpg","frames/p18.jpg","frames/p19.jpg","frames/p20.jpg","frames/p21.jpg"]};
+const DATA = {"cues":[{"s":0.07,"e":4.32,"en":"One night, little monkey saw the moon.","zh":"一天晚上，小猴子看见了月亮。","words":[{"t":"One","c":"one","a":0.07,"b":0.33},{"t":"night,","c":"night","a":0.55,"b":1.19},{"t":"little","c":"little","a":1.19,"b":2.08},{"t":"monkey","c":"monkey","a":2.08,"b":2.86},{"t":"saw","c":"saw","a":3.09,"b":3.4},{"t":"the","c":"the","a":3.49,"b":3.87},{"t":"moon.","c":"moon","a":3.87,"b":4.32}]},{"s":4.76,"e":9.87,"en":"Wow, it's so round and so bright!","zh":"哇，它又圆又亮！","words":[{"t":"Wow,","c":"wow","a":4.76,"b":5.97},{"t":"it's","c":"it's","a":6.22,"b":6.71},{"t":"so","c":"so","a":6.88,"b":7.08},{"t":"round","c":"round","a":7.08,"b":7.79},{"t":"and","c":"and","a":8.18,"b":8.32},{"t":"so","c":"so","a":8.53,"b":8.84},{"t":"bright!","c":"bright","a":8.95,"b":9.87}]},{"s":10.55,"e":13.88,"en":"Oh no! The moon fell in the well!","zh":"糟啦！月亮掉进井里了！","words":[{"t":"Oh","c":"oh","a":10.55,"b":10.63},{"t":"no!","c":"no","a":10.63,"b":10.96},{"t":"The","c":"the","a":10.96,"b":11.76},{"t":"moon","c":"moon","a":11.83,"b":12.26},{"t":"fell","c":"fell","a":12.31,"b":12.76},{"t":"in","c":"in","a":12.76,"b":13.01},{"t":"the","c":"the","a":13.01,"b":13.38},{"t":"well!","c":"well","a":13.38,"b":13.88}]},{"s":14.12,"e":15.73,"en":"Come, come see!","zh":"快来，快来看！","words":[{"t":"Come,","c":"come","a":14.12,"b":14.61},{"t":"come","c":"come","a":14.86,"b":15.36},{"t":"see!","c":"see","a":15.36,"b":15.73}]},{"s":16.05,"e":18.8,"en":"Big Monkey rushed over.","zh":"大猴子冲了过来。","words":[{"t":"Big","c":"big","a":16.05,"b":16.83},{"t":"Monkey","c":"monkey","a":16.86,"b":17.57},{"t":"rushed","c":"rushed","a":17.57,"b":18.29},{"t":"over.","c":"over","a":18.64,"b":18.8}]},{"s":18.92,"e":21.3,"en":"Oh no! Let's save it!","zh":"哎呀！咱们救它！","words":[{"t":"Oh","c":"oh","a":18.92,"b":19.48},{"t":"no!","c":"no","a":19.48,"b":20.04},{"t":"Let's","c":"let's","a":20.04,"b":20.76},{"t":"save","c":"save","a":20.76,"b":21.08},{"t":"it!","c":"it","a":21.08,"b":21.3}]},{"s":21.47,"e":24.04,"en":"Old Monkey shouted,","zh":"老猴子急忙大喊：","words":[{"t":"Old","c":"old","a":21.47,"b":21.73},{"t":"Monkey","c":"monkey","a":21.94,"b":22.86},{"t":"shouted,","c":"shouted","a":23.01,"b":24.04}]},{"s":24.49,"e":27.18,"en":"“Hurry! Climb the tree!”","zh":"“快！爬到树上去！”","words":[{"t":"“Hurry!","c":"hurry","a":24.49,"b":25.2},{"t":"Climb","c":"climb","a":25.2,"b":25.72},{"t":"the","c":"the","a":26.08,"b":26.52},{"t":"tree!”","c":"tree","a":26.52,"b":27.18}]},{"s":27.67,"e":30.72,"en":"They hung upside down,","zh":"它们倒挂着，","words":[{"t":"They","c":"they","a":27.67,"b":28.33},{"t":"hung","c":"hung","a":28.33,"b":28.99},{"t":"upside","c":"upside","a":28.99,"b":29.98},{"t":"down,","c":"down","a":29.98,"b":30.72}]},{"s":30.94,"e":33.56,"en":"“Grab my tail! Pull!”","zh":"“抓住我的尾巴！拉！”","words":[{"t":"“Grab","c":"grab","a":30.94,"b":31.58},{"t":"my","c":"my","a":31.67,"b":32.05},{"t":"tail!","c":"tail","a":32.1,"b":32.74},{"t":"Pull!”","c":"pull","a":32.83,"b":33.47}]},{"s":33.98,"e":37.76,"en":"Little Monkey touched the water.","zh":"小猴子碰了碰水，","words":[{"t":"Little","c":"little","a":33.98,"b":34.82},{"t":"Monkey","c":"monkey","a":34.82,"b":35.66},{"t":"touched","c":"touched","a":35.66,"b":36.64},{"t":"the","c":"the","a":36.64,"b":37.06},{"t":"water.","c":"water","a":37.06,"b":37.76}]},{"s":38.1,"e":39.72,"en":"Splish-splash!","zh":"哗啦哗啦！","words":[{"t":"Splish-splash!","c":"splishsplash","a":38.1,"b":39.53}]},{"s":40.31,"e":43.88,"en":"The moon broke!","zh":"月亮碎了！","words":[{"t":"The","c":"the","a":40.31,"b":41.2},{"t":"moon","c":"moon","a":41.2,"b":42.38},{"t":"broke!","c":"broke","a":42.38,"b":43.88}]},{"s":44.22,"e":46.28,"en":"It's my fault!","zh":"都怪我！","words":[{"t":"It's","c":"it's","a":44.22,"b":44.92},{"t":"my","c":"my","a":44.92,"b":45.16},{"t":"fault!","c":"fault","a":45.43,"b":46.28}]},{"s":46.97,"e":49.68,"en":"Old Monkey laughed,","zh":"老猴子笑了，","words":[{"t":"Old","c":"old","a":46.97,"b":47.38},{"t":"Monkey","c":"monkey","a":47.38,"b":48.48},{"t":"laughed,","c":"laughed","a":48.48,"b":49.68}]},{"s":50.13,"e":52.56,"en":"Ha ha ha ha ha!","zh":"哈哈哈哈哈！","words":[{"t":"Ha","c":"ha","a":50.13,"b":50.56},{"t":"ha","c":"ha","a":50.62,"b":51.04},{"t":"ha","c":"ha","a":51.1,"b":51.53},{"t":"ha","c":"ha","a":51.59,"b":52.02},{"t":"ha!","c":"ha","a":52.07,"b":52.5}]},{"s":52.56,"e":55.15,"en":"Silly kids. Look, it's up there!","zh":"傻孩子。看，在天上呢！","words":[{"t":"Silly","c":"silly","a":52.56,"b":53.02},{"t":"kids.","c":"kids","a":53.08,"b":53.46},{"t":"Look,","c":"look","a":53.51,"b":53.89},{"t":"it's","c":"it's","a":53.94,"b":54.32},{"t":"up","c":"up","a":54.37,"b":54.6},{"t":"there!","c":"there","a":54.63,"b":55.09}]},{"s":55.49,"e":57.05,"en":"Wow!","zh":"哇！","words":[{"t":"Wow!","c":"wow","a":55.49,"b":56.66}]},{"s":57.05,"e":58.16,"en":"They danced, singing,","zh":"它们唱唱跳跳，","words":[{"t":"They","c":"they","a":57.05,"b":57.29},{"t":"danced,","c":"danced","a":57.33,"b":57.67},{"t":"singing,","c":"singing","a":57.72,"b":58.11}]},{"s":58.4,"e":61.04,"en":"Bye-bye moon, bye-bye moon!","zh":"再见月亮，再见月亮！","words":[{"t":"Bye-bye","c":"byebye","a":58.4,"b":59.08},{"t":"moon,","c":"moon","a":59.17,"b":59.65},{"t":"bye-bye","c":"byebye","a":59.72,"b":60.4},{"t":"moon!","c":"moon","a":60.49,"b":60.97}]},{"s":61.28,"e":63.74,"en":"We won't cry, we won't cry!","zh":"我们不哭啦，我们不哭啦！","words":[{"t":"We","c":"we","a":61.28,"b":61.52},{"t":"won't","c":"won't","a":61.52,"b":62.12},{"t":"cry,","c":"cry","a":62.12,"b":62.52},{"t":"we","c":"we","a":62.64,"b":62.76},{"t":"won't","c":"won't","a":62.76,"b":63.08},{"t":"cry!","c":"cry","a":63.08,"b":63.72}]}],"cards":[{"w":"moon","ipa":"/muːn/","zh":"月亮","cue":0,"a":3.87,"b":4.32,"ctx":"One night, little monkey saw the moon."},{"w":"round","ipa":"/raʊnd/","zh":"圆的","cue":1,"a":7.08,"b":7.79,"ctx":"Wow, it's so round and so bright!"},{"w":"bright","ipa":"/braɪt/","zh":"明亮的","cue":1,"a":8.95,"b":9.87,"ctx":"Wow, it's so round and so bright!"},{"w":"well","ipa":"/wel/","zh":"井","cue":2,"a":13.38,"b":13.88,"ctx":"Oh no! The moon fell in the well!"},{"w":"save","ipa":"/seɪv/","zh":"救","cue":5,"a":20.76,"b":21.08,"ctx":"Oh no! Let's save it!"},{"w":"shouted","ipa":"/ˈʃaʊtɪd/","zh":"喊叫（过去式）","cue":6,"a":23.01,"b":24.04,"ctx":"Old Monkey shouted,"},{"w":"climb","ipa":"/klaɪm/","zh":"爬","cue":7,"a":25.2,"b":25.72,"ctx":"“Hurry! Climb the tree!”"},{"w":"tree","ipa":"/triː/","zh":"树","cue":7,"a":26.52,"b":27.18,"ctx":"“Hurry! Climb the tree!”"},{"w":"hung","ipa":"/hʌŋ/","zh":"挂（hang 的过去式）","cue":8,"a":28.33,"b":28.99,"ctx":"They hung upside down,"},{"w":"tail","ipa":"/teɪl/","zh":"尾巴","cue":9,"a":32.1,"b":32.74,"ctx":"“Grab my tail! Pull!”"},{"w":"pull","ipa":"/pʊl/","zh":"拉","cue":9,"a":32.83,"b":33.47,"ctx":"“Grab my tail! Pull!”"},{"w":"touched","ipa":"/tʌtʃt/","zh":"碰、摸（过去式）","cue":10,"a":35.66,"b":36.64,"ctx":"Little Monkey touched the water."},{"w":"splash","ipa":"/splæʃ/","zh":"哗啦（水花声）","cue":11,"a":38.1,"b":39.53,"ctx":"Splish-splash!"},{"w":"broke","ipa":"/brəʊk/","zh":"破、碎（break 的过去式）","cue":12,"a":42.38,"b":43.88,"ctx":"The moon broke!"},{"w":"fault","ipa":"/fɔːlt/","zh":"过错","cue":13,"a":45.43,"b":46.28,"ctx":"It's my fault!"},{"w":"laughed","ipa":"/lɑːft/","zh":"笑了（过去式）","cue":14,"a":48.48,"b":49.68,"ctx":"Old Monkey laughed,"},{"w":"silly","ipa":"/ˈsɪli/","zh":"傻乎乎的","cue":16,"a":52.56,"b":53.02,"ctx":"Silly kids. Look, it's up there!"},{"w":"danced","ipa":"/dɑːnst/","zh":"跳舞（过去式）","cue":18,"a":57.33,"b":57.67,"ctx":"They danced, singing,"},{"w":"cry","ipa":"/kraɪ/","zh":"哭","cue":20,"a":62.12,"b":62.52,"ctx":"We won't cry, we won't cry!"},{"w":"byebye","ipa":"/ˌbaɪˈbaɪ/","zh":"再见","cue":19,"a":58.4,"b":59.08,"ctx":"Bye-bye moon, bye-bye moon!"}],"quiz":[{"q":"What did Little Monkey see one night?","zh":"一天晚上，小猴子看见了什么？","cue":0,"opts":["The moon in the well 井里的月亮","A big star 一颗大星星","The sun 太阳"],"ok":0},{"q":"Where did the moon fall?","zh":"月亮掉到哪里去了？","cue":2,"opts":["In the river 河里","In the well 井里","In the tree 树上"],"ok":1},{"q":"What did Old Monkey shout?","zh":"老猴子大声喊了什么？","cue":7,"opts":["\"Hurry! Climb the tree!\" 快爬到树上！","\"Let's go home!\" 我们回家吧！","\"Wake up!\" 起床啦！"],"ok":0},{"q":"Fill in: “Grab my ___! Pull!”","zh":"填空：抓住我的 ______！拉！","cue":9,"opts":["hand 手","tail 尾巴","leg 腿"],"ok":1},{"q":"What happened when Little Monkey touched the water?","zh":"小猴子一碰水，发生了什么？","cue":12,"opts":["The moon broke 月亮碎了","The moon sang 月亮唱起歌","The moon flew away 月亮飞走了"],"ok":0},{"q":"Where was the real moon?","zh":"真正的月亮在哪里？","cue":16,"opts":["In the water 水里","Up in the sky 天上","In the tree 树上"],"ok":1},{"q":"“Bye-bye moon, we won't ___!”","zh":"填空：再见月亮，我们不 ______！","cue":20,"opts":["cry 哭","sleep 睡","run 跑"],"ok":0}],"dur":63.74,"frames":["frames/p01.jpg","frames/p02.jpg","frames/p03.jpg","frames/p04.jpg","frames/p05.jpg","frames/p06.jpg","frames/p07.jpg","frames/p08.jpg","frames/p09.jpg","frames/p10.jpg","frames/p11.jpg","frames/p12.jpg","frames/p13.jpg","frames/p14.jpg","frames/p15.jpg","frames/p16.jpg","frames/p17.jpg","frames/p18.jpg","frames/p19.jpg","frames/p20.jpg","frames/p21.jpg"],"zh":["zh/p01.mp3","zh/p02.mp3","zh/p03.mp3","zh/p04.mp3","zh/p05.mp3","zh/p06.mp3","zh/p07.mp3","zh/p08.mp3","zh/p09.mp3","zh/p10.mp3","zh/p11.mp3","zh/p12.mp3","zh/p13.mp3","zh/p14.mp3","zh/p15.mp3","zh/p16.mp3","zh/p17.mp3","zh/p18.mp3","zh/p19.mp3","zh/p20.mp3","zh/p21.mp3"]};
 const AUDIO_SRC = "audio.mp3";
 const VIDEO_SRC = "video.mp4";
 
@@ -733,12 +736,14 @@ $("#themeBtn").addEventListener("click", () => {
 });
 
 /* ---------- audio ---------- */
+const zhAudio = document.getElementById("zhPlayer");
 const audio = document.getElementById("player");
 if (audio && !audio.getAttribute("src")) audio.setAttribute("src", AUDIO_SRC);
 
 let cueIdx = 0, playing = false, mode = "normal", speedIdx = 0;
 const SPEEDS = [1, 0.8, 0.6, 1.2];
 let stopAt = null, shadowBusy = false, shadowTimer = null, curWord = -1, spans = [], skipListScroll = false;
+let zhVoiceOn = true, zhPlaying = false;
 
 const ICON_PLAY = '<path d="M8 5l11 7-11 7z" fill="currentColor"/>';
 const ICON_PAUSE = '<path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/>';
@@ -795,6 +800,7 @@ function togglePlay() {
   } else {
     audio.pause();
     playing = false;
+    stopZh();
     releaseAwake();
   }
   updatePlayBtn();
@@ -856,6 +862,57 @@ if ("mediaSession" in navigator) {
   } catch (e) {}
 }
 
+/* ---------- Chinese narration after each English line ---------- */
+function syncZhButtons() {
+  ["#zhVoice", "#kidVoice"].forEach((sel) => {
+    const b = document.querySelector(sel);
+    if (b) b.classList.toggle("on", zhVoiceOn);
+  });
+}
+function stopZh() {
+  zhPlaying = false;
+  try { zhAudio.pause(); } catch (e) {}
+}
+function speakZh(i, done) {
+  const src = DATA.zh && DATA.zh[i];
+  if (!src) { if (done) done(); return; }
+  zhPlaying = true;
+  try {
+    zhAudio.src = src;
+    zhAudio.currentTime = 0;
+    zhAudio.onended = () => { zhPlaying = false; if (done) done(); };
+    zhAudio.onerror = () => { zhPlaying = false; if (done) done(); };
+    zhAudio.play().catch(() => { zhPlaying = false; if (done) done(); });
+  } catch (e) {
+    zhPlaying = false;
+    if (done) done();
+  }
+}
+function cueBoundaryZh() {
+  audio.pause();
+  playing = false;
+  updatePlayBtn();
+  const at = cueIdx;
+  speakZh(at, () => {
+    if (mode === "loop") {
+      setCue(at, true);
+      playFrom(cues[at].s);
+    } else if (at < cues.length - 1) {
+      setCue(at + 1, true);
+      playFrom(cues[at + 1].s);
+    }
+  });
+}
+["#zhVoice", "#kidVoice"].forEach((sel) => {
+  const b = document.querySelector(sel);
+  if (!b) return;
+  b.addEventListener("click", () => {
+    zhVoiceOn = !zhVoiceOn;
+    syncZhButtons();
+    if (!zhVoiceOn) stopZh();
+  });
+});
+syncZhButtons();
 /* ---------- progress ---------- */
 function buildProgress() {
   const p = $("#progress");
@@ -920,13 +977,20 @@ function tick() {
     playing = false;
     releaseAwake();
     updatePlayBtn();
-    if (kidActive() && kidAuto && kidIdx < cues.length - 1) {
+    if (kidActive()) {
       kidPlaying = false;
       kidIcon(false);
       clearTimeout(kidTimer);
-      kidTimer = setTimeout(() => {
-        if (kidActive() && kidAuto) renderKid(kidIdx + 1, true);
-      }, 900);
+      const at = kidIdx;
+      if (zhVoiceOn) {
+        speakZh(at, () => {
+          if (kidActive() && kidAuto && at < cues.length - 1) renderKid(at + 1, true);
+        });
+      } else if (kidAuto && at < cues.length - 1) {
+        kidTimer = setTimeout(() => {
+          if (kidActive() && kidAuto) renderKid(at + 1, true);
+        }, 900);
+      }
     }
   }
 
@@ -952,9 +1016,10 @@ function tick() {
   $("#seek").value = t;
   $("#tcur").textContent = fmt(t);
 
-  if (!audio.paused) {
-    if (mode === "loop" && t >= cue.e - 0.02 && !shadowBusy) audio.currentTime = cue.s;
-    if (mode === "shadow" && t >= cue.e - 0.02 && !shadowBusy && cueIdx < cues.length - 1) startShadowPause();
+  if (!audio.paused && t >= cue.e - 0.02 && !shadowBusy && !zhPlaying) {
+    if (mode === "shadow" && cueIdx < cues.length - 1) startShadowPause();
+    else if (zhVoiceOn) cueBoundaryZh();
+    else if (mode === "loop") audio.currentTime = cue.s;
   }
   requestAnimationFrame(tick);
 }
@@ -1042,6 +1107,7 @@ document.querySelectorAll(".tabs button").forEach((b) => {
     }
     clearTimeout(kidTimer);
     kidPlaying = false;
+    stopZh();
     if (name !== "read") { audio.pause(); playing = false; releaseAwake(); updatePlayBtn(); }
     if (name === "kid") renderKid(kidIdx, false);
     else kidIcon(false);
