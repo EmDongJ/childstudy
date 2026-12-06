@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a1f35">
+<title>猴子捞月 · 演讲幻灯片</title>
+<style>
+  :root{
+    --bg:#141828; --panel:rgba(20,24,40,.55); --line:rgba(255,255,255,.14);
+    --text:#fff; --sub:#cdd3e6; --primary:#ff9f45; --primary2:#ff7a3d;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);font-family:"Segoe UI",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-tap-highlight-color:transparent}
+  .deck{position:fixed;top:0;right:0;bottom:0;left:0}
+
+  .slide{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .55s ease}
+  .slide.on{opacity:1;pointer-events:auto;z-index:2}
+
+  .media{flex:1 1 62%;position:relative;overflow:hidden;background:#0b0f20;min-height:0}
+  .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 6s ease-out forwards}
+  @keyframes kb{from{transform:scale(1.03)}to{transform:scale(1.14)}}
+  .media .grad{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,rgba(11,15,32,0),rgba(11,15,32,.78));pointer-events:none}
+
+  .body{flex:0 0 auto;padding:20px 22px 18px;text-align:center;color:var(--text);background:linear-gradient(180deg,#10152a,#161b34)}
+  .body .en{font-size:clamp(22px,5.4vw,38px);font-weight:800;line-height:1.28;letter-spacing:.3px;min-height:1.4em}
+  .body .zh{color:var(--sub);font-size:clamp(15px,3.6vw,22px);margin-top:10px;line-height:1.5}
+  .body .act{margin-top:14px;display:inline-block;font-size:14px;font-weight:700;color:#ffd9a8;background:rgba(255,159,69,.14);border:1px solid rgba(255,159,69,.4);padding:7px 14px;border-radius:999px}
+  .body .act:empty{display:none}
+
+  .page-tag{position:absolute;top:12px;left:14px;z-index:3;font-size:12px;font-weight:800;color:#fff;background:rgba(20,24,40,.6);padding:4px 11px;border-radius:999px}
+
+  /* title slide */
+  .slide.cover .media{flex:1 1 100%}
+  .slide.cover .media .title-box{position:absolute;left:0;right:0;bottom:14%;text-align:center;padding:0 20px;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+  .slide.cover .title-box h1{margin:0;font-size:clamp(30px,7vw,56px);letter-spacing:1px}
+  .slide.cover .title-box p{margin:10px 0 0;color:#ffe2b8;font-size:clamp(14px,3.4vw,20px)}
+
+  /* controls */
+  .topbar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:linear-gradient(180deg,rgba(11,15,32,.82),rgba(11,15,32,0))}
+  .brand{font-size:14px;font-weight:800;color:#ffe2b8;white-space:nowrap}
+  .mode{display:flex;gap:2px;padding:2px;background:rgba(255,255,255,.1);border-radius:999px}
+  .mode button{border:none;background:transparent;font:inherit;font-size:12px;font-weight:800;color:#cdd3e6;padding:6px 10px;border-radius:999px;cursor:pointer}
+  .mode button.on{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#2a1504}
+  .timer{margin-left:auto;font-size:13px;font-weight:800;color:#fff;background:rgba(20,24,40,.55);padding:6px 12px;border-radius:999px;font-variant-numeric:tabular-nums}
+
+  .controls{position:fixed;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));z-index:20;display:flex;justify-content:center;gap:10px}
+  .ctrl{width:52px;height:52px;border-radius:50%;border:none;cursor:pointer;font-size:20px;color:#fff;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center}
+  .ctrl.play{width:66px;height:66px;background:linear-gradient(135deg,var(--primary),var(--primary2));border:none;color:#2a1504;font-size:22px}
+  .ctrl svg{width:22px;height:22px}
+
+  .dots{position:fixed;left:12px;right:12px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:20;display:flex;justify-content:center;gap:5px;flex-wrap:wrap}
+  .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.28)}
+  .dots i.on{background:var(--primary);transform:scale(1.4)}
+
+  .progress{position:fixed;left:0;right:0;top:0;height:3px;z-index:30;background:rgba(255,255,255,.1)}
+  .progress .bar{height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--primary2));transition:width .2s linear}
+
+  @media (orientation: landscape) and (min-width:700px){
+    .slide{flex-direction:row}
+    .media{flex:1 1 56%;height:100%}
+    .body{flex:1 1 44%;height:100%;display:flex;flex-direction:column;justify-content:center;padding:40px 46px;text-align:left;align-items:flex-start}
+    .body .en{font-size:clamp(24px,3.4vw,40px)}
+    .body .zh{font-size:clamp(15px,2.2vw,24px);margin-top:14px}
+    .body .act{margin-top:18px;font-size:15px}
+  }
+</style>
+</head>
+<body>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="deck" id="deck"></div>
+
+<div class="topbar">
+  <span class="brand">🐒 猴子捞月 · 我的演讲</span>
+  <div class="mode" id="mode">
+    <button data-mode="short" class="on">精简 8 句</button>
+    <button data-mode="full">完整 21 句</button>
+  </div>
+  <span class="timer" id="timer">⏱ 00:00</span>
+</div>
+
+<div class="dots" id="dots"></div>
+
+<div class="controls">
+  <button class="ctrl" id="prev" aria-label="上一页">
+    <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="ctrl play" id="play" aria-label="播放/暂停">
+    <svg id="playIco" viewBox="0 0 24 24"></svg>
+  </button>
+  <button class="ctrl" id="next" aria-label="下一页">
+    <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</div>
+
+<script>
+const DATA = {"full": [{"frame": 0, "en": "One night, little monkey saw the moon.", "zh": "有一天晚上呀，小猴子看见了月亮。", "act": ""}, {"frame": 1, "en": "Wow, it's so round and so bright!", "zh": "哇，这个月亮，又圆又亮！", "act": ""}, {"frame": 2, "en": "Oh no! The moon fell in the well!", "zh": "哎呀，不好啦，月亮掉进井里去啦！", "act": ""}, {"frame": 3, "en": "Come, come see!", "zh": "快来呀，快来看哪！", "act": ""}, {"frame": 4, "en": "Big Monkey rushed over.", "zh": "大猴子一听，赶紧跑了过来。", "act": ""}, {"frame": 5, "en": "Oh no! Let's save it!", "zh": "哎呀，咱们快把它救上来吧！", "act": ""}, {"frame": 6, "en": "Old Monkey shouted,", "zh": "老猴子着急地喊：", "act": ""}, {"frame": 7, "en": "\"Hurry! Climb the tree!\"", "zh": "“快爬树，快爬到树上去！”", "act": ""}, {"frame": 8, "en": "They hung upside down,", "zh": "它们你拉着我，我拉着你，一起倒挂下来。", "act": ""}, {"frame": 9, "en": "\"Grab my tail! Pull!\"", "zh": "“抓住我的尾巴，拉呀，拉呀！”", "act": ""}, {"frame": 10, "en": "Little Monkey touched the water.", "zh": "小猴子伸手，轻轻地碰了碰水。", "act": ""}, {"frame": 11, "en": "Splish-splash!", "zh": "哗啦，哗啦！", "act": ""}, {"frame": 12, "en": "The moon broke!", "zh": "哎呀，月亮碎啦！", "act": ""}, {"frame": 13, "en": "It's my fault!", "zh": "都怪我，都怪我呀……", "act": ""}, {"frame": 14, "en": "Old Monkey laughed,", "zh": "老猴子笑呵呵地说：", "act": ""}, {"frame": 15, "en": "\"Ha ha, silly kids!\"", "zh": "“哈哈，傻孩子。”", "act": ""}, {"frame": 16, "en": "\"Look! It's up there!\"", "zh": "“你抬头看看呀，月亮好好地挂在天上呢！”", "act": ""}, {"frame": 17, "en": "Wow, they're dancing!", "zh": "哇，它们在月亮下面又唱又跳！", "act": ""}, {"frame": 18, "en": "They danced, singing,", "zh": "它们唱呀，跳呀，开心极了。", "act": ""}, {"frame": 19, "en": "\"Bye-bye moon, bye-bye moon!\"", "zh": "“月亮再见，月亮再见！”", "act": ""}, {"frame": 20, "en": "\"We won't cry, we won't cry!\"", "zh": "“我们不哭啦，我们不哭啦！”", "act": ""}], "short": [{"frame": 0, "en": "Hello everyone! My story is: Monkeys Fishing for the Moon.", "zh": "大家好！我讲的故事是《猴子捞月》。", "act": "👋 上台挥手微笑，自信开场"}, {"frame": 0, "en": "One night, little monkey saw the moon.", "zh": "一天晚上，小猴子看见了月亮。", "act": "👀 眨眨眼睛，假装看到发光的月亮"}, {"frame": 2, "en": "Oh no! The moon fell in the well! Help! Help!", "zh": "糟啦！月亮掉进井里了！救命！", "act": "😱 双手捧脸大吃一惊，做喇叭大喊"}, {"frame": 7, "en": "Hurry! Climb the tree! Grab my tail!", "zh": "快！爬上树！抓住我的尾巴！", "act": "🌳 做爬树动作，伸手往后拉"}, {"frame": 11, "en": "Touch the water... Splish-splash! The moon broke!", "zh": "碰碰水……哗啦！月亮碎啦！", "act": "💦 伸出小手点水，摊手表示困惑"}, {"frame": 16, "en": "Ha ha! Look up! The moon is in the sky!", "zh": "哈哈！抬头看！月亮在天上呢！", "act": "☝️ 猛地抬头指着天花板，开心大笑"}, {"frame": 19, "en": "Bye-bye moon! We won't cry!", "zh": "再见月亮！我们不哭啦！", "act": "👋 高高挥手摆摆手"}, {"frame": 20, "en": "Thank you for listening!", "zh": "谢谢大家！", "act": "🙇‍♀️ 鞠躬比心，微笑下台"}]};
+
+const ICON_PAUSE = '<path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/>';
+const ICON_PLAY = '<path d="M8 5l11 7-11 7z" fill="currentColor"/>';
+
+let mode = "short";        // short | full
+let idx = 0;
+let playing = false;
+let slides = [];
+let timer = null;
+let t0 = 0, elapsed = 0;
+
+const deck = document.getElementById("deck");
+const dotsBox = document.getElementById("dots");
+const bar = document.getElementById("bar");
+
+function buildSlides() {
+  const base = DATA[mode];
+  // opening cover + story + closing thank-you
+  slides = [
+    { kind: "cover", frame: 0, en: "", zh: "", act: "", title: "猴子捞月", sub: "The Monkeys and the Moon" },
+    ...base.map((s) => ({ kind: "page", ...s })),
+    { kind: "thanks", frame: 20, en: "Thank you for listening!", zh: "谢谢大家！", act: "" },
+  ];
+  idx = 0;
+}
+
+function frameUrl(i) { return "frames/p" + String(i + 1).padStart(2, "0") + ".jpg"; }
+
+function render() {
+  const s = slides[idx];
+  deck.innerHTML = "";
+  const el = document.createElement("div");
+  el.className = "slide on" + (s.kind === "cover" ? " cover" : "");
+  if (s.kind === "cover") {
+    el.innerHTML =
+      '<div class="media"><img src="' + frameUrl(0) + '" alt="">' +
+      '<div class="grad"></div><div class="title-box"><h1>' + s.title + '</h1>' +
+      '<p>' + s.sub + '</p></div></div>' +
+      '<div class="page-tag">演讲 · 精简 8 句</div>';
+  } else {
+    el.innerHTML =
+      '<div class="page-tag">' + (idx) + " / " + (slides.length - 1) + '</div>' +
+      '<div class="media"><img src="' + frameUrl(s.frame) + '" alt="">' +
+      (s.kind === "thanks" ? '<div class="grad"></div><div class="title-box"><h1>谢谢大家</h1><p>Thank you</p></div></div>' : '<div class="grad"></div></div>') +
+      '<div class="body"><div class="en">' + s.en + '</div><div class="zh">' + s.zh + '</div><div class="act">' + (s.act || "") + '</div></div>';
+  }
+  deck.appendChild(el);
+
+  dotsBox.innerHTML = "";
+  slides.forEach((_, k) => {
+    const d = document.createElement("i");
+    d.classList.toggle("on", k === idx);
+    d.addEventListener("click", () => { idx = k; render(); restartBar(); });
+    dotsBox.appendChild(d);
+  });
+  document.getElementById("page-tag-placeholder");
+}
+
+function duration() { return mode === "short" ? 5200 : 3600; }
+
+function restartBar() {
+  bar.style.transition = "none"; bar.style.width = "0";
+  requestAnimationFrame(() => {
+    bar.style.transition = "width " + duration() + "ms linear";
+    bar.style.width = "100%";
+  });
+}
+
+function startTimer() {
+  t0 = Date.now() - elapsed;
+  timer = setInterval(() => {
+    const s = Math.floor((Date.now() - t0) / 1000);
+    document.getElementById("timer").textContent = "⏱ " +
+      String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+  }, 250);
+}
+
+function stopTimer() {
+  if (timer) { clearInterval(timer); timer = null; }
+  elapsed = Date.now() - t0;
+}
+
+function setPlay(on) {
+  playing = on;
+  document.getElementById("playIco").innerHTML = on ? ICON_PAUSE : ICON_PLAY;
+  if (on) { startTimer(); restartBar(); autoTimer = setInterval(autoStep, duration()); }
+  else { stopTimer(); clearInterval(autoTimer); bar.style.transition = "none"; }
+}
+
+let autoTimer = null;
+function autoStep() {
+  idx = (idx + 1) % slides.length;
+  render();
+  restartBar();
+}
+
+document.getElementById("play").addEventListener("click", () => setPlay(!playing));
+document.getElementById("prev").addEventListener("click", () => {
+  idx = (idx - 1 + slides.length) % slides.length; render(); if (playing) restartBar();
+});
+document.getElementById("next").addEventListener("click", () => {
+  idx = (idx + 1) % slides.length; render(); if (playing) restartBar();
+});
+
+document.querySelectorAll("#mode button").forEach((b) => {
+  b.addEventListener("click", () => {
+    mode = b.dataset.mode;
+    document.querySelectorAll("#mode button").forEach((x) => x.classList.toggle("on", x === b));
+    buildSlides();
+    render();
+    if (playing) restartBar();
+  });
+});
+
+// swipe to turn pages
+(function () {
+  let x0 = 0, y0 = 0;
+  document.addEventListener("touchstart", (e) => {
+    if (e.touches.length === 1) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }
+  }, { passive: true });
+  document.addEventListener("touchend", (e) => {
+    const t = e.changedTouches[0];
+    const dx = t.clientX - x0, dy = t.clientY - y0;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      idx = (idx + (dx < 0 ? 1 : -1) + slides.length) % slides.length;
+      render(); if (playing) restartBar();
+    }
+  }, { passive: true });
+})();
+
+buildSlides();
+render();
+setPlay(false);
+</script>
+</body>
+</html>
