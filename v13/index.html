@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" id="themeColor" content="#FFF8EC" />
+<title>猴子捞月 · 幼儿英语绘本与演讲</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='15' r='10' fill='%23FF7A3D'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #FFF8EC;
+    --bg-grad: radial-gradient(circle at 85% 10%, #FFE8B6 0%, #FFF8EC 48%);
+    --card: #FFFFFF;
+    --card-soft: #FFF2DA;
+    --text: #2C2738;
+    --muted: #7C738B;
+    --line: rgba(65, 50, 30, 0.09);
+    --primary: #FF7A3D;
+    --primary-dark: #D9571D;
+    --accent: #FFB830;
+    --green: #27B67C;
+    --red: #F05D5E;
+    --chip: #F6ECDC;
+    --shadow: 0 10px 26px rgba(105, 72, 32, 0.10);
+    --safe-b: env(safe-area-inset-bottom, 0px);
+    --safe-t: env(safe-area-inset-top, 0px);
+  }
+  [data-theme="dark"] {
+    --bg: #12172A;
+    --bg-grad: radial-gradient(circle at 85% 10%, #242E52 0%, #12172A 55%);
+    --card: #1C233D;
+    --card-soft: #252E4F;
+    --text: #F5F2EB;
+    --muted: #A7AEC7;
+    --line: rgba(255, 255, 255, 0.10);
+    --primary: #FF8A4C;
+    --primary-dark: #CC5C22;
+    --accent: #FFD166;
+    --chip: #273154;
+    --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    width: 100%; height: 100dvh;
+    overflow: hidden;
+    background: var(--bg);
+    background-image: var(--bg-grad);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    user-select: none;
+  }
+
+  .app-shell {
+    width: 100%; max-width: 480px; height: 100dvh;
+    margin: 0 auto;
+    display: flex; flex-direction: column;
+    position: relative;
+    background: transparent;
+  }
+  @media (min-width: 520px) {
+    .app-shell {
+      height: calc(100dvh - 24px);
+      margin-top: 12px;
+      border-radius: 30px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      background: var(--bg);
+      background-image: var(--bg-grad);
+    }
+  }
+
+  /* 顶部窄栏 */
+  .topbar {
+    flex: 0 0 auto;
+    padding: calc(8px + var(--safe-t)) 14px 6px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 6px;
+    font-weight: 800; font-size: 15px;
+    white-space: nowrap;
+  }
+  .brand-badge {
+    font-size: 11px; font-weight: 700;
+    padding: 3px 8px; border-radius: 999px;
+    background: var(--card-soft); color: var(--primary);
+  }
+  .top-actions { display: flex; align-items: center; gap: 6px; }
+  .icon-pill {
+    height: 32px; padding: 0 10px; border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card); color: var(--text);
+    font-size: 12px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 4px;
+    cursor: pointer; white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .icon-pill:active { transform: scale(0.95); }
+  .icon-pill.active { background: var(--primary); color: #fff; border-color: transparent; }
+
+  /* 中间主舞台 */
+  .main-stage {
+    flex: 1 1 auto; min-height: 0;
+    position: relative;
+    padding: 4px 12px 8px;
+    display: flex; flex-direction: column;
+  }
+  .tab-panel {
+    display: none;
+    flex: 1 1 auto; min-height: 0;
+    flex-direction: column;
+  }
+  .tab-panel.on { display: flex; }
+
+  /* ---------- TAB 1: 绘本首页 ---------- */
+  .book-card {
+    flex: 1 1 auto; min-height: 0;
+    background: var(--card);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    padding: 10px 10px 12px;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .pic-wrap {
+    flex: 1 1 auto; min-height: 0;
+    width: 100%;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #141828;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+  .pic-wrap img {
+    width: 100%; height: 100%;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.28s ease;
+  }
+  .pic-wrap.bounce img { transform: scale(1.03); }
+  .pic-page {
+    position: absolute; top: 8px; left: 8px;
+    padding: 4px 10px; border-radius: 999px;
+    background: rgba(20, 22, 36, 0.65);
+    backdrop-filter: blur(6px);
+    color: #fff; font-size: 12px; font-weight: 700;
+  }
+  .pic-tap-hint {
+    position: absolute; bottom: 8px; right: 8px;
+    padding: 4px 9px; border-radius: 999px;
+    background: rgba(20, 22, 36, 0.65);
+    backdrop-filter: blur(6px);
+    color: #fff; font-size: 11px; font-weight: 600;
+  }
+  .auto-ring {
+    position: absolute; top: 8px; right: 8px;
+    padding: 4px 10px; border-radius: 999px;
+    background: rgba(255, 122, 61, 0.94);
+    color: #fff; font-size: 11px; font-weight: 700;
+    display: none;
+  }
+  .auto-ring.show { display: block; }
+
+  .caption-box {
+    flex: 0 0 auto;
+    padding: 10px 6px 2px;
+    text-align: center;
+  }
+  .en-line {
+    font-size: clamp(16px, 2.4vh, 20px);
+    line-height: 1.35; font-weight: 800;
+    color: var(--text);
+    min-height: 46px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: 4px;
+  }
+  .en-line .w {
+    padding: 1px 4px; border-radius: 8px;
+    transition: background 0.12s, color 0.12s, transform 0.12s;
+    cursor: pointer;
+  }
+  .en-line .w.on {
+    background: var(--accent);
+    color: #2B210B;
+    transform: scale(1.06);
+  }
+  .zh-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin-top: 5px;
+    padding: 4px 12px; border-radius: 999px;
+    background: var(--card-soft); color: var(--muted);
+    font-size: 12.5px; font-weight: 600;
+    cursor: pointer;
+  }
+  .zh-chip.hidden { opacity: 0.28; }
+  .zh-chip.hidden span { filter: blur(4px); }
+
+  .mini-dots {
+    flex: 0 0 auto;
+    display: flex; gap: 3px; padding: 8px 4px 0;
+  }
+  .mini-dots i {
+    flex: 1; height: 4px; border-radius: 999px;
+    background: var(--line); display: block;
+    cursor: pointer;
+  }
+  .mini-dots i.done { background: rgba(255, 122, 61, 0.42); }
+  .mini-dots i.on { background: var(--primary); }
+
+  /* 严格水平对齐 & 320px窄屏绝不溢出的控制区 */
+  .kid-controls {
+    flex: 0 0 auto;
+    padding: 10px 2px 2px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 6px;
+  }
+  .ctl-side {
+    flex: 0 0 auto;
+    display: flex; align-items: center;
+  }
+  .ctl-center {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+  }
+  .btn-circle {
+    flex: 0 0 auto;
+    border: none; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: transform 0.1s, box-shadow 0.1s;
+    color: var(--text);
+  }
+  .btn-nav {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--card);
+    border: 1px solid var(--line);
+    box-shadow: 0 4px 0 rgba(0,0,0,0.08), var(--shadow);
+  }
+  .btn-nav:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,0.08); }
+  .btn-nav:disabled { opacity: 0.35; cursor: default; transform: none; }
+  .btn-play-main {
+    width: 58px; height: 58px; border-radius: 50%;
+    background: var(--primary); color: #fff;
+    box-shadow: 0 5px 0 var(--primary-dark), 0 8px 18px rgba(255, 122, 61, 0.35);
+  }
+  .btn-play-main:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 var(--primary-dark), 0 4px 10px rgba(255, 122, 61, 0.25);
+  }
+  .mini-toggle {
+    padding: 6px 9px; border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--card); color: var(--muted);
+    font-size: 11px; font-weight: 700;
+    cursor: pointer; white-space: nowrap;
+  }
+  .mini-toggle.on {
+    background: var(--green); color: #fff; border-color: transparent;
+  }
+
+  /* ---------- TAB 2: 演讲排练 ---------- */
+  .speech-top {
+    flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 6px;
+  }
+  .seg-switch {
+    display: inline-flex; padding: 3px; border-radius: 999px;
+    background: var(--chip); border: 1px solid var(--line);
+  }
+  .seg-switch button {
+    border: none; background: transparent; color: var(--muted);
+    padding: 5px 10px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .seg-switch button.on { background: var(--card); color: var(--primary); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+  .timer-pill {
+    font-size: 12.5px; font-weight: 800; color: var(--primary);
+    background: var(--card); padding: 5px 10px; border-radius: 999px;
+    border: 1px solid var(--line);
+    font-variant-numeric: tabular-nums;
+  }
+  .speech-card {
+    flex: 1 1 auto; min-height: 0;
+    background: var(--card); border-radius: 24px;
+    box-shadow: var(--shadow); border: 1px solid var(--line);
+    padding: 10px;
+    display: flex; flex-direction: column; gap: 8px;
+    overflow: hidden;
+  }
+  .speech-pic {
+    flex: 1 1 auto; min-height: 0;
+    border-radius: 16px; overflow: hidden;
+    position: relative; background: #141828;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .speech-pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .action-badge {
+    position: absolute; left: 8px; right: 8px; bottom: 8px;
+    padding: 7px 10px; border-radius: 12px;
+    background: rgba(20, 24, 42, 0.80);
+    backdrop-filter: blur(6px);
+    color: #FFD166; font-size: 12.5px; font-weight: 700;
+    text-align: center;
+  }
+  .speech-text { flex: 0 0 auto; text-align: center; padding: 2px 4px; }
+  .speech-en { font-size: clamp(15px, 2.2vh, 18px); font-weight: 800; line-height: 1.35; }
+  .speech-zh { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .speech-actions {
+    flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-rec {
+    flex: 1; height: 46px; border-radius: 16px; border: none;
+    background: var(--primary); color: #fff;
+    font-size: 13.5px; font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    box-shadow: 0 4px 0 var(--primary-dark);
+    cursor: pointer; white-space: nowrap;
+  }
+  .btn-rec.recording {
+    background: var(--red); box-shadow: 0 4px 0 #b83738;
+    animation: pulseRec 1s infinite;
+  }
+  @keyframes pulseRec {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+  }
+  .btn-soft {
+    height: 46px; padding: 0 12px; border-radius: 16px;
+    border: 1px solid var(--line); background: var(--card-soft);
+    color: var(--text); font-size: 12.5px; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    white-space: nowrap;
+  }
+  .btn-soft:disabled { opacity: 0.35; cursor: default; }
+
+  /* ---------- TAB 3: 大号幼儿单词闪卡 ---------- */
+  .card-stage {
+    flex: 1 1 auto; min-height: 0;
+    display: flex; flex-direction: column; justify-content: center;
+    gap: 12px;
+  }
+  .flashcard {
+    flex: 1 1 auto; min-height: 0; max-height: 430px;
+    background: var(--card);
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+    border: 2px solid var(--line);
+    padding: 16px 14px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    gap: 4px;
+  }
+  .flashcard:active { transform: scale(0.98); }
+  .flash-count {
+    position: absolute; top: 14px; right: 14px;
+    font-size: 12px; font-weight: 800; color: var(--muted);
+    background: var(--chip); padding: 4px 10px; border-radius: 999px;
+  }
+  .flash-emoji {
+    font-size: clamp(54px, 11vh, 84px); line-height: 1.1;
+    margin-bottom: 6px;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.08));
+  }
+  .flash-word {
+    font-size: clamp(28px, 4.8vh, 38px); font-weight: 900; letter-spacing: 0.5px;
+    color: var(--primary);
+  }
+  .flash-zh {
+    font-size: clamp(16px, 2.5vh, 20px); font-weight: 700; color: var(--text);
+  }
+  .flash-ctx-btn {
+    margin-top: 12px;
+    padding: 9px 14px; border-radius: 14px;
+    background: var(--card-soft); color: var(--text);
+    border: 1px solid var(--line);
+    font-size: 12.5px; font-weight: 700;
+    display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px;
+    cursor: pointer; max-width: 100%;
+  }
+  .flash-nav {
+    flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: center; gap: 18px;
+  }
+
+  /* ---------- TAB 4: 听音选图闯关（强制一屏三图不滚动） ---------- */
+  .quiz-wrap {
+    flex: 1 1 auto; min-height: 0;
+    background: var(--card); border-radius: 24px;
+    box-shadow: var(--shadow); border: 1px solid var(--line);
+    padding: 12px;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .quiz-head {
+    flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 13px; font-weight: 800; color: var(--muted);
+  }
+  .quiz-stars { color: var(--accent); font-size: 15px; letter-spacing: 2px; }
+  .quiz-listen-btn {
+    flex: 0 0 auto;
+    margin: 8px auto 6px;
+    padding: 10px 22px; border-radius: 999px; border: none;
+    background: var(--primary); color: #fff;
+    font-size: 15px; font-weight: 800;
+    box-shadow: 0 4px 0 var(--primary-dark);
+    display: inline-flex; align-items: center; gap: 6px;
+    cursor: pointer;
+  }
+  .quiz-listen-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--primary-dark); }
+  .quiz-prompt {
+    flex: 0 0 auto;
+    text-align: center; font-size: 13px; font-weight: 700; color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .quiz-grid {
+    flex: 1 1 auto; min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    overflow: hidden;
+  }
+  .quiz-pic-opt {
+    position: relative;
+    height: 100%; min-height: 0;
+    border-radius: 16px; overflow: hidden;
+    border: 3px solid var(--line);
+    background: #141828;
+    cursor: pointer; padding: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.12s, border-color 0.15s;
+  }
+  .quiz-pic-opt:active { transform: scale(0.98); }
+  .quiz-pic-opt img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .quiz-pic-opt.ok { border-color: var(--green); box-shadow: inset 0 0 0 2px var(--green); }
+  .quiz-pic-opt.bad { border-color: var(--red); opacity: 0.6; }
+  .quiz-badge {
+    position: absolute; right: 8px; top: 8px;
+    width: 28px; height: 28px; border-radius: 50%;
+    display: none; align-items: center; justify-content: center;
+    color: #fff; font-size: 15px; font-weight: 900;
+  }
+  .quiz-pic-opt.ok .quiz-badge { display: flex; background: var(--green); }
+  .quiz-pic-opt.bad .quiz-badge { display: flex; background: var(--red); }
+
+  /* 底部固定导航栏 */
+  .bottom-nav {
+    flex: 0 0 auto;
+    padding: 5px 10px calc(7px + var(--safe-b));
+    background: var(--card);
+    border-top: 1px solid var(--line);
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+  }
+  .nav-item {
+    border: none; background: transparent;
+    padding: 5px 4px; border-radius: 14px;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    color: var(--muted); font-size: 11px; font-weight: 700;
+    cursor: pointer;
+  }
+  .nav-item .nav-ic { font-size: 19px; line-height: 1.1; }
+  .nav-item.on { color: var(--primary); background: var(--card-soft); }
+
+  /* 家长精听台词抽屉 */
+  .sheet-mask {
+    position: absolute; inset: 0; z-index: 60;
+    background: rgba(15, 18, 30, 0.5);
+    display: none; align-items: flex-end;
+  }
+  .sheet-mask.open { display: flex; }
+  .sheet-box {
+    width: 100%; max-height: 78dvh;
+    background: var(--card);
+    border-radius: 24px 24px 0 0;
+    padding: 16px 16px calc(18px + var(--safe-b));
+    display: flex; flex-direction: column; gap: 10px;
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.2);
+  }
+  .sheet-head {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 15px; font-weight: 800;
+  }
+  .sheet-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+  .script-scroll {
+    flex: 1 1 auto; overflow-y: auto;
+    border-top: 1px solid var(--line);
+    padding-top: 8px;
+  }
+  .script-row {
+    padding: 9px; border-radius: 12px;
+    display: flex; gap: 10px; align-items: flex-start;
+    cursor: pointer;
+  }
+  .script-row.on { background: var(--card-soft); }
+  .script-row .num { font-size: 12px; font-weight: 800; color: var(--primary); width: 22px; flex: 0 0 22px; }
+  .script-row .en { font-size: 14px; font-weight: 700; }
+  .script-row .zh { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .lang-switch {
+    display: flex; align-items: center; gap: 2px; padding: 2px;
+    background: var(--card-soft); border: 1px solid var(--line); border-radius: 999px;
+  }
+  .lang-btn {
+    border: none; background: transparent; font: inherit; font-size: 12px; font-weight: 800;
+    color: var(--muted); padding: 6px 10px; border-radius: 999px; cursor: pointer;
+    transition: background 0.18s, color 0.18s;
+  }
+  .lang-btn.on { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(255,122,61,0.28); }
+
+  /* top bar stays on one line: brand + 纯英/纯中 + two pills */
+  .topbar { flex-wrap: nowrap; gap: 6px; }
+  .brand { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top-actions { flex-shrink: 0; gap: 6px; }
+  .lang-switch { flex-shrink: 0; }
+  .lang-btn, .icon-pill { white-space: nowrap; }
+  .lang-btn { padding: 6px 7px; font-size: 11px; }
+  @media (max-width: 430px) {
+    .brand-badge { display: none; }
+    .top-actions .icon-pill { padding: 7px 9px; font-size: 11.5px; }
+    .brand span:first-child { font-size: 17px; }
+  }
+
+  .toast {
+    position: absolute; left: 50%; top: 58px; transform: translateX(-50%);
+    z-index: 80; padding: 7px 14px; border-radius: 999px;
+    background: rgba(25, 28, 45, 0.90); color: #fff;
+    font-size: 12px; font-weight: 700;
+    pointer-events: none; opacity: 0; transition: opacity 0.2s;
+    max-width: 90%; text-align: center;
+  }
+  .toast.show { opacity: 1; }
+  /* ---- polish: 满版铺图，去掉近黑 Letterbox ---- */
+  .pic-wrap { background: #F3E9DA; }
+  .pic-wrap img { object-fit: cover; }
+  .quiz-pic-opt { background: #F3E9DA; }
+  .quiz-pic-opt img { object-fit: cover; }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <span>🐒 猴子捞月</span>
+      <span class="brand-badge">4岁绘本版</span>
+    </div>
+    <div class="top-actions">
+      <div class="lang-switch" id="langSwitch" role="group" aria-label="语言模式">
+        <button class="lang-btn" data-lang="en">纯英</button>
+        <button class="lang-btn on" data-lang="bi">中英</button>
+        <button class="lang-btn" data-lang="zh">纯中</button>
+      </div>
+      <button class="icon-pill" id="btnSheet">📜 台词/语速</button>
+      <button class="icon-pill" id="btnTheme" title="夜间模式">🌙</button>
+    </div>
+  </header>
+
+  <div class="toast" id="toast"></div>
+
+  <main class="main-stage">
+    <!-- TAB 1: 绘本 -->
+    <section class="tab-panel on" id="panel-book">
+      <div class="book-card">
+        <div class="pic-wrap" id="bookPicWrap">
+          <img id="bookImg" src="" alt="猴子捞月插画" />
+          <div class="pic-page" id="bookPage">1 / 21</div>
+          <div class="auto-ring" id="autoRing">等待跟读…</div>
+          <div class="pic-tap-hint">🔊 点画面重听</div>
+        </div>
+
+        <div class="caption-box">
+          <div class="en-line" id="bookEn"></div>
+          <div class="zh-chip" id="bookZhChip">
+            💬 <span id="bookZh"></span>
+          </div>
+        </div>
+
+        <div class="mini-dots" id="bookDots"></div>
+      </div>
+
+      <div class="kid-controls">
+        <div class="ctl-side">
+          <button class="mini-toggle" id="btnBookAuto">自动翻页</button>
+        </div>
+
+        <div class="ctl-center">
+          <button class="btn-circle btn-nav" id="btnPrev" aria-label="上一页">
+            <svg width="22" height="22" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="btn-circle btn-play-main" id="btnPlay" aria-label="播放">
+            <svg id="playSvg" width="28" height="28" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
+          </button>
+          <button class="btn-circle btn-nav" id="btnNext" aria-label="下一页">
+            <svg width="22" height="22" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <div class="ctl-side">
+          <button class="mini-toggle" id="btnHideZh">藏中文</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 演讲排练 -->
+    <section class="tab-panel" id="panel-speech">
+      <div class="speech-top">
+        <div class="seg-switch">
+          <button class="on" id="modeShort">上台精简 8句</button>
+          <button id="modeFull">原版 21句</button>
+        </div>
+        <div class="timer-pill" id="speechTimer">⏱ 00:00</div>
+      </div>
+
+      <div class="speech-card">
+        <div class="speech-pic">
+          <img id="speechImg" src="" alt="演讲提示图" />
+          <div class="action-badge" id="speechAction">👋 挥手微笑，大声介绍自己</div>
+        </div>
+        <div class="speech-text">
+          <div class="speech-en" id="speechEn"></div>
+          <div class="speech-zh" id="speechZh"></div>
+        </div>
+        <div class="speech-actions">
+          <button class="btn-soft" id="spPrev">◀</button>
+          <button class="btn-rec" id="spRec">🎙️ 点我录音</button>
+          <button class="btn-soft" id="spPlayMine" disabled>▶ 听我讲</button>
+          <button class="btn-soft" id="spNext">▶</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+          <button class="mini-toggle" id="spCueMask">🙈 遮住台词</button>
+          <button class="mini-toggle" id="spDemo">🔊 听示范</button>
+          <button class="mini-toggle" id="spTimerBtn">▶ 1分钟计时</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 大号幼儿单词闪卡 -->
+    <section class="tab-panel" id="panel-cards">
+      <div class="card-stage">
+        <div class="flashcard" id="flashcard">
+          <div class="flash-count" id="cardCount">1 / 20</div>
+          <div class="flash-emoji" id="cardEmoji">🌕</div>
+          <div class="flash-word" id="cardWord">moon</div>
+          <div class="flash-zh" id="cardZh">月亮</div>
+          <button class="flash-ctx-btn" id="cardCtxBtn">
+            🔊 <span>在句子里听：</span><b id="cardCtx">One night, little monkey saw the moon.</b>
+          </button>
+        </div>
+
+        <div class="flash-nav">
+          <button class="btn-circle btn-nav" id="cardPrev" aria-label="上一张">
+            <svg width="22" height="22" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="btn-circle btn-play-main" id="cardSpeak" aria-label="读单词">
+            <svg width="26" height="26" viewBox="0 0 24 24"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.6 6.4a8 8 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <button class="btn-circle btn-nav" id="cardNext" aria-label="下一张">
+            <svg width="22" height="22" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 听音选图闯关 -->
+    <section class="tab-panel" id="panel-quiz">
+      <div class="quiz-wrap" id="quizWrap"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item on" data-tab="book"><span class="nav-ic">📖</span><span>绘本</span></button>
+    <button class="nav-item" data-tab="speech"><span class="nav-ic">🎙️</span><span>演讲</span></button>
+    <button class="nav-item" data-tab="cards"><span class="nav-ic">🃏</span><span>单词</span></button>
+    <button class="nav-item" data-tab="quiz"><span class="nav-ic">🎮</span><span>闯关</span></button>
+  </nav>
+
+  <!-- 家长精听台词与语速抽屉 -->
+  <div class="sheet-mask" id="sheetMask">
+    <div class="sheet-box">
+      <div class="sheet-head">
+        <span>📜 全文台词与精听设置</span>
+        <button class="icon-pill" id="btnCloseSheet">关闭</button>
+      </div>
+      <div class="sheet-tools">
+        <button class="icon-pill" id="btnSpeed">⚡ 语速 1.0×</button>
+        <button class="icon-pill" id="btnLoop">🔁 单句循环：关</button>
+        <button class="icon-pill" id="btnPlayAll">▶ 连播全篇 (64秒)</button>
+      </div>
+      <div class="script-scroll" id="scriptList"></div>
+    </div>
+  </div>
+</div>
+
+<audio id="audioEl" preload="auto"></audio>
+<audio id="zhEl" preload="auto" playsinline webkit-playsinline></audio>
+
+<script>
+const ASSET_BASE = (location.hostname === "emdongj.github.io")
+  ? ""
+  : "https://emdongj.github.io/childstudy/";
+
+const DATA = {
+  cues: [
+    {s:0.07,e:4.32,en:"One night, little monkey saw the moon.",zh:"有一天晚上呀，小猴子看见了月亮。",act:"🌙 指指天上，睁大眼睛看",words:[{t:"One",a:0.07,b:0.33},{t:"night,",a:0.55,b:1.19},{t:"little",a:1.19,b:2.08},{t:"monkey",a:2.08,b:2.86},{t:"saw",a:3.09,b:3.4},{t:"the",a:3.49,b:3.87},{t:"moon.",a:3.87,b:4.32}]},
+    {s:4.76,e:9.87,en:"Wow, it's so round and so bright!",zh:"哇，这个月亮，又圆又亮！",act:"⭕ 双手比个大圆圈，赞叹状",words:[{t:"Wow,",a:4.76,b:5.97},{t:"it's",a:6.22,b:6.71},{t:"so",a:6.88,b:7.08},{t:"round",a:7.08,b:7.79},{t:"and",a:8.18,b:8.32},{t:"so",a:8.53,b:8.84},{t:"bright!",a:8.95,b:9.87}]},
+    {s:10.55,e:13.88,en:"Oh no! The moon fell in the well!",zh:"哎呀，不好啦，月亮掉进井里去啦！",act:"😱 双手捧脸，低头看地上",words:[{t:"Oh",a:10.55,b:10.63},{t:"no!",a:10.63,b:10.96},{t:"The",a:10.96,b:11.76},{t:"moon",a:11.83,b:12.26},{t:"fell",a:12.31,b:12.76},{t:"in",a:12.76,b:13.01},{t:"the",a:13.01,b:13.38},{t:"well!",a:13.38,b:13.88}]},
+    {s:14.12,e:15.73,en:"Come, come see!",zh:"快来呀，快来看哪！",act:"👋 招招手叫大家过来",words:[{t:"Come,",a:14.12,b:14.61},{t:"come",a:14.86,b:15.36},{t:"see!",a:15.36,b:15.73}]},
+    {s:16.05,e:18.8,en:"Big Monkey rushed over.",zh:"大猴子一听，赶紧跑了过来。",act:"🏃 原地迈大步跑两步",words:[{t:"Big",a:16.05,b:16.83},{t:"Monkey",a:16.86,b:17.57},{t:"rushed",a:17.57,b:18.29},{t:"over.",a:18.64,b:18.8}]},
+    {s:18.92,e:21.3,en:"Oh no! Let's save it!",zh:"哎呀，咱们快把它救上来吧！",act:"💪 握起小拳头准备帮忙",words:[{t:"Oh",a:18.92,b:19.48},{t:"no!",a:19.48,b:20.04},{t:"Let's",a:20.04,b:20.76},{t:"save",a:20.76,b:21.08},{t:"it!",a:21.08,b:21.3}]},
+    {s:21.47,e:24.04,en:"Old Monkey shouted,",zh:"老猴子着急地喊：",act:"📣 双手放嘴边做小喇叭",words:[{t:"Old",a:21.47,b:21.73},{t:"Monkey",a:21.94,b:22.86},{t:"shouted,",a:23.01,b:24.04}]},
+    {s:24.49,e:27.18,en:"“Hurry! Climb the tree!”",zh:"“快爬树，快爬到树上去！”",act:"🌳 双手交替往上做爬树动作",words:[{t:"“Hurry!",a:24.49,b:25.2},{t:"Climb",a:25.2,b:25.72},{t:"the",a:26.08,b:26.52},{t:"tree!”",a:26.52,b:27.18}]},
+    {s:27.67,e:30.72,en:"They hung upside down,",zh:"它们你拉着我，我拉着你，一起倒挂下来。",act:"🙃 歪歪头，伸出胳膊摇晃",words:[{t:"They",a:27.67,b:28.33},{t:"hung",a:28.33,b:28.99},{t:"upside",a:28.99,b:29.98},{t:"down,",a:29.98,b:30.72}]},
+    {s:30.94,e:33.56,en:"“Grab my tail! Pull!”",zh:"“抓住我的尾巴，拉呀，拉呀！”",act:"✊ 用力往回拉一拉",words:[{t:"“Grab",a:30.94,b:31.58},{t:"my",a:31.67,b:32.05},{t:"tail!",a:32.1,b:32.74},{t:"Pull!”",a:32.83,b:33.47}]},
+    {s:33.98,e:37.76,en:"Little Monkey touched the water.",zh:"小猴子伸手，轻轻地碰了碰水。",act:"👆 伸出一根手指轻轻点一下",words:[{t:"Little",a:33.98,b:34.82},{t:"Monkey",a:34.82,b:35.66},{t:"touched",a:35.66,b:36.64},{t:"the",a:36.64,b:37.06},{t:"water.",a:37.06,b:37.76}]},
+    {s:38.1,e:39.72,en:"Splish-splash!",zh:"哗啦，哗啦！",act:"💦 双手往外拨水花",words:[{t:"Splish-splash!",a:38.1,b:39.53}]},
+    {s:40.31,e:43.88,en:"The moon broke!",zh:"哎呀，月亮碎啦！",act:"💔 双手摊开，一脸委屈惊讶",words:[{t:"The",a:40.31,b:41.2},{t:"moon",a:41.2,b:42.38},{t:"broke!",a:42.38,b:43.88}]},
+    {s:44.22,e:46.28,en:"It's my fault!",zh:"都怪我，都怪我呀……",act:"🙈 小手捂住脸害羞",words:[{t:"It's",a:44.22,b:44.92},{t:"my",a:44.92,b:45.16},{t:"fault!",a:45.43,b:46.28}]},
+    {s:46.97,e:49.68,en:"Old Monkey laughed,",zh:"老猴子笑呵呵地说：",act:"😄 摸摸胡子笑眯眯",words:[{t:"Old",a:46.97,b:47.38},{t:"Monkey",a:47.38,b:48.48},{t:"laughed,",a:48.48,b:49.68}]},
+    {s:50.13,e:52.56,en:"Ha ha ha ha ha!",zh:"“哈哈，傻孩子。”",act:"🤣 开心拍手大笑",words:[{t:"Ha",a:50.13,b:50.56},{t:"ha",a:50.62,b:51.04},{t:"ha",a:51.1,b:51.53},{t:"ha",a:51.59,b:52.02},{t:"ha!",a:52.07,b:52.5}]},
+    {s:52.56,e:55.15,en:"Silly kids. Look, it's up there!",zh:"“你抬头看看呀，月亮好好地挂在天上呢！”",act:"☝️ 抬头往天花板上面指",words:[{t:"Silly",a:52.56,b:53.02},{t:"kids.",a:53.08,b:53.46},{t:"Look,",a:53.51,b:53.89},{t:"it's",a:53.94,b:54.32},{t:"up",a:54.37,b:54.6},{t:"there!",a:54.63,b:55.09}]},
+    {s:55.49,e:57.05,en:"Wow!",zh:"哇，它们在月亮下面又唱又跳！",act:"🤩 双手张开欢呼",words:[{t:"Wow!",a:55.49,b:56.66}]},
+    {s:57.05,e:58.16,en:"They danced, singing,",zh:"它们唱呀，跳呀，开心极了。",act:"💃 扭扭身体跳个舞",words:[{t:"They",a:57.05,b:57.29},{t:"danced,",a:57.33,b:57.67},{t:"singing,",a:57.72,b:58.11}]},
+    {s:58.4,e:61.04,en:"Bye-bye moon, bye-bye moon!",zh:"“月亮再见，月亮再见！”",act:"👋 双手高高挥挥手",words:[{t:"Bye-bye",a:58.4,b:59.08},{t:"moon,",a:59.17,b:59.65},{t:"bye-bye",a:59.72,b:60.4},{t:"moon!",a:60.49,b:60.97}]},
+    {s:61.28,e:63.74,en:"We won't cry, we won't cry!",zh:"“我们不哭啦，我们不哭啦！”",act:"🥳 擦擦眼睛开心比耶",words:[{t:"We",a:61.28,b:61.52},{t:"won't",a:61.52,b:62.12},{t:"cry,",a:62.12,b:62.52},{t:"we",a:62.64,b:62.76},{t:"won't",a:62.76,b:63.08},{t:"cry!",a:63.08,b:63.72}]}
+  ],
+  cards: [
+    {w:"moon",e:"🌕",zh:"月亮",cue:0,a:3.87,b:4.32,ctx:"One night, little monkey saw the moon."},
+    {w:"round",e:"⭕",zh:"圆圆的",cue:1,a:7.08,b:7.79,ctx:"Wow, it's so round and so bright!"},
+    {w:"bright",e:"✨",zh:"亮晶晶",cue:1,a:8.95,b:9.87,ctx:"Wow, it's so round and so bright!"},
+    {w:"well",e:"🕳️",zh:"水井",cue:2,a:13.38,b:13.88,ctx:"Oh no! The moon fell in the well!"},
+    {w:"save",e:"🆘",zh:"救一救",cue:5,a:20.76,b:21.08,ctx:"Oh no! Let's save it!"},
+    {w:"shouted",e:"📣",zh:"大喊",cue:6,a:23.01,b:24.04,ctx:"Old Monkey shouted,"},
+    {w:"climb",e:"🧗",zh:"往上爬",cue:7,a:25.2,b:25.72,ctx:"“Hurry! Climb the tree!”"},
+    {w:"tree",e:"🌳",zh:"大树",cue:7,a:26.52,b:27.18,ctx:"“Hurry! Climb the tree!”"},
+    {w:"hung",e:"🙃",zh:"倒挂着",cue:8,a:28.33,b:28.99,ctx:"They hung upside down,"},
+    {w:"tail",e:"🐒",zh:"长尾巴",cue:9,a:32.1,b:32.74,ctx:"“Grab my tail! Pull!”"},
+    {w:"pull",e:"💪",zh:"用力拉",cue:9,a:32.83,b:33.47,ctx:"“Grab my tail! Pull!”"},
+    {w:"touched",e:"👆",zh:"碰了碰",cue:10,a:35.66,b:36.64,ctx:"Little Monkey touched the water."},
+    {w:"splash",e:"💦",zh:"哗啦溅水",cue:11,a:38.1,b:39.53,ctx:"Splish-splash!"},
+    {w:"broke",e:"💔",zh:"碎掉啦",cue:12,a:42.38,b:43.88,ctx:"The moon broke!"},
+    {w:"fault",e:"🙈",zh:"我的错",cue:13,a:45.43,b:46.28,ctx:"It's my fault!"},
+    {w:"laughed",e:"😄",zh:"笑哈哈",cue:14,a:48.48,b:49.68,ctx:"Old Monkey laughed,"},
+    {w:"silly",e:"🤪",zh:"傻乎乎",cue:16,a:52.56,b:53.02,ctx:"Silly kids. Look, it's up there!"},
+    {w:"danced",e:"💃",zh:"跳舞",cue:18,a:57.33,b:57.67,ctx:"They danced, singing,"},
+    {w:"bye-bye",e:"👋",zh:"拜拜",cue:19,a:58.4,b:59.08,ctx:"Bye-bye moon, bye-bye moon!"},
+    {w:"cry",e:"😭",zh:"哭鼻子",cue:20,a:62.12,b:62.52,ctx:"We won't cry, we won't cry!"}
+  ],
+  shortSpeech: [
+    {frame:0, cue:0, en:"Hello everyone! My story is: Monkeys Fishing for the Moon.", zh:"大家好！我讲的故事是《猴子捞月》。", act:"👋 上台挥手微笑，自信开场"},
+    {frame:0, cue:0, en:"One night, little monkey saw the moon.", zh:"一天晚上，小猴子看见了月亮。", act:"👀 眨眨眼睛，假装看到发光的月亮"},
+    {frame:2, cue:2, en:"Oh no! The moon fell in the well! Help! Help!", zh:"糟啦！月亮掉进井里了！救命！", act:"😱 双手捧脸大吃一惊，做喇叭大喊"},
+    {frame:7, cue:7, en:"Hurry! Climb the tree! Grab my tail!", zh:"快！爬上树！抓住我的尾巴！", act:"🌳 做爬树动作，伸手往后拉"},
+    {frame:11, cue:11, en:"Touch the water... Splish-splash! The moon broke!", zh:"碰碰水……哗啦！月亮碎啦！", act:"💦 伸出小手点水，摊手表示困惑"},
+    {frame:16, cue:16, en:"Ha ha! Look up! The moon is in the sky!", zh:"哈哈！抬头看！月亮在天上呢！", act:"☝️ 猛地抬头指着天花板，开心大笑"},
+    {frame:19, cue:19, en:"Bye-bye moon! We won't cry!", zh:"再见月亮！我们不哭啦！", act:"👋 高高挥手摆摆手"},
+    {frame:20, cue:20, en:"Thank you for listening!", zh:"谢谢大家！", act:"🙇‍♀️ 鞠躬比心，微笑下台"}
+  ],
+  picQuiz: [
+    {cue:0, hint:"听一听，哪张图是「小猴子看见月亮」？", opts:[0, 7, 11], ok:0},
+    {cue:2, hint:"听一听，月亮掉到哪里去了？", opts:[18, 2, 14], ok:1},
+    {cue:7, hint:"听一听，老猴子让大家干什么？", opts:[7, 12, 19], ok:0},
+    {cue:11, hint:"听一听，小手碰水发生了什么？", opts:[1, 16, 11], ok:2},
+    {cue:16, hint:"听一听，真正的月亮在哪里？", opts:[2, 16, 9], ok:1},
+    {cue:19, hint:"听一听，最后小猴子们开心吗？", opts:[19, 13, 6], ok:0}
+  ]
+};
+
+const $ = (s) => document.querySelector(s);
+const audio = $("#audioEl");
+audio.src = ASSET_BASE + "audio.mp3";
+const zhAudio = $("#zhEl");
+
+/* 语言模式：en = 纯英文原声，bi = 英文一句 + 中文一句（默认），zh = 纯中文讲述。两条音轨互斥。 */
+let langMode = "bi";
+let zhToken = 0;
+
+function zhUrl(i) {
+  return ASSET_BASE + "zh/p" + String(i + 1).padStart(2, "0") + ".mp3";
+}
+function playZhPath(rel, done) {
+  const token = ++zhToken;
+  try {
+    zhAudio.pause();
+    try { zhAudio.currentTime = 0; } catch (e0) {}     // iOS: 有些版本在无元数据时会抛错
+    zhAudio.src = ASSET_BASE + rel;
+    zhAudio.onended = function () { if (token === zhToken && done) done(); };
+    zhAudio.onerror = function () {
+      if (token === zhToken) { showToast("中文音频没加载出来"); if (done) done(); }
+    };
+    zhAudio.playbackRate = 1;
+    zhAudio.play().catch(function () {
+      if (token !== zhToken) return;
+      // iOS Safari: 元素还没被用户手势“解锁”，提示一下并标记，下次点击再试
+      zhNeedsGesture = true;
+      showToast("点一下屏幕，就能听到中文啦");
+      if (done) done();
+    });
+  } catch (e) {
+    if (done) done();
+  }
+  updatePlayIcon();
+}
+
+/* iOS Safari 每个 audio 元素的首播必须来自用户手势：在第一次触摸时把中文音轨静音预播一次完成解锁 */
+let zhUnlocked = false;
+let zhNeedsGesture = false;
+function unlockZhAudio() {
+  if (zhUnlocked) return;
+  try {
+    zhAudio.muted = true;
+    const p = zhAudio.play();
+    const finish = function () {
+      try {
+        zhAudio.pause();
+        zhAudio.currentTime = 0;
+        zhAudio.muted = false;
+        zhUnlocked = true;
+        zhNeedsGesture = false;
+      } catch (e) {}
+    };
+    if (p && p.then) {
+      p.then(finish).catch(function () {
+        // 还没缓冲好 → 不解锁，等下一次触摸再试
+        try { zhAudio.muted = false; } catch (e) {}
+      });
+    } else {
+      finish();
+    }
+  } catch (e) {
+    try { zhAudio.muted = false; } catch (e2) {}
+  }
+}
+function stopZh() {
+  zhToken++;
+  try { zhAudio.onended = null; zhAudio.onerror = null; zhAudio.pause(); zhAudio.currentTime = 0; } catch (e) {}
+}
+function isPlaying() { return !audio.paused || !zhAudio.paused; }
+
+function playZhLine(i, done) {
+  const token = ++zhToken;
+  try {
+    zhAudio.pause();
+    zhAudio.currentTime = 0;
+    zhAudio.src = zhUrl(i);
+    zhAudio.onended = function () { if (token === zhToken && done) done(); };
+    zhAudio.onerror = function () {
+      if (token === zhToken) { showToast("中文音频没加载出来"); if (done) done(); }
+    };
+    zhAudio.playbackRate = 1;
+    zhAudio.play().catch(function () { if (token === zhToken) { showToast("轻点一下就能出声哦"); if (done) done(); } });
+  } catch (e) {
+    if (done) done();
+  }
+  updatePlayIcon();
+}
+
+/* 按当前模式播放第 i 页 */
+function playLineAudio(i, done) {
+  const c = DATA.cues[i];
+  unlockZhAudio();               // 这一下通常是点击，正好给 iOS 解锁
+  if (langMode === "zh") {
+    stopAt = null;
+    onSegmentDone = null;
+    pendingPlay = null;
+    audio.pause();
+    playZhLine(i, done);
+    return;
+  }
+  if (langMode === "bi") {
+    // 中英连读：先英文原声，停 260ms，再中文讲述
+    stopZh();
+    const endBound = i === DATA.cues.length - 1 ? c.e : c.e + 0.10;
+    playSegment(c.s, endBound, function () {
+      if (langMode !== "bi") return;
+      setTimeout(function () {
+        if (langMode !== "bi") return;
+        playZhLine(i, done);
+      }, 260);
+    });
+    return;
+  }
+  stopZh();
+  const endBound = i === DATA.cues.length - 1 ? c.e : c.e + 0.10;
+  playSegment(c.s, endBound, done);
+}
+
+let bookIdx = 0;
+let autoMode = false;
+let loopMode = false;
+let speeds = [1.0, 0.85, 0.7];
+let speedIdx = 0;
+
+let stopAt = null;
+let onSegmentDone = null;
+let isSeekingSegment = false;
+let seekGuardTimer = null;
+let pendingPlay = null;
+
+let autoWaitTimer = null;
+let curWordIdx = -1;
+let wordSpans = [];
+let mineAudio = null;
+
+function frameUrl(idx) {
+  return ASSET_BASE + "frames/p" + String(idx + 1).padStart(2, "0") + ".jpg";
+}
+
+function showToast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._tm);
+  t._tm = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+function canUseTTS() {
+  const isWx = /MicroMessenger/i.test(navigator.userAgent);
+  return !isWx && ("speechSynthesis" in window) && window.speechSynthesis.getVoices().length > 0;
+}
+
+let audioCtx = null;
+function chime(type) {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const notes = type === "ok" ? [523, 659, 784] : [300, 240];
+    notes.forEach((freq, idx) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.14, now + idx * 0.09);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.24);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now + idx * 0.09);
+      osc.stop(now + idx * 0.09 + 0.25);
+    });
+  } catch (e) {}
+}
+
+/* ---------- 音频底层事件（修复异步seek竞态与ended收尾） ---------- */
+function startPlaybackAfterSeek(start, end, doneCb) {
+  clearTimeout(seekGuardTimer);
+  isSeekingSegment = true;
+  stopAt = end;
+  onSegmentDone = doneCb || null;
+  audio.playbackRate = speeds[speedIdx];
+  try { audio.currentTime = start; } catch (e) {}
+  // 安全兜底：极端浏览器如果不触发 seeked，350ms 后释放锁
+  seekGuardTimer = setTimeout(() => { isSeekingSegment = false; }, 350);
+  audio.play().then(updatePlayIcon).catch(() => {
+    isSeekingSegment = false;
+    showToast("轻点播放键即可出声哦");
+  });
+  updatePlayIcon();
+}
+
+function playSegment(start, end, doneCb) {
+  stopMineAudio();
+  clearTimeout(autoWaitTimer);
+  $("#autoRing").classList.remove("show");
+  if (audio.readyState < 1) {
+    pendingPlay = { start, end, doneCb };
+    audio.load();
+    audio.play().catch(() => {});
+    // 兜底：个别内核不会再发 loadedmetadata，1 秒后强制落位
+    setTimeout(function () {
+      if (pendingPlay) {
+        const p = pendingPlay;
+        pendingPlay = null;
+        startPlaybackAfterSeek(p.start, p.end, p.doneCb);
+      }
+    }, 900);
+    return;
+  }
+  pendingPlay = null;
+  startPlaybackAfterSeek(start, end, doneCb);
+}
+
+audio.addEventListener("loadedmetadata", () => {
+  if (pendingPlay) {
+    const p = pendingPlay;
+    pendingPlay = null;
+    startPlaybackAfterSeek(p.start, p.end, p.doneCb);
+  }
+});
+audio.addEventListener("seeked", () => {
+  clearTimeout(seekGuardTimer);
+  isSeekingSegment = false;
+});
+audio.addEventListener("ended", () => {
+  clearTimeout(seekGuardTimer);
+  isSeekingSegment = false;
+  stopAt = null;
+  updatePlayIcon();
+  const cb = onSegmentDone;
+  onSegmentDone = null;
+  if (cb) cb();
+});
+audio.addEventListener("error", () => {
+  isSeekingSegment = false;
+  stopAt = null;
+  updatePlayIcon();
+  showToast("音频加载失败，请检查网络连接");
+});
+
+function stopMineAudio() {
+  if (mineAudio) {
+    try { mineAudio.pause(); } catch (e) {}
+    mineAudio = null;
+  }
+}
+
+function stopAllAudio() {
+  clearTimeout(autoWaitTimer);
+  clearTimeout(seekGuardTimer);
+  $("#autoRing").classList.remove("show");
+  pendingPlay = null;
+  isSeekingSegment = false;
+  stopAt = null;
+  onSegmentDone = null;
+  audio.pause();
+  stopZh();
+  stopMineAudio();
+  try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+  updatePlayIcon();
+}
+
+function updatePlayIcon() {
+  const paused = !isPlaying();
+  $("#playSvg").innerHTML = paused
+    ? '<path d="M8 5l11 7-11 7z" fill="currentColor"/>'
+    : '<path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/>';
+}
+
+/* ---------- 主题与导航 ---------- */
+$("#btnTheme").addEventListener("click", () => {
+  const dark = document.documentElement.dataset.theme === "dark";
+  document.documentElement.dataset.theme = dark ? "light" : "dark";
+  $("#btnTheme").textContent = dark ? "🌙" : "☀️";
+  $("#themeColor").setAttribute("content", dark ? "#FFF8EC" : "#12172A");
+});
+
+document.querySelectorAll(".nav-item").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".nav-item").forEach((b) => b.classList.toggle("on", b === btn));
+    const tab = btn.dataset.tab;
+    document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("on", p.id === "panel-" + tab));
+    stopAllAudio();
+    if (tab === "quiz" && quizDone) { quizIdx = 0; quizScore = 0; quizDone = false; renderQuiz(true); }
+    if (tab === "quiz") setTimeout(function () { const b = $("#quizListen"); if (b) b.click(); }, 350);
+    if (tab === "cards") setTimeout(speakCardWord, 350);
+  });
+});
+
+/* ---------- TAB 1: 绘本 ---------- */
+function initDots() {
+  const box = $("#bookDots");
+  box.innerHTML = "";
+  DATA.cues.forEach((_, i) => {
+    const d = document.createElement("i");
+    d.addEventListener("click", () => renderBook(i, true));
+    box.appendChild(d);
+  });
+}
+
+function renderBook(idx, playNow) {
+  bookIdx = Math.max(0, Math.min(DATA.cues.length - 1, idx));
+  const c = DATA.cues[bookIdx];
+
+  $("#bookImg").src = frameUrl(bookIdx);
+  $("#bookPage").textContent = (bookIdx + 1) + " / " + DATA.cues.length;
+  $("#bookZh").textContent = c.zh;
+
+  if (bookIdx + 1 < DATA.cues.length) {
+    const pre = new Image();
+    pre.src = frameUrl(bookIdx + 1);
+  }
+
+  const enBox = $("#bookEn");
+  enBox.innerHTML = "";
+  wordSpans = [];
+  curWordIdx = -1;
+  c.words.forEach((w) => {
+    const sp = document.createElement("span");
+    sp.className = "w";
+    sp.textContent = w.t;
+    sp.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (langMode === "zh") { stopAllAudio(); playZhLine(bookIdx); }
+      else { stopZh(); playSegment(Math.max(0, w.a - 0.04), w.b + 0.14); }
+    });
+    enBox.appendChild(sp);
+    wordSpans.push(sp);
+  });
+
+  Array.from($("#bookDots").children).forEach((d, k) => {
+    d.classList.toggle("on", k === bookIdx);
+    d.classList.toggle("done", k < bookIdx);
+  });
+  $("#btnPrev").disabled = bookIdx === 0;
+  $("#btnNext").disabled = bookIdx === DATA.cues.length - 1;
+  document.querySelectorAll(".script-row").forEach((r, k) => r.classList.toggle("on", k === bookIdx));
+
+  if (playNow) {
+    playLineAudio(bookIdx, () => {
+      const gap = langMode === "en" ? 2800 : 1200;
+      if (autoMode && bookIdx < DATA.cues.length - 1 && $("#panel-book").classList.contains("on")) {
+        $("#autoRing").classList.add("show");
+        clearTimeout(autoWaitTimer);
+        autoWaitTimer = setTimeout(() => {
+          $("#autoRing").classList.remove("show");
+          if (autoMode && $("#panel-book").classList.contains("on")) renderBook(bookIdx + 1, true);
+        }, gap);
+      } else if (loopMode && $("#panel-book").classList.contains("on")) {
+        autoWaitTimer = setTimeout(() => renderBook(bookIdx, true), 700);
+      }
+    });
+  }
+}
+
+function tick() {
+  if (!isSeekingSegment && !audio.seeking && !audio.paused) {
+    const t = audio.currentTime;
+    if (stopAt !== null && t >= stopAt) {
+      audio.pause();
+      stopAt = null;
+      updatePlayIcon();
+      const cb = onSegmentDone;
+      onSegmentDone = null;
+      if (cb) cb();
+    } else if (stopAt === null) {
+      const found = DATA.cues.findIndex((c) => t >= c.s - 0.05 && t <= c.e + 0.25);
+      if (found >= 0 && found !== bookIdx) renderBook(found, false);
+    }
+
+    const cue = DATA.cues[bookIdx];
+    let wi = -1;
+    if (t >= cue.s - 0.1 && t <= cue.e + 0.25) {
+      for (let k = 0; k < cue.words.length; k++) {
+        if (t >= cue.words[k].a - 0.04 && t <= cue.words[k].b + 0.06) { wi = k; break; }
+      }
+    }
+    if (wi !== curWordIdx) {
+      wordSpans.forEach((s) => s.classList.remove("on"));
+      if (wi >= 0 && wordSpans[wi]) wordSpans[wi].classList.add("on");
+      curWordIdx = wi;
+    }
+  } else if (audio.paused && curWordIdx !== -1) {
+    wordSpans.forEach((s) => s.classList.remove("on"));
+    curWordIdx = -1;
+  }
+  requestAnimationFrame(tick);
+}
+
+$("#btnPlay").addEventListener("click", () => {
+  if (isPlaying()) stopAllAudio();
+  else renderBook(bookIdx, true);
+});
+$("#bookPicWrap").addEventListener("click", () => {
+  $("#bookPicWrap").classList.add("bounce");
+  setTimeout(() => $("#bookPicWrap").classList.remove("bounce"), 260);
+  renderBook(bookIdx, true);
+});
+$("#btnPrev").addEventListener("click", () => renderBook(bookIdx - 1, true));
+$("#btnNext").addEventListener("click", () => renderBook(bookIdx + 1, true));
+
+$("#btnBookAuto").addEventListener("click", function () {
+  autoMode = !autoMode;
+  this.classList.toggle("on", autoMode);
+  this.textContent = autoMode ? "连播：开" : "自动翻页";
+  showToast(autoMode ? "已开启自动连播（每句留 2.8秒跟读）" : "已切回：听完停住，手动翻页");
+});
+$("#btnHideZh").addEventListener("click", function () {
+  const hide = $("#bookZhChip").classList.toggle("hidden");
+  this.classList.toggle("on", hide);
+  this.textContent = hide ? "看中文" : "藏中文";
+});
+$("#bookZhChip").addEventListener("click", () => {
+  if ($("#bookZhChip").classList.contains("hidden")) {
+    $("#btnHideZh").click();
+    return;
+  }
+  // 纯英模式下“按需点译”：只读这一页中文，不自动往下走
+  stopAllAudio();
+  playZhLine(bookIdx);
+  showToast(langMode === "zh" ? "这一页的中文" : "💡 只听这一页中文，点播放继续英文");
+});
+
+(function () {
+  const el = $("#bookPicWrap");
+  let x0 = 0, y0 = 0;
+  el.addEventListener("touchstart", (e) => {
+    if (e.touches.length === 1) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }
+  }, { passive: true });
+  el.addEventListener("touchend", (e) => {
+    const t = e.changedTouches[0];
+    const dx = t.clientX - x0, dy = t.clientY - y0;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      renderBook(bookIdx + (dx < 0 ? 1 : -1), true);
+    }
+  }, { passive: true });
+})();
+
+/* ---------- 家长台词抽屉 ---------- */
+function initSheet() {
+  const list = $("#scriptList");
+  list.innerHTML = "";
+  DATA.cues.forEach((c, i) => {
+    const row = document.createElement("div");
+    row.className = "script-row" + (i === 0 ? " on" : "");
+    row.innerHTML = `<div class="num">${i + 1}</div><div><div class="en">${c.en}</div><div class="zh">${c.zh}</div></div>`;
+    row.addEventListener("click", () => {
+      $("#sheetMask").classList.remove("open");
+      renderBook(i, true);
+    });
+    list.appendChild(row);
+  });
+}
+$("#btnSheet").addEventListener("click", () => $("#sheetMask").classList.add("open"));
+$("#btnCloseSheet").addEventListener("click", () => $("#sheetMask").classList.remove("open"));
+$("#sheetMask").addEventListener("click", (e) => { if (e.target === $("#sheetMask")) $("#sheetMask").classList.remove("open"); });
+
+$("#btnSpeed").addEventListener("click", function () {
+  speedIdx = (speedIdx + 1) % speeds.length;
+  audio.playbackRate = speeds[speedIdx];
+  this.textContent = "⚡ 语速 " + speeds[speedIdx].toFixed(2).replace(/\.00$/, ".0") + "×";
+});
+$("#btnLoop").addEventListener("click", function () {
+  loopMode = !loopMode;
+  this.classList.toggle("active", loopMode);
+  this.textContent = loopMode ? "🔁 单句循环：开" : "🔁 单句循环：关";
+});
+$("#btnPlayAll").addEventListener("click", () => {
+  $("#sheetMask").classList.remove("open");
+  autoMode = false;
+  $("#btnBookAuto").classList.remove("on");
+  $("#btnBookAuto").textContent = "自动翻页";
+  playSegment(0, null);
+  showToast("▶ 正在连贯播放 64 秒纯英文故事");
+});
+
+/* ---------- TAB 2: 演讲排练 ---------- */
+let speechShort = true;
+let speechIdx = 0;
+let speechMasked = false;
+let mediaRec = null, recChunks = [], isRecording = false;
+let recByKey = {};
+let secLeft = 0, timerHandle = null;
+
+function getSpeechList() {
+  return speechShort ? DATA.shortSpeech : DATA.cues.map((c, i) => ({
+    frame: i, cue: i, en: c.en, zh: c.zh, act: c.act
+  }));
+}
+function speechKey() { return (speechShort ? "S_" : "F_") + speechIdx; }
+
+function renderSpeech() {
+  const list = getSpeechList();
+  speechIdx = Math.max(0, Math.min(list.length - 1, speechIdx));
+  const item = list[speechIdx];
+  $("#speechImg").src = frameUrl(item.frame);
+  $("#speechAction").textContent = item.act;
+  if (speechMasked) {
+    const words = item.en.split(" ");
+    $("#speechEn").textContent = words.slice(0, 2).join(" ") + " ... （看图自己讲）";
+  } else {
+    $("#speechEn").textContent = item.en;
+  }
+  $("#speechZh").textContent = `(${speechIdx + 1}/${list.length}) ` + item.zh;
+  $("#spPrev").disabled = speechIdx === 0;
+  $("#spNext").disabled = speechIdx === list.length - 1;
+  $("#spPlayMine").disabled = !recByKey[speechKey()];
+}
+
+$("#modeShort").addEventListener("click", () => {
+  stopAllAudio(); speechShort = true; speechIdx = 0;
+  $("#modeShort").classList.add("on"); $("#modeFull").classList.remove("on");
+  renderSpeech();
+});
+$("#modeFull").addEventListener("click", () => {
+  stopAllAudio(); speechShort = false; speechIdx = 0;
+  $("#modeFull").classList.add("on"); $("#modeShort").classList.remove("on");
+  renderSpeech();
+});
+$("#spPrev").addEventListener("click", () => { stopAllAudio(); speechIdx--; renderSpeech(); });
+$("#spNext").addEventListener("click", () => { stopAllAudio(); speechIdx++; renderSpeech(); });
+$("#spCueMask").addEventListener("click", function () {
+  speechMasked = !speechMasked;
+  this.classList.toggle("on", speechMasked);
+  this.textContent = speechMasked ? "👀 显示台词" : "🙈 遮住台词";
+  renderSpeech();
+});
+$("#spDemo").addEventListener("click", () => {
+  stopZh();
+  const item = getSpeechList()[speechIdx];
+  if (speechShort && (speechIdx === 0 || speechIdx === 7)) {
+    if (canUseTTS()) {
+      stopAllAudio();
+      const u = new SpeechSynthesisUtterance(item.en);
+      u.lang = "en-US"; u.rate = 0.85;
+      window.speechSynthesis.speak(u);
+    } else {
+      showToast("👋 这句是开场/致谢台词，爸妈带着宝宝大声说出来就可以哦");
+    }
+    return;
+  }
+  const c = DATA.cues[item.cue];
+  playSegment(c.s, item.cue === DATA.cues.length - 1 ? c.e : c.e + 0.10);
+});
+
+$("#spTimerBtn").addEventListener("click", function () {
+  if (timerHandle) {
+    clearInterval(timerHandle); timerHandle = null;
+    this.classList.remove("on"); this.textContent = "▶ 1分钟计时";
+    $("#speechTimer").textContent = "⏱ 00:00";
+    return;
+  }
+  secLeft = 0;
+  this.classList.add("on"); this.textContent = "⏹ 停止计时";
+  timerHandle = setInterval(() => {
+    secLeft++;
+    $("#speechTimer").textContent = "⏱ 00:" + String(secLeft).padStart(2, "0");
+    if (secLeft >= 60) {
+      chime("ok");
+      showToast("🎉 刚好 1 分钟啦！节奏掌控超棒！");
+      clearInterval(timerHandle); timerHandle = null;
+      $("#spTimerBtn").classList.remove("on");
+      $("#spTimerBtn").textContent = "▶ 1分钟计时";
+    }
+  }, 1000);
+});
+
+$("#spRec").addEventListener("click", async () => {
+  if (isRecording && mediaRec) {
+    mediaRec.stop();
+    isRecording = false;
+    $("#spRec").classList.remove("recording");
+    $("#spRec").textContent = "🎙️ 点我录音";
+    return;
+  }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+    showToast("当前浏览器不支持网页录音，建议用手机 Safari 或 Chrome 打开");
+    return;
+  }
+  stopAllAudio();
+  const key = speechKey();
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    recChunks = [];
+    mediaRec = new MediaRecorder(stream);
+    mediaRec.ondataavailable = (e) => { if (e.data.size > 0) recChunks.push(e.data); };
+    mediaRec.onstop = () => {
+      stream.getTracks().forEach((t) => t.stop());
+      const blob = new Blob(recChunks, { type: recChunks[0]?.type || "audio/webm" });
+      if (recByKey[key]) URL.revokeObjectURL(recByKey[key]);
+      recByKey[key] = URL.createObjectURL(blob);
+      $("#spPlayMine").disabled = (key !== speechKey());
+      chime("ok");
+      showToast("✅ 录好啦！点「▶ 听我讲」听听自己的声音");
+    };
+    mediaRec.start();
+    isRecording = true;
+    $("#spRec").classList.add("recording");
+    $("#spRec").textContent = "⏹ 录音中…点此停止";
+  } catch (e) {
+    showToast("请允许使用麦克风权限，才能给宝宝录音哦");
+  }
+});
+
+$("#spPlayMine").addEventListener("click", () => {
+  const url = recByKey[speechKey()];
+  if (!url) return;
+  stopAllAudio();
+  mineAudio = new Audio(url);
+  mineAudio.play().catch(() => {});
+});
+
+/* ---------- TAB 3: 大号幼儿单词闪卡 ---------- */
+let cardIdx = 0;
+function renderCard() {
+  const c = DATA.cards[cardIdx];
+  $("#cardCount").textContent = (cardIdx + 1) + " / " + DATA.cards.length;
+  $("#cardEmoji").textContent = c.e;
+  $("#cardWord").textContent = c.w;
+  $("#cardZh").textContent = c.zh;
+  $("#cardCtx").textContent = c.ctx;
+}
+function speakCardWord() {
+  // 按屏幕上显示的顺序读：英文单词 -> 中文意思 -> 英文例句 -> 中文例句
+  stopAllAudio();
+  const c = DATA.cards[cardIdx];
+  const cue = DATA.cues[c.cue];
+  const sayWordEn = (next) => { stopZh(); playSegment(Math.max(0, c.a - 0.12), c.b + 0.25, next); };
+  const sayWordZh = (next) => playZhPath("zh/w" + String(cardIdx + 1).padStart(2, "0") + ".mp3", next);
+  const sayCtxEn = (next) => {
+    stopZh();
+    playSegment(cue.s, c.cue === DATA.cues.length - 1 ? cue.e : cue.e + 0.10, next);
+  };
+  const sayCtxZh = (next) => playZhPath("zh/p" + String(c.cue + 1).padStart(2, "0") + ".mp3", next);
+  sayWordEn(() => setTimeout(() => sayWordZh(() => setTimeout(() => sayCtxEn(() => setTimeout(() => sayCtxZh(), 240)), 260)), 220));
+}
+$("#flashcard").addEventListener("click", (e) => {
+  if (e.target.closest("#cardCtxBtn")) return;
+  speakCardWord();
+});
+$("#cardSpeak").addEventListener("click", speakCardWord);
+$("#cardCtxBtn").addEventListener("click", (e) => {
+  e.stopPropagation();
+  const c = DATA.cards[cardIdx];
+  const cue = DATA.cues[c.cue];
+  playSegment(cue.s, c.cue === DATA.cues.length - 1 ? cue.e : cue.e + 0.10);
+});
+$("#cardPrev").addEventListener("click", () => {
+  cardIdx = (cardIdx - 1 + DATA.cards.length) % DATA.cards.length;
+  renderCard(); speakCardWord();
+});
+$("#cardNext").addEventListener("click", () => {
+  cardIdx = (cardIdx + 1) % DATA.cards.length;
+  renderCard(); speakCardWord();
+});
+
+(function () {
+  const fc = $("#flashcard");
+  let x0 = 0;
+  fc.addEventListener("touchstart", (e) => { if (e.touches.length === 1) x0 = e.touches[0].clientX; }, { passive: true });
+  fc.addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 48) {
+      cardIdx = (cardIdx + (dx < 0 ? 1 : -1) + DATA.cards.length) % DATA.cards.length;
+      renderCard(); speakCardWord();
+    }
+  }, { passive: true });
+})();
+
+/* ---------- TAB 4: 听音选图闯关 ---------- */
+let quizIdx = 0, quizScore = 0, quizLocked = false, quizDone = false;
+function renderQuiz(autoSpeak) {
+  const wrap = $("#quizWrap");
+  if (quizDone) {
+    const stars = "⭐".repeat(quizScore) + "☆".repeat(DATA.picQuiz.length - quizScore);
+    wrap.innerHTML = `
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;">
+        <div style="font-size:56px;">🏆</div>
+        <div style="font-size:22px;font-weight:900;">太棒啦！拿到 ${quizScore} 颗星</div>
+        <div style="font-size:22px;letter-spacing:4px;">${stars}</div>
+        <p style="margin:0;color:var(--muted);font-size:13.5px;">小猴子为你鼓掌！再去挑战一次吧～</p>
+        <button class="quiz-listen-btn" id="quizAgain" style="margin-top:6px;">🔄 再玩一次</button>
+      </div>`;
+    $("#quizAgain").addEventListener("click", () => { quizIdx = 0; quizScore = 0; quizDone = false; renderQuiz(true); });
+    return;
+  }
+
+  const q = DATA.picQuiz[quizIdx];
+  const starsNow = "⭐".repeat(quizScore);
+  wrap.innerHTML = `
+    <div class="quiz-head">
+      <span>第 ${quizIdx + 1} / ${DATA.picQuiz.length} 关</span>
+      <span class="quiz-stars">${starsNow || "加油拿星星"}</span>
+    </div>
+    <button class="quiz-listen-btn" id="quizListen">🔊 点我听题目</button>
+    <div class="quiz-prompt">${q.hint}</div>
+    <div class="quiz-grid">
+      ${q.opts.map((frameI, k) => `
+        <button class="quiz-pic-opt" data-k="${k}">
+          <img src="${frameUrl(frameI)}" alt="选项${k+1}" />
+          <span class="quiz-badge">${k === q.ok ? "✓" : "✕"}</span>
+        </button>`).join("")}
+    </div>`;
+
+  // 题目先用中文把规则说清楚，再放要认的英文原句（纯中模式则放中文句）
+  const playQ = () => {
+    stopAllAudio();
+    const c = DATA.cues[q.cue];
+    const hintFile = "zh/zq" + String(quizIdx + 1).padStart(2, "0") + ".mp3";
+    if (langMode === "en") {
+      playSegment(c.s, q.cue === DATA.cues.length - 1 ? c.e : c.e + 0.10);
+      return;
+    }
+    playZhPath(hintFile, function () {
+      setTimeout(function () {
+        if (langMode === "zh") playZhLine(q.cue);
+        else { stopZh(); playSegment(c.s, q.cue === DATA.cues.length - 1 ? c.e : c.e + 0.10); }
+      }, 300);
+    });
+  };
+  $("#quizListen").addEventListener("click", playQ);
+  if (autoSpeak) setTimeout(playQ, 200);
+
+  quizLocked = false;
+  wrap.querySelectorAll(".quiz-pic-opt").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (quizLocked) return;
+      quizLocked = true;
+      const k = parseInt(btn.dataset.k, 10);
+      const isOk = k === q.ok;
+      wrap.querySelectorAll(".quiz-pic-opt").forEach((b) => {
+        const bk = parseInt(b.dataset.k, 10);
+        if (bk === q.ok) b.classList.add("ok");
+        if (bk === k && !isOk) b.classList.add("bad");
+      });
+      if (isOk) { quizScore++; chime("ok"); showToast("🎉 答对啦！+1 颗星"); }
+      else { chime("bad"); showToast("再看看哦～绿色框是正确答案"); }
+
+      setTimeout(() => {
+        if (quizIdx === DATA.picQuiz.length - 1) quizDone = true;
+        else quizIdx++;
+        renderQuiz(true);
+      }, 1350);
+    });
+  });
+}
+
+/* ---------- 纯英 / 纯中 切换 ---------- */
+function setLang(m) {
+  if (m !== "zh" && m !== "en" && m !== "bi") return;
+  const changed = m !== langMode;
+  langMode = m;
+  document.querySelectorAll(".lang-btn").forEach(function (b) {
+    b.classList.toggle("on", b.dataset.lang === m);
+  });
+  if (changed) {
+    stopAllAudio();
+    showToast(m === "zh" ? "🎧 纯中模式：整本中文讲故事" : (m === "bi" ? "🗣 中英模式：英文一句，中文一句" : "🎧 纯英模式：只听英文原声"));
+    if ($("#panel-book").classList.contains("on")) renderBook(bookIdx, false);
+  }
+}
+document.querySelectorAll(".lang-btn").forEach(function (b) {
+  b.addEventListener("click", function () { setLang(b.dataset.lang); });
+});
+
+/* 首次触摸/点击就解锁中文音轨，并把第 1 页中文预加载好（iOS 必需） */
+zhAudio.src = ASSET_BASE + "zh/p01.mp3";
+["pointerdown", "touchstart", "click", "keydown"].forEach(function (evt) {
+  document.addEventListener(evt, unlockZhAudio, { capture: true, passive: true });
+});
+document.addEventListener("visibilitychange", function () {
+  if (!document.hidden && zhNeedsGesture) { zhNeedsGesture = false; }
+});
+
+/* ---------- 初始化 ---------- */
+initDots();
+initSheet();
+renderBook(0, false);
+renderSpeech();
+renderCard();
+renderQuiz(false);
+if ("speechSynthesis" in window) { try { window.speechSynthesis.getVoices(); } catch (e) {} }
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
